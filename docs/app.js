@@ -85,6 +85,7 @@ function playLecture(){
    voiceAudio.play().catch(()=>{ if(turn === voiceTurn) speak(currentVoiceKey()); });
   }
   else voiceAudio.pause();
+  updateLecturePlay();
   return;
  }
  state.sound = true;
