@@ -5,13 +5,16 @@ function lectureDrawing(id, stage, sentence, t, active, seconds) {
  const variables = Object.keys(lectureFigures[id].vars);
  const ink = key => key ? lectureInks[variables.indexOf(key)] : "#cfdbcf";
  let marks = "";
- const add = (key, svg) => { marks += '<g class="'+(active.includes(key) ? 'in-focus' : '')+'">'+svg+'</g>'; };
+ const add = (key, svg) => { marks += '<g '+(key?'data-quantity="'+esc(key)+'" ':'')+'class="'+(active.includes(key) ? 'in-focus' : '')+'">'+svg+'</g>'; };
  const ring = (key,x,y,r,filled=false,dashed=false) => add(key,circle(x,y,r,ink(key),filled?ink(key)+"20":"none",dashed?dash:""));
  const dot = (key,x,y,r=4) => add(key,circle(x,y,r,ink(key),ink(key)));
  const path = (key,d,extra="") => add(key,curve(d,ink(key),"none",extra));
  const seg = (key,x,y,X,Y,dashed=false) => add(key,line(x,y,X,Y,ink(key),dashed?dash:""));
  const vec = (key,x,y,X,Y) => add(key,arrow(x,y,X,Y,ink(key)));
- const txt = (key,x,y,value=key,anchor="start") => add(key,label(x,y,esc(value===key?symbolLabel(key):value),ink(key),16,anchor));
+ const txt = (key,x,y,value=key,anchor="start") => {
+  const text = label(x,y,esc(value===key?symbolLabel(key):value),ink(key),16,anchor);
+  add(key,key ? text.replace("<text ", '<text data-variable="'+esc(key)+'" ') : text);
+ };
  const oval = (key,x,y,rx,ry,filled=false) => add(key,ellipse(x,y,rx,ry,ink(key),filled?ink(key)+"22":"none"));
  const rect = (key,x,y,w,h) => add(key,`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${ink(key)}22" stroke="${ink(key)}"/>`);
  const rad = a => a*Math.PI/180;
@@ -42,6 +45,9 @@ function lectureDrawing(id, stage, sentence, t, active, seconds) {
     const force=Math.min(36,13/(t*t))*(i?fraction:1);
     vec("E",x,96-probe,x,96-probe-force);txt("E",x+8,86-probe);
     txt("r",x+4,103+probe*.7,"r");
+    if(active.includes("D")){
+     vec("D",x+probe,97,x+probe+24,97);txt("D",x+probe+10,87);
+    }
    }
    txt("R",x+radius*.76,135,"R");
    txt(null,x,170,i?"Uniform ball":"Central bead","middle");
@@ -77,6 +83,16 @@ function lectureDrawing(id, stage, sentence, t, active, seconds) {
   txt("a",112,132);txt("b",cable?92:73,151);if(cable)txt("c", 60,178);
   txt(cable?"λ":"Q",x-12,y-7);txt(null,239,80,cable?"Probe in":"Thin shell");
   txt(cable?"ε":"r",239,103,cable?(r<44?"vacuum":"dielectric"):(r<66?"in coating":"in vacuum"));
+  if(active.includes("D") || (!cable && active.includes("E"))){
+   const field=active.includes("D")?"D":"E";
+   const length=cable?32*(22+.2*66)/r:20;
+   vec(field,x+r,y,x+r+length,y);txt(field,x+r+length*.65,y+16);
+   if(cable && stage==="foundation" && sentence>=4){
+    const ratio=r/(22+.2*66);
+    txt("s",229,142,"s / s₁ = "+round(ratio));
+    txt("D",229,164,"Dₛ / D₁ = "+round(1/ratio));
+   }
+  }
   if(!cable && stage==="worked"){
    vec("E",x,y-r,x,y-r-12*t);txt("E",x+5,y-r-9);
    txt("Q",234,137,round(t)+" Q");txt("u",234,163,round(t*t)+" u");
@@ -119,8 +135,9 @@ function lectureDrawing(id, stage, sentence, t, active, seconds) {
   seg(null,45,77,287,77-242*slope);seg(null,45,144,287,144+242*slope);
   const len=parallel?42:58/(1+1.5*t);
   vec("p",x,126,x,95);txt("p",x+6,112);
-  vec("E",x-20,127,x-20,127-len);txt("E",x-38,113);
-  if(!parallel){vec("Fₓ",x,140,x-34,140);txt("Fₓ",x-46,157);}
+  const assigned=stage==="review" || stage==="symbols";
+  vec("E",x-20,assigned?87:127,x-20,assigned?87+len:127-len);txt("E",x-38,113);
+  if(!parallel){vec("Fₓ",x,140,x+(assigned?34:-34),140);txt("Fₓ",x+(assigned?16:-46),157);}
   vec("x",55,191,283,191);txt("x",290,195);
   equation="{U} = −{p} · {E}     {Fₓ} = −d{U}/d{x}";
  } else if(id==="4.35"){
@@ -240,7 +257,7 @@ function lectureDrawing(id, stage, sentence, t, active, seconds) {
   const value=z=>worked?1+z**4:field(z)/field(0);
   const y=z=>baseline-scale*value(z);
   vec("z",49,baseline,290,baseline);vec("B",cx,165,cx,33);
-  txt("z",294,158,worked?"z/R":"z");txt("B",cx+8,36,worked?"relative value":"B/B(0)");
+  txt("z",294,158,"z/R");txt("B",cx+8,36,worked?"relative value":"B/B(0)");
   let d="";for(let n=-60;n<=60;n++){const z=n/60*(worked?.82:1.42);d+=(n===-60?"M":" L")+(cx+n*1.8)+" "+y(z);}
   path("B",d);
   if(worked){

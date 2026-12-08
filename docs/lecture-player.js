@@ -5,11 +5,12 @@ const lectureFigurePlayer = (() => {
  const localTime = () => voiceAudio?.readyState >= 1 ? voiceAudio.currentTime : idleVoiceTime;
 
  function clear() {
+  variableAside.stop();
   cancelAnimationFrame(animation);
   animation = 0;
   view = null;
   $("figureGuide").hidden = true;
-  $("boardFigure").closest(".board").classList.remove("narrated-figure","review-board","worked-board");
+  $("boardFigure").closest(".board").classList.remove("narrated-figure","review-board","worked-board","introduction-board");
  }
 
  function open(stage) {
@@ -29,22 +30,25 @@ const lectureFigurePlayer = (() => {
   lastFrame = "";
   $("boardFigure").closest(".board").classList.add("narrated-figure");
   $("boardFigure").innerHTML = '<svg class="plate lecture-plate" viewBox="0 0 340 211" role="img"><g id="lectureMarks" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"></g></svg>';
-  if(stage==="review") reviewBoard.open();
+  const board=$("boardFigure"), axes=diagramAxes(id);
+  if(stage==="review"){
+   reviewBoard.open();
+   board.insertAdjacentHTML("afterbegin",'<div class="quantity-sketch"><svg class="plate lecture-plate" viewBox="0 0 340 283" role="img" aria-label="Problem diagram and coordinate axes"><g id="lectureMarks" stroke-width="1.8"></g>'+axes+'</svg><div id="diagramNote"></div></div>');
+  } else {
+   board.firstElementChild.setAttribute("viewBox","0 0 340 283");
+   board.firstElementChild.insertAdjacentHTML("beforeend",axes);
+  }
+  if(stage==="symbols"){
+   board.closest(".board").classList.add("introduction-board");
+   board.insertAdjacentHTML("beforeend",'<div id="diagramNote"></div>');
+  }
   if(stage==="worked"){
    $("boardFigure").closest(".board").classList.add("worked-board");
    $("boardFigure").insertAdjacentHTML("beforeend",'<ol id="workedSteps" aria-label="Worked calculation"></ol>');
   }
   $("figureGuide").hidden = false;
   $("figureVariables").innerHTML = Object.entries(figure.vars).map(([symbol,name],i) =>
-   `<div class="figure-variable" data-symbol="${esc(symbol)}"><dt style="--ink:${lectureInks[i]}">${esc(symbolLabel(symbol))}</dt><dd>${esc(name)}</dd></div>`).join("");
-  if(stage==="review"){
-   for(const chip of $("figureVariables").children){
-    const name=chip.querySelector("dd"),button=document.createElement("button");
-    button.type="button";button.className="variable-link";button.textContent=name.textContent;
-    button.setAttribute("aria-label","Show "+symbolLabel(chip.dataset.symbol)+" on the review board");
-    button.onclick=()=>reviewBoard.inspect(variableRow(id,chip.dataset.symbol));name.replaceChildren(button);
-   }
-  }
+   `<button type="button" class="figure-variable" data-symbol="${esc(symbol)}" data-variable="${esc(symbol)}" aria-label="Explain ${esc(symbolLabel(symbol))}, ${esc(name)}"><span class="variable-symbol" style="--ink:${lectureInks[i]}">${esc(symbolLabel(symbol))}</span><span class="variable-name">${esc(name)}</span></button>`).join("");
   $("figurePrev").onclick = () => jump(selected - 1);
   $("figureNext").onclick = () => jump(selected + 1);
   sync(localTime());
@@ -52,19 +56,22 @@ const lectureFigurePlayer = (() => {
 
  function jump(i) {
   if (!view?.cues[i]) return;
+  const resume = variableAside.stop();
   const offset = view.cues[i].start;
   view.manualCue = voiceAudio?.paused !== false ? i : null;
   if (voiceAudio?.readyState >= 1) {
    voiceAudio.currentTime = offset;
+   if (resume) resumeVoice();
    idleVoiceTime = offset;
    syncVoiceTimeline();
   } else {
-   speak(view.id + "/" + view.stage, false, {autoplay:!!voiceAudio && !voiceAudio.paused,prepare:true,offset});
+   speak(view.id + "/" + view.stage, false, {autoplay:resume || (!!voiceAudio && !voiceAudio.paused),prepare:true,offset});
   }
  }
 
  function sync(seconds = localTime()) {
   if (!view) return;
+  view.seconds=seconds;
   const {cues,id,stage,vars} = view;
   const i = Math.max(0,cues.findLastIndex(c => c.start <= seconds + .001));
   const cue = cues[i], prev = cues[Math.max(0,i-1)];
@@ -75,27 +82,55 @@ const lectureFigurePlayer = (() => {
   const eased = progress*progress*(3-2*progress);
   const position = Number((prev.position+(cue.position-prev.position)*eased).toFixed(4));
   const orbitTime = id==="5.39" && stage!=="review" && !state.reduced ? Math.floor(seconds*24)/24 : 0;
-  const frame = [i,position,orbitTime].join("/");
   if (stage==="review") reviewBoard.sync(i,elapsed,state.reduced || view.manualCue===i);
+  const aside=variableAside.symbol();
+  const symbols=aside?[aside]:stage==="review"?reviewBoard.focus():cue.symbols;
+  const frame = [i,position,orbitTime,...symbols].join("/");
   if (frame === lastFrame) return;
   lastFrame = frame;
-  if (stage!=="review") {
-   const {marks,equation} = lectureDrawing(id,stage,i,position,cue.symbols,orbitTime);
-   $("lectureMarks").innerHTML = marks;
+  const contextual=stage==="review" || stage==="symbols";
+  const focus=linkedQuantities(id,symbols);
+  let drawingPosition=position;
+  if(stage==="review" || (aside && stage==="symbols")){
+   const entries=lectureFigures[id].cues[lectureStages.indexOf("symbols")].split(" ");
+   let pose=0;
+   drawingPosition=Number(entries[0].split("@")[1]);
+   for(const entry of entries){
+    const [keys,value]=entry.split("@");
+    if(value!==undefined)pose=Number(value);
+    if(keys.split("+").includes(symbols[0])){drawingPosition=pose;break;}
+   }
+  }
+  if(contextual && id==="4.21" && symbols[0]==="D")drawingPosition=.55;
+  const {marks,equation}=lectureDrawing(id,stage,i,drawingPosition,focus,orbitTime);
+  $("lectureMarks").innerHTML=marks+(contextual?plotAxes(id):"");
+  if(contextual && view.note!==symbols.join("/")){
+   drawVariableNote(id,symbols);
+   view.note=symbols.join("/");
+  }
+  if(stage!=="review"){
    const math = equation.replace(/\{([^}]+)\}/g,(_,symbol) =>
-   `<b style="color:${lectureInks[Object.keys(vars).indexOf(symbol)]}">${esc(symbolLabel(symbol))}</b>`);
+   `<b data-variable="${esc(symbol)}" style="color:${lectureInks[Object.keys(vars).indexOf(symbol)]}">${esc(symbolLabel(symbol))}</b>`);
    if(view.math !== math){ $("figureEquation").innerHTML = math; view.math = math; }
   }
+  if(contextual)for(const mark of $("boardFigure").querySelectorAll("math [data-variable]")){
+   mark.classList.toggle("spoken-quantity",symbols.includes(mark.dataset.variable));
+  }
+  variableAside.highlightBoard();
   if (selected !== i) {
    selected = i;
    if(stage==="worked") showWorkedSteps(id,i);
    $("figureCount").textContent = "Sentence "+(i+1)+" of "+cues.length;
    $("figurePrev").disabled = i===0;
    $("figureNext").disabled = i===cues.length-1;
-   $("capText").textContent = cue.sentence;
+   $("capText").innerHTML = variableWords(id,cue.sentence,lectureTextFocus(id,stage,i));
    if(stage!=="review") $("boardFigure").firstElementChild.setAttribute("aria-label",cue.sentence+" In focus: "+cue.symbols.map(k=>k+", "+vars[k]).join(". "));
    if(stage!=="review") for(const row of $("figureVariables").children) row.classList.toggle("selected",cue.symbols.includes(row.dataset.symbol));
    highlightTranscript();
+  }
+  if(contextual || stage==="worked"){
+   const layout=[i,...symbols,stage==="review"?$("reviewChoice").value:""].join("/");
+   if(view.layout!==layout){view.layout=layout;fitBoardMath();}
   }
  }
 
@@ -114,6 +149,7 @@ const lectureFigurePlayer = (() => {
   sync();
   if (!animation) animate();
  }
+ function refresh(){lastFrame="";sync(view?.seconds);}
  function context() {
   if (!view) return null;
   if(view.stage==="review")return reviewBoard.context();
@@ -122,5 +158,5 @@ const lectureFigurePlayer = (() => {
   return {calculation,sentence:cue.sentence,variables:Object.fromEntries(cue.symbols.map(k=>[k,view.vars[k]])),equation:$("figureEquation").textContent};
  }
  document.addEventListener("visibilitychange",wake);
- return {open,clear,sync,wake,context,highlightTranscript};
+ return {open,clear,sync,wake,context,highlightTranscript,refresh};
 })();

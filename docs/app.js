@@ -37,6 +37,7 @@ function still(){
  $("pointerLine").innerHTML = "";
 }
 function stopTalk(){
+ variableAside.stop();
  ++voiceTurn;
  scrub = null;
  idleVoiceTime = 0;
@@ -81,6 +82,7 @@ function updateLecturePlay(){
  button.textContent = label;
 }
 function resumeVoice(){
+ variableAside.stop();
  const turn = voiceTurn;
  state.sound = true;
  save();
@@ -110,8 +112,8 @@ function renderLecture(stage){
  const nextLabel = ["Explore the concept", "See the picture", "Meet the variables", "Work an example", "Review the variables", handoff][index];
  $("task").innerHTML = `<div class="kicker">Blackboard lecture &nbsp;·&nbsp; ${index + 1} / ${lectureStages.length}</div>
   <h2 id="qtitle" tabindex="-1">${esc(heading)}</h2>
-  <p class="lecture-passage">${passage.split(/(?<=[.!?])\s+(?=\S)/u).map((sentence,i)=>`<span data-sentence="${i}">${esc(sentence)}</span>`).join(" ")}</p>
-  <p class="lecture-working">${esc(working)}</p>
+  <p class="lecture-passage">${passage.split(/(?<=[.!?])\s+(?=\S)/u).map((sentence,i)=>`<span data-sentence="${i}">${variableWords(state.id,sentence,lectureTextFocus(state.id,stage,i))}</span>`).join(" ")}</p>
+  <p class="lecture-working">${variableWords(state.id,working)}</p>
   <div class="actions"><button id="lecturePlay" class="${state.sound ? "secondary" : "primary"}">Play lecture</button>
   <button id="lectureNext" class="${state.sound ? "primary" : "secondary"}">${nextLabel} ${ico("arrow")}</button></div>
   <div class="aux">${previous ? '<button id="lectureBack" class="quiet">Previous passage</button>' : ""}
@@ -193,7 +195,7 @@ function speak(key, gesture = false, playback = {}){
   ? (lessonNow().diagram === "shell" ? ["talk4","talk5","talk6","talk5","talk7","talk4"] : ["point0","point1","point2","point1","point3","point0"])
   : ["speech0","speech1","speech2","speech1","speech3","speech0"];
  function unavailable(error){
-  if(voiceAudio !== audio || turn !== voiceTurn) return;
+  if(voiceAudio !== audio || turn !== voiceTurn || (error?.name==="AbortError" && audio.paused)) return;
   stopTalk();
   const message = error?.name === "NotAllowedError" ? "Select Replay to listen." : "Audio playback is unavailable.";
   displayVoiceCaption(stage ? message : line.text + " " + message);
@@ -275,7 +277,7 @@ function renderBoard(){
   stage && state.id==="4.20" && stage==="worked" ? "The dashed surface is at one third of the ball’s radius." :
   kind==="biot" ? "A current element on the rim and an observation point on the loop axis. The blue arrow joins source to observer." :
   kind==="shell" && stage ? "The highlighted ring lies thirty degrees down from the spin axis." :
-  kind==="disk"?"A flat disk spins about +z. Charge on the narrow strip at radius s travels around the highlighted circular orbit.":l.caption;$("noteBody").innerHTML='<p>'+esc(l.concept)+'</p><button id="revisitLecture" class="textbtn">Revisit the lecture</button>'+(l.law!==l.concept?'<p>'+esc(l.law)+'</p>':'')+(mini[l.id]?'<details><summary>Work a tiny example</summary><p>'+esc(mini[l.id][0])+'</p><details><summary>Check that step</summary><p>'+esc(mini[l.id][1])+'</p></details></details>':'');$("notes").hidden=!!stage||quiz();if($("notes").hidden)$("notes").open=false;
+  kind==="disk"?"A flat disk spins about +z. Charge on the narrow strip at radius s travels around the highlighted circular orbit.":l.caption;$("noteBody").innerHTML='<p>'+variableWords(state.id,l.concept)+'</p><button id="revisitLecture" class="textbtn">Revisit the lecture</button>'+(l.law!==l.concept?'<p>'+variableWords(state.id,l.law)+'</p>':'')+(mini[l.id]?'<details><summary>Work a tiny example</summary><p>'+variableWords(state.id,mini[l.id][0])+'</p><details><summary>Check that step</summary><p>'+variableWords(state.id,mini[l.id][1])+'</p></details></details>':'');$("notes").hidden=!!stage||quiz();if($("notes").hidden)$("notes").open=false;
  $("revisitLecture").onclick=()=>setLectureStage("orientation");
  let c="";if(guided&&l.id==="4.20"&&p.index===1)c='<label class="tool-line">Gaussian radius <input id="radius" type="range" min="0.1" max="1" step="0.05" value="'+params.radius+'"><output id="radiusOut">'+fmt(params.radius)+' R</output></label>';
  if(guided&&l.diagram==="shell"&&p.index>0)c='<label class="tool-line">Latitude θ <input type="range" id="theta" min="5" max="175" value="'+params.theta+'"><output id="thetaOut">'+params.theta+'°</output></label>';
@@ -283,6 +285,7 @@ function renderBoard(){
  if(guided&&l.id==="5.18"&&p.index===2)c='<div class="tool-line"><button class="chip" id="self">Isolate upper plate</button><button class="chip" id="other">Restore lower sheet</button><span id="sheetInfo"></span></div>';
  if(guided&&l.id==="4.20"&&p.index===4&&p.done)c='<div class="tiny">Voltage rise · example with εᵣ = 2</div><div class="split-drop"><span class="outside">∞ → R · 80%</span><span class="inside">R → 0 · 20%</span></div>';
  if(guided&&l.id==="4.36"&&p.index===2)c='<label class="tool-line">Test radius δ <input id="tinySphere" type="range" min="0.03" max="0.9" step="0.01" value="'+params.radius+'"><output id="tinyOut">δ = '+fmt(params.radius)+' R</output></label>';
+ if(!stage)$("capText").innerHTML=variableWords(state.id,$("capText").textContent);
  $("experiment").innerHTML=c;updateDiagram();
  if($("tinySphere"))$("tinySphere").oninput=e=>{setModel("radius",+e.target.value);$("tinyOut").textContent="δ = "+fmt(params.radius)+" R · flux = ηq"};
  if($("radius"))$("radius").oninput=e=>{setModel("radius",+e.target.value);$("radiusOut").textContent=fmt(params.radius)+" R"};
@@ -317,9 +320,9 @@ function renderTask(){
  let closed=quiz(),total=l.steps.length+(l.core?2:0),num=p.index+1;
  let labelText=state.session?(state.session.kind==="mixed"?"Mixed retrieval":"Fresh retrieval"):closed?"Closed-hint quiz":l.core?"Guided practice":"Second-pass practice";
  let d=state.session?state.session.index+1:num,den=state.session?state.session.ids.length:total;
- $("task").innerHTML=`<div class="kicker"><span>${labelText} &nbsp;·&nbsp; ${d} / ${den}</span><span class="stepmark" aria-hidden="true">${Array.from({length:den},(_,i)=>'<i class="'+(i<d?'filled':'')+'"></i>').join("")}</span></div><h2 tabindex="-1" id="qtitle">${esc(t.title)}</h2><p class="prompt">${esc(t.prompt)}</p><form id="answerForm">${renderFields(t)}${p.feedback?`<div id="response" role="status" class="feedback ${p.done&&!p.revealed?'good':''}"><strong>${p.done?(p.revealed?"Worked solution":"That’s right."):"Try that step again."}</strong>${esc(p.done ? t.work : p.feedback)}</div>`:""}
+ $("task").innerHTML=`<div class="kicker"><span>${labelText} &nbsp;·&nbsp; ${d} / ${den}</span><span class="stepmark" aria-hidden="true">${Array.from({length:den},(_,i)=>'<i class="'+(i<d?'filled':'')+'"></i>').join("")}</span></div><h2 tabindex="-1" id="qtitle">${esc(t.title)}</h2><p class="prompt">${variableWords(state.id,t.prompt)}</p><form id="answerForm">${renderFields(t)}${p.feedback?`<div id="response" role="status" class="feedback ${p.done&&!p.revealed?'good':''}"><strong>${p.done?(p.revealed?"Worked solution":"That’s right."):"Try that step again."}</strong>${variableWords(state.id,p.done ? t.work : p.feedback)}</div>`:""}
  <div class="actions">${p.done?`<button type="button" class="primary" id="next">Continue ${ico("arrow")}</button>`:`<button type="submit" class="primary">${p.attempts?"Check again":l.id==="4.20"&&p.index===0&&!state.session?"Check prediction":"Check answer"} ${ico("arrow")}</button>${!closed?'<button type="button" class="secondary" id="hint">'+ico("hint")+' Hint</button>':''}`}</div></form>
- ${!closed&&!p.done&&(p.hint||p.help)?`<div class="help-content" role="status">${esc(helpText(p,t,l))}</div>`:""}
+ ${!closed&&!p.done&&(p.hint||p.help)?`<div class="help-content" role="status">${variableWords(state.id,helpText(p,t,l))}</div>`:""}
  ${!p.done?`<div class="aux"><button class="quiet" id="unknown">I don’t know</button>${!closed?'<button class="quiet" id="ask">Ask a question</button>':''}<button class="quiet" id="skip">Move on →</button></div>`:""}
  ${p.help&&!closed&&!p.done?`<div class="help-tools">${[["law","Why this law?"],["factor","Where did that factor come from?"],["algebra","One more algebra step"]].map(([v,n])=>`<button data-help="${v}">${n}</button>`).join("")}</div>`:""}
  ${l.id==="4.20"&&p.index===1&&p.done&&!p.assisted&&!state.lessons[l.id]?.warmMiss?`<div class="help-tools"><button data-jump="4.36">Try the singularity · 4.36</button><button data-jump="4.24">Try angular matching · 4.24</button></div>`:""}`;
@@ -378,7 +381,7 @@ const mini={
  "5.37":["Let the loop’s oriented area be +0.03 m² ẑ and the current 2 A. Put the units beside the area before multiplying.","m = +0.06 A·m² ẑ. An equatorial observer far away sees B along −z. An axial observer sees it along +z."],
  "5.39":["Move a tiny charge in one circle of radius R/2. Write down its period, then picture the disk enclosed by the orbit.","The enclosed area is πR²/4. Compared with an equal charge at radius R turning at the same ω, it contributes one quarter as much moment."]
 };
-function dialog(title,html,preservePosition=false){if(preservePosition){voiceAudio?.pause();}else stopTalk();$("drawerTitle").textContent=title;$("drawerBody").innerHTML=html;if(!$("drawer").open)$("drawer").showModal();$("drawer").scrollTop=0}
+function dialog(title,html,preservePosition=false){if(preservePosition){variableAside.stop();voiceAudio?.pause();}else stopTalk();$("drawerTitle").textContent=title;$("drawerBody").innerHTML=html;if(!$("drawer").open)$("drawer").showModal();$("drawer").scrollTop=0}
 function mapItems(filter=""){
  const term=filter.trim().toLowerCase(),groups=[["Electric fields in matter",["4.20","4.36","4.24","4.21","4.22","4.26"]],["Currents and magnetic moments",["5.14","5.15","5.18","5.37","5.39"]],["Chapter 4 · Basic",["4.13","4.15","4.27"]],["More advanced",["4.30","4.35","4.36","4.38","4.40","4.42"]],["Chapter 5 · Second pass",["5.16","5.41"]],["Quals 2023",["5.50"]]];
  let html="";for(const [name,ids] of groups){const found=ids.filter(id=>[id,name,bank[id].title,bank[id].short,bank[id].skill,bank[id].concept].join(" ").toLowerCase().includes(term));if(!found.length)continue;
@@ -449,4 +452,4 @@ for(const event of ["pointerdown","focusin"]){
  });
 }
 window.addEventListener("pagehide", stopTalk);
-tutorChat.bind();bindVoiceTransport();syncParams();render();if(!tutorChat.restore()&&taskNow())speak(currentVoiceKey());
+bindBoardLayout();variableAside.bind();tutorChat.bind();bindVoiceTransport();syncParams();render();if(!tutorChat.restore()&&taskNow())speak(currentVoiceKey());

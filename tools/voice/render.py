@@ -10,7 +10,7 @@ import sys
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from pacing import PAUSE_MS, render_paced
+from pacing import DEFINITION_PAUSE_MS, PAUSE_MS, render_paced
 
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "docs"
@@ -72,14 +72,15 @@ def install(bank, lines, complete=True):
         offsets = pauses.get(digest, [])
         lesson, _, stage = key.partition("/")
         handoff = lesson != "shared" and stage in {"orientation", "foundation", "explain", "symbols", "worked", "review"}
+        pause_ms = DEFINITION_PAUSE_MS if stage in {"symbols", "review"} else PAUSE_MS
         target = dest / source.name
         if offsets or handoff:
-            recipe = json.dumps([digest, PAUSE_MS, offsets, handoff]).encode()
+            recipe = json.dumps([digest, pause_ms, offsets, handoff]).encode()
             version = hashlib.sha256(recipe).hexdigest()[:12]
             target = dest / f"{source.stem}-{version}.ogg"
             changed = not target.exists()
             if changed:
-                render_paced(source, target, offsets, handoff)
+                render_paced(source, target, offsets, handoff, pause_ms)
         else:
             changed = not target.exists() or original != target.read_bytes()
             if changed:
@@ -102,7 +103,7 @@ def install(bank, lines, complete=True):
                          "fallback": "assets/voice/" + fallback.name, "text": text}
         if handoff:
             manifest[key]["sentenceStarts"] = [0] + [
-                round((ms + PAUSE_MS * n) / 1000, 3) for n, ms in enumerate(offsets, 1)
+                round((ms + pause_ms * n) / 1000, 3) for n, ms in enumerate(offsets, 1)
             ]
     temporary = packed.with_suffix(".tmp")
     temporary.write_text(header + json.dumps(manifest, ensure_ascii=False, indent=2) + ";\n")

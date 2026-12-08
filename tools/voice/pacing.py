@@ -1,4 +1,4 @@
-"""Add 320 ms to aligned sentence breaks without changing the rate of speech."""
+"""Insert listening pauses at aligned sentence breaks without slowing the voice."""
 from array import array
 from pathlib import Path
 import subprocess
@@ -6,16 +6,17 @@ import sys
 
 RATE = 48000
 PAUSE_MS = 320
+DEFINITION_PAUSE_MS = 2200
 
 
-def render_paced(source: Path, target: Path, offsets_ms, lecture_handoff):
+def render_paced(source: Path, target: Path, offsets_ms, lecture_handoff, pause_ms=PAUSE_MS):
     raw = subprocess.check_output(["ffmpeg", "-nostdin", "-v", "error", "-i", str(source),
                                    "-f", "s16le", "-ac", "1", "-ar", str(RATE), "-"])
     speech = array("h", raw)
     if sys.byteorder != "little":
         speech.byteswap()
     result = array("h")
-    silence = array("h", [0]) * (RATE * PAUSE_MS // 1000)
+    silence = array("h", [0]) * (RATE * pause_ms // 1000)
     fade = RATE * 3 // 1000
     start = 0
     for ms in offsets_ms:

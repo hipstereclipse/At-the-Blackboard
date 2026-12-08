@@ -63,9 +63,10 @@ const tutorChat = (() => {
   return response;
  }
  function takeBookmark(){
+  const interrupted=variableAside.stop();
   if(bookmark)return;
   bookmark={lesson:state.id,stage:lectureStage(),offset:voiceAudio && voiceAudio.readyState>=2 && !voiceAudio.seeking ? voiceAudio.currentTime : (idleVoiceTime || voiceAudio?.currentTime || 0),
-   playing:!!voiceAudio && !voiceAudio.paused,key:currentVoiceKey(),index:pos().index,seed:pos().seed};
+   playing:interrupted || (!!voiceAudio && !voiceAudio.paused),key:currentVoiceKey(),index:pos().index,seed:pos().seed};
   voiceAudio?.pause();rememberSpot();
  }
  function resumeLesson(){
@@ -173,6 +174,7 @@ const tutorChat = (() => {
  }
  function playCheckIn(row){
   if(!row || current?.id!==row.id)return;
+  variableAside.stop();
   stopCheckIn();
   if(!promptAudio.getAttribute("src"))promptAudio.src=promptAudio.canPlayType('audio/ogg; codecs="opus"')?"assets/chat-voice/satisfied.ogg":"assets/chat-voice/satisfied.mp3";
   promptAudio.currentTime=0;
@@ -223,7 +225,7 @@ const tutorChat = (() => {
   try{return await promise;}finally{generations.delete(row.id);}
  }
  async function read(row,replayOnly=false){
-  stopReading();if(!row)return;
+  variableAside.stop();stopReading();if(!row)return;
   const generation=readGeneration;
   if(voiceAudio)voiceAudio.pause();
   try{
@@ -331,5 +333,5 @@ const tutorChat = (() => {
   voicePlayer.addEventListener("play",()=>{bookmark=null;rememberSpot();followThread=null;cancel();$("chatBoard").hidden=true;});
   window.addEventListener("pagehide",cancel);controls();
  }
- return {bind,sync,refresh,restore,settings:appendSettings};
+ return {bind,sync,refresh,restore,cancel,settings:appendSettings};
 })();

@@ -132,33 +132,76 @@ const recordedVoice = {
     ]
   },
   "4.20/symbols": {
-    "duration": 24.486,
-    "file": "assets/voice/e1cef8db58c8142f7a89a849-5556a0f8d919.ogg",
-    "fallback": "assets/voice/e1cef8db58c8142f7a89a849-5556a0f8d919.mp3",
+    "duration": 39.526,
+    "file": "assets/voice/e1cef8db58c8142f7a89a849-36d5b4410cde.ogg",
+    "fallback": "assets/voice/e1cef8db58c8142f7a89a849-36d5b4410cde.mp3",
     "text": "Let's label our counting experiment. Rho is charge per unit volume. Little r is the radius of the chalk boundary you can move. Capital R is the edge of the actual ball. Multiply density by the volume you caught. Divide that charge by area to get D. The local permittivity turns D into E, the force per unit charge. Add E times each inward step length to get the voltage rise.",
     "sentenceStarts": [
       0,
-      2.805,
-      5.175,
-      8.475,
-      11.215,
-      14.01,
-      16.615,
-      20.77
+      4.685,
+      8.935,
+      14.115,
+      18.735,
+      23.41,
+      27.895,
+      33.93
     ]
   },
   "4.20/review": {
-    "duration": 20.966,
-    "file": "assets/voice/725b0147062b0689c609c193-4b384ff5925e.ogg",
-    "fallback": "assets/voice/725b0147062b0689c609c193-4b384ff5925e.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Little r locates the probe, and capital R marks the edge. For volume, circle the sphere because the charge fills a ball. For displacement, circle enclosed free charge divided by spherical area. For voltage, circle the field integral and split the walk at the material surface.",
+    "duration": 32.407,
+    "file": "assets/voice/cecccee0b6afe202863c44c1-ba1889e3e9d3.ogg",
+    "fallback": "assets/voice/cecccee0b6afe202863c44c1-ba1889e3e9d3.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Little r locates the probe. Capital R marks the edge of the ball. For volume, circle the sphere because the charge fills a ball. For displacement, circle enclosed free charge divided by spherical area. For voltage, circle the field integral and split the walk at the material surface.",
     "sentenceStarts": [
       0,
-      4.28,
-      7.805,
-      11.75,
-      16.105
+      6.185,
+      10.145,
+      14.315,
+      19.62,
+      25.83
     ]
+  },
+  "4.20/variables/R": {
+    "duration": 6.487,
+    "file": "assets/voice/6205ca10dfd1a6d2a9fb1484-cc747829d118.ogg",
+    "fallback": "assets/voice/6205ca10dfd1a6d2a9fb1484-cc747829d118.mp3",
+    "text": "Capital R is the radius of the charged ball. It marks the point where adding a larger shell stops adding charge."
+  },
+  "4.20/variables/r": {
+    "duration": 8.086,
+    "file": "assets/voice/deb96df30cb9069a46f6f4e6-3d2dd96c1cd7.ogg",
+    "fallback": "assets/voice/deb96df30cb9069a46f6f4e6-3d2dd96c1cd7.mp3",
+    "text": "Little r is the distance from the center to your probe. Move the probe, and you change which charge lies inside your counting sphere."
+  },
+  "4.20/variables/Q": {
+    "duration": 8.726,
+    "file": "assets/voice/be962e0a3a87bfbd0498faf0-52c493dc716a.ogg",
+    "fallback": "assets/voice/be962e0a3a87bfbd0498faf0-52c493dc716a.mp3",
+    "text": "Capital Q is the total free charge. A sphere outside the ball counts all of it, but a sphere inside a uniformly charged ball counts only a fraction."
+  },
+  "4.20/variables/ρ": {
+    "duration": 6.966,
+    "file": "assets/voice/b778b5e18902a672963b304a-c6846a59f626.ogg",
+    "fallback": "assets/voice/b778b5e18902a672963b304a-c6846a59f626.mp3",
+    "text": "Rho is charge per unit volume. Multiply it by the volume inside your counting sphere to find how much free charge you caught."
+  },
+  "4.20/variables/D": {
+    "duration": 9.287,
+    "file": "assets/voice/2e7facfe6ad5740423cf681a-dbb678fdc8e1.ogg",
+    "fallback": "assets/voice/2e7facfe6ad5740423cf681a-dbb678fdc8e1.mp3",
+    "text": "D is the electric displacement field. For this sphere, divide the enclosed free charge by the spherical area to get its outward component, in coulombs per square meter."
+  },
+  "4.20/variables/E": {
+    "duration": 8.246,
+    "file": "assets/voice/f82404dbcb9e6839160b98da-5b2dabeac6f0.ogg",
+    "fallback": "assets/voice/f82404dbcb9e6839160b98da-5b2dabeac6f0.mp3",
+    "text": "The electric field tells you the force on a unit positive test charge at the probe. Here you get it by dividing the displacement by the local permittivity."
+  },
+  "4.20/variables/V": {
+    "duration": 8.806,
+    "file": "assets/voice/4934bdfeb1ae0ced7e29b935-b7c45b5c3ec7.ogg",
+    "fallback": "assets/voice/4934bdfeb1ae0ced7e29b935-b7c45b5c3ec7.mp3",
+    "text": "Voltage is electric potential energy per unit charge. To find its rise as you walk inward, add the field times each small inward distance."
   },
   "4.36/steps/0/0": {
     "duration": 4.966,
@@ -262,31 +305,73 @@ const recordedVoice = {
     ]
   },
   "4.36/symbols": {
-    "duration": 22.326,
-    "file": "assets/voice/c6b72e1a6cec72e42ea9eb48-5f4e41fe99d2.ogg",
-    "fallback": "assets/voice/c6b72e1a6cec72e42ea9eb48-5f4e41fe99d2.mp3",
+    "duration": 33.606,
+    "file": "assets/voice/c6b72e1a6cec72e42ea9eb48-567829af313f.ogg",
+    "fallback": "assets/voice/c6b72e1a6cec72e42ea9eb48-567829af313f.mp3",
     "text": "Here's our charge ledger. Little q is the free charge we deposited. Epsilon r tells how strongly the material changes its field. Capital P measures the little dipoles per unit volume, weighted by their moments. Delta is the radius of our shrinking test sphere. Its area times the outward P tells us how much bound charge to enter, with a minus sign, at the center.",
     "sentenceStarts": [
       0,
-      1.76,
-      4.41,
-      8.67,
-      13.25,
-      16.425
+      3.64,
+      8.17,
+      14.31,
+      20.77,
+      25.825
     ]
   },
   "4.36/review": {
-    "duration": 22.247,
-    "file": "assets/voice/efdabf0656e5ef7281a1b4a3-1e5a44a1b568.ogg",
-    "fallback": "assets/voice/efdabf0656e5ef7281a1b4a3-1e5a44a1b568.mp3",
+    "duration": 31.646,
+    "file": "assets/voice/efdabf0656e5ef7281a1b4a3-c0a8b6c09872.ogg",
+    "fallback": "assets/voice/efdabf0656e5ef7281a1b4a3-c0a8b6c09872.mp3",
     "text": "Before we start the problem, let's define the variables we'll be working with. Little q is the free bead charge. Polarization is dipole moment per volume, and its outward flux survives even on a tiny sphere. For bulk bound charge, circle the point source at the center. For bound surface charge, circle polarization dotted with the outward normal.",
     "sentenceStarts": [
       0,
-      5.01,
-      7.79,
-      14.07,
-      17.785
+      6.89,
+      11.55,
+      19.71,
+      25.305
     ]
+  },
+  "4.36/variables/q": {
+    "duration": 6.566,
+    "file": "assets/voice/fb76c8a61d409057199fb845-0d260136ba3b.ogg",
+    "fallback": "assets/voice/fb76c8a61d409057199fb845-0d260136ba3b.mp3",
+    "text": "Little q is the free charge on the bead at the center. It fixes the displacement flux through any sphere surrounding the bead."
+  },
+  "4.36/variables/P": {
+    "duration": 8.086,
+    "file": "assets/voice/d915b72e7a343311ba76e740-ad89369b966b.ogg",
+    "fallback": "assets/voice/d915b72e7a343311ba76e740-ad89369b966b.mp3",
+    "text": "Polarization is dipole moment per unit volume. Its outward component at a surface tells us how much bound charge appears there."
+  },
+  "4.36/variables/δ": {
+    "duration": 7.367,
+    "file": "assets/voice/f3a5c87a06827cbb5f3ecee5-da55f136c055.ogg",
+    "fallback": "assets/voice/f3a5c87a06827cbb5f3ecee5-da55f136c055.mp3",
+    "text": "Delta is the radius of an imaginary sphere around the bead. Shrink it to see whether a finite amount of bound charge remains at the very center."
+  },
+  "4.36/variables/R": {
+    "duration": 7.527,
+    "file": "assets/voice/a4c6bd98c5ed2d6ecc720df4-1b057d0048ba.ogg",
+    "fallback": "assets/voice/a4c6bd98c5ed2d6ecc720df4-1b057d0048ba.mp3",
+    "text": "Capital R is the radius of the material ball. That is where the polarization ends and its outer bound surface charge appears."
+  },
+  "4.36/variables/εᵣ": {
+    "duration": 7.926,
+    "file": "assets/voice/8061c5868a384f01b2a95688-aebd221c19c1.ogg",
+    "fallback": "assets/voice/8061c5868a384f01b2a95688-aebd221c19c1.mp3",
+    "text": "Relative permittivity compares the material's permittivity with the vacuum value. It tells us how much the bead's field is reduced inside the ball."
+  },
+  "4.36/variables/σᵦ": {
+    "duration": 7.926,
+    "file": "assets/voice/fb0afbe3c519fd24c7ccf94c-2d2df3c9cd86.ogg",
+    "fallback": "assets/voice/fb0afbe3c519fd24c7ccf94c-2d2df3c9cd86.mp3",
+    "text": "Sigma bound is bound charge per unit area on the outer wall. It equals the component of polarization pointing out through that wall."
+  },
+  "4.36/variables/E": {
+    "duration": 8.726,
+    "file": "assets/voice/7ab1bef5b24e4abe3ab43d52-abcf01086647.ogg",
+    "fallback": "assets/voice/7ab1bef5b24e4abe3ab43d52-abcf01086647.mp3",
+    "text": "The electric field is the force per unit positive test charge. Inside the material, both the bead and the bound charges contribute to that force."
   },
   "4.24/steps/0/0": {
     "duration": 5.287,
@@ -400,32 +485,77 @@ const recordedVoice = {
     ]
   },
   "4.24/symbols": {
-    "duration": 22.486,
-    "file": "assets/voice/4e51b2bde0e73552fed15bb9-1ec9b64aed44.ogg",
-    "fallback": "assets/voice/4e51b2bde0e73552fed15bb9-1ec9b64aed44.mp3",
-    "text": "Picture voltage as height on a landscape. Little a is the metal radius and b is the coat's outer radius. They tell us where to join our maps. The probe sits at radius r and polar angle theta. E zero sets the distant slope. V is the voltage at the probe. Walk outward or walk south along a meridian and you measure two different slopes of that same map.",
+    "duration": 41.306,
+    "file": "assets/voice/daa69b167d83e286860ba43a-97ad0782c2b4.ogg",
+    "fallback": "assets/voice/daa69b167d83e286860ba43a-97ad0782c2b4.mp3",
+    "text": "Picture voltage as height on a landscape. Little a is the metal radius. Little b is the coat's outer radius. They tell us where to join our maps. Little r is the probe's distance from the center. Theta is its polar angle from the applied field. E zero sets the distant slope. V is the voltage at the probe. Walk outward or walk south along a meridian and you measure two different slopes of that same map.",
     "sentenceStarts": [
       0,
-      3.065,
-      6.83,
-      8.925,
-      12.33,
-      14.68,
-      16.695
+      4.45,
+      8.065,
+      12.435,
+      16.37,
+      20.745,
+      25.67,
+      29.95,
+      33.87
     ]
   },
   "4.24/review": {
-    "duration": 19.846,
-    "file": "assets/voice/dbf76a6efe16bbb2de75d61e-1312d7666601.ogg",
-    "fallback": "assets/voice/dbf76a6efe16bbb2de75d61e-1312d7666601.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Little a and b mark the metal and the outer coating. Theta measures angle from the applied field, so circle the polar angle. For voltage, circle the field integral along a path. For the electric field, circle the negative voltage gradient and the coated sphere form.",
+    "duration": 32.246,
+    "file": "assets/voice/80689be8b1e462b034b6affa-36005615ab41.ogg",
+    "fallback": "assets/voice/80689be8b1e462b034b6affa-36005615ab41.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Little a marks the metal surface. Little b marks the outer edge of the coating. Theta measures angle from the applied field, so circle the polar angle. For voltage, circle the field integral along a path. For the electric field, circle the negative voltage gradient and the coated sphere form.",
     "sentenceStarts": [
       0,
-      4.31,
-      7.29,
-      11.695,
-      15.18
+      6.61,
+      10.59,
+      14.995,
+      21.0,
+      26.03
     ]
+  },
+  "4.24/variables/a": {
+    "duration": 6.167,
+    "file": "assets/voice/830c82cfb3bbfbec26758b8f-dd6d45bbf48c.ogg",
+    "fallback": "assets/voice/830c82cfb3bbfbec26758b8f-dd6d45bbf48c.mp3",
+    "text": "Little a is the radius of the metal core. On that sphere the voltage must have the same value at every angle."
+  },
+  "4.24/variables/b": {
+    "duration": 7.527,
+    "file": "assets/voice/cb5466d016a82fc3ee2c478b-0e31b2a31edd.ogg",
+    "fallback": "assets/voice/cb5466d016a82fc3ee2c478b-0e31b2a31edd.mp3",
+    "text": "Little b is the outer radius of the dielectric coat. Here you match the potential inside the coat to the potential in the surrounding space."
+  },
+  "4.24/variables/E₀": {
+    "duration": 7.127,
+    "file": "assets/voice/5b5aa46403377b9f891068a4-d6e19889066a.ogg",
+    "fallback": "assets/voice/5b5aa46403377b9f891068a4-d6e19889066a.mp3",
+    "text": "E zero is the uniform electric field applied far away. It sets the slope the voltage must approach far from the coated sphere."
+  },
+  "4.24/variables/θ": {
+    "duration": 7.287,
+    "file": "assets/voice/89c994f47eb2b4047d575327-4d1e1c2e6131.ogg",
+    "fallback": "assets/voice/89c994f47eb2b4047d575327-4d1e1c2e6131.mp3",
+    "text": "Theta is the polar angle measured from the applied field. It distinguishes the pole facing the field from a point around the equator."
+  },
+  "4.24/variables/r": {
+    "duration": 7.846,
+    "file": "assets/voice/5c5eb095471dd7954bc358eb-5afde3c454ae.ogg",
+    "fallback": "assets/voice/5c5eb095471dd7954bc358eb-5afde3c454ae.mp3",
+    "text": "Little r measures distance from the center to the probe. Compare it with the two material radii to decide which potential formula applies."
+  },
+  "4.24/variables/V": {
+    "duration": 7.127,
+    "file": "assets/voice/bb27e94e9a5f5f7426db965b-b1710802791c.ogg",
+    "fallback": "assets/voice/bb27e94e9a5f5f7426db965b-b1710802791c.mp3",
+    "text": "The potential is one number at each point. Its rate of decrease in any direction gives the electric field component in that direction."
+  },
+  "4.24/variables/Eθ": {
+    "duration": 9.527,
+    "file": "assets/voice/8d19e1121fbd31f618d8a80b-6ed826c3e4b9.ogg",
+    "fallback": "assets/voice/8d19e1121fbd31f618d8a80b-6ed826c3e4b9.mp3",
+    "text": "E theta is the field component along a meridian in the direction of increasing theta. At fixed radius, divide the voltage drop by the small arc length to measure it."
   },
   "4.21/steps/0/0": {
     "duration": 4.726,
@@ -477,17 +607,19 @@ const recordedVoice = {
     ]
   },
   "4.21/foundation": {
-    "duration": 21.447,
-    "file": "assets/voice/6b62e06af7077e4ccf775370-62654f579389.ogg",
-    "fallback": "assets/voice/6b62e06af7077e4ccf775370-62654f579389.mp3",
-    "text": "Look at a long coaxial cable end on. The charge is spread along the inner conductor, so draw an imaginary tube around a short length of it. Its curved wall carries the flux. Double the radius and that wall has twice the area. The displacement falls by half. To find a voltage, we'll add the electric field times each little step across the gap.",
+    "duration": 33.986,
+    "file": "assets/voice/0ff06da7df76fe12c8bc9244-6a3fb58bfe53.ogg",
+    "fallback": "assets/voice/0ff06da7df76fe12c8bc9244-6a3fb58bfe53.mp3",
+    "text": "Look at a long coaxial cable end on. Draw an imaginary cylinder around a short length of the charged inner wire. The electric displacement field, which we call D, points radially through its curved wall. Nothing is moving here. Multiply the outward D by the wall area and you get the free charge inside, in coulombs. Double the radius at the same length and you enclose the same charge with twice the wall area. So D, measured in coulombs per square meter, falls by half. Divide D by the local permittivity to get the electric field you need for the voltage drop.",
     "sentenceStarts": [
       0,
-      2.575,
-      7.88,
-      10.675,
-      14.42,
-      16.77
+      3.11,
+      7.24,
+      12.985,
+      14.58,
+      19.6,
+      25.845,
+      29.465
     ]
   },
   "4.21/worked": {
@@ -517,32 +649,82 @@ const recordedVoice = {
     ]
   },
   "4.21/symbols": {
-    "duration": 21.686,
-    "file": "assets/voice/118d60478281cea57bf0f5be-4d20cc7751b1.ogg",
-    "fallback": "assets/voice/118d60478281cea57bf0f5be-4d20cc7751b1.mp3",
-    "text": "Here are the labels for our two-leg trip. Lambda is charge per unit length on the inner conductor. Little a is the start, b is the material boundary, and c is the finish. The moving radius is s. Epsilon is the permittivity where your foot is standing. Each leg gets its own logarithm and its own epsilon. Add the drops to find the voltage for that one lambda.",
+    "duration": 45.066,
+    "file": "assets/voice/912eb6bef87023669b27f32f-ff643ba32945.ogg",
+    "fallback": "assets/voice/912eb6bef87023669b27f32f-ff643ba32945.mp3",
+    "text": "Here are the labels for our two-leg trip. Lambda is charge per unit length on the inner conductor. Little a is the radius of the inner conductor, where our walk begins. Little b marks the boundary between the two materials. Little c is the radius where our walk reaches the outer conductor. The moving radius is s. Epsilon is the permittivity where your foot is standing. Each leg gets its own logarithm and its own epsilon. Add the drops to find the voltage for that one lambda.",
     "sentenceStarts": [
       0,
-      2.835,
-      6.145,
-      10.75,
-      12.68,
-      15.29,
-      18.64
+      4.705,
+      9.76,
+      15.18,
+      20.25,
+      25.995,
+      29.81,
+      34.94,
+      40.06
     ]
   },
   "4.21/review": {
-    "duration": 20.567,
-    "file": "assets/voice/b5bc67fbb5b76c2af3c24738-43e4e4a61c44.ogg",
-    "fallback": "assets/voice/b5bc67fbb5b76c2af3c24738-43e4e4a61c44.mp3",
+    "duration": 29.966,
+    "file": "assets/voice/b5bc67fbb5b76c2af3c24738-5557f1085822.ogg",
+    "fallback": "assets/voice/b5bc67fbb5b76c2af3c24738-5557f1085822.mp3",
     "text": "Before we start the problem, let's define the variables we'll be working with. Lambda is free charge per length of cable. For displacement, circle the cylindrical form because flux crosses the curved wall. For voltage, circle the field integral and change permittivity at the middle radius. For capacitance, circle the coaxial result per unit length.",
     "sentenceStarts": [
       0,
-      4.695,
-      7.54,
-      12.34,
-      16.935
+      6.575,
+      11.3,
+      17.98,
+      24.455
     ]
+  },
+  "4.21/variables/a": {
+    "duration": 5.447,
+    "file": "assets/voice/7f23c42af2e91df7388c431b-292c05717df7.ogg",
+    "fallback": "assets/voice/7f23c42af2e91df7388c431b-292c05717df7.mp3",
+    "text": "Little a is the radius of the inner conductor. Start the radial voltage integral there."
+  },
+  "4.21/variables/b": {
+    "duration": 6.327,
+    "file": "assets/voice/4bc7ac0570b723ff29fcd63f-20ccebe776b7.ogg",
+    "fallback": "assets/voice/4bc7ac0570b723ff29fcd63f-20ccebe776b7.mp3",
+    "text": "Little b is the radius where one dielectric meets the other. Split the voltage integral there because the permittivity changes."
+  },
+  "4.21/variables/c": {
+    "duration": 7.287,
+    "file": "assets/voice/4e138aeeb43720cf9fda5032-15ae27cf7782.ogg",
+    "fallback": "assets/voice/4e138aeeb43720cf9fda5032-15ae27cf7782.mp3",
+    "text": "Little c marks the inside surface of the outer conductor. It is the endpoint of the radial walk across both dielectrics."
+  },
+  "4.21/variables/s": {
+    "duration": 7.606,
+    "file": "assets/voice/65d18f54bbde79837c13478e-7cda722d9a79.ogg",
+    "fallback": "assets/voice/65d18f54bbde79837c13478e-7cda722d9a79.mp3",
+    "text": "Little s is the distance of your probe from the cable axis. The cylindrical surface at that distance is where you count displacement flux."
+  },
+  "4.21/variables/λ": {
+    "duration": 6.566,
+    "file": "assets/voice/77e7364a5e9e56eccbaf0357-e98781e68a5d.ogg",
+    "fallback": "assets/voice/77e7364a5e9e56eccbaf0357-e98781e68a5d.mp3",
+    "text": "Lambda is the free charge on the inner conductor per unit length. Multiply it by your cylinder's length to get the enclosed charge."
+  },
+  "4.21/variables/ε": {
+    "duration": 7.527,
+    "file": "assets/voice/16c174a82967ba14a32fdde3-56aa64659e2e.ogg",
+    "fallback": "assets/voice/16c174a82967ba14a32fdde3-56aa64659e2e.mp3",
+    "text": "Epsilon is the permittivity at the probe. Divide displacement by that value to find the field in the particular material you are crossing."
+  },
+  "4.21/variables/D": {
+    "duration": 13.687,
+    "file": "assets/voice/3168b3db96e2a1e2cd22d998-967adf8edc98.ogg",
+    "fallback": "assets/voice/3168b3db96e2a1e2cd22d998-967adf8edc98.mp3",
+    "text": "D is the electric displacement field. Here it points away from a positively charged wire. Multiply its outward component by the cylinder's curved area and you get the free charge inside. The units are coulombs per square meter."
+  },
+  "4.21/variables/ΔV": {
+    "duration": 6.087,
+    "file": "assets/voice/30715506f0c226e079072cc5-91b0a44d0405.ogg",
+    "fallback": "assets/voice/30715506f0c226e079072cc5-91b0a44d0405.mp3",
+    "text": "Delta V is the potential difference between the conductors. Add the voltage drops across the two materials to get it."
   },
   "4.22/steps/0/0": {
     "duration": 5.527,
@@ -636,31 +818,61 @@ const recordedVoice = {
     ]
   },
   "4.22/symbols": {
-    "duration": 21.846,
-    "file": "assets/voice/c774c944de396886e14a29d5-43578a5007d0.ogg",
-    "fallback": "assets/voice/c774c944de396886e14a29d5-43578a5007d0.mp3",
+    "duration": 33.127,
+    "file": "assets/voice/c774c944de396886e14a29d5-40d43ca504b5.ogg",
+    "fallback": "assets/voice/c774c944de396886e14a29d5-40d43ca504b5.mp3",
     "text": "Back to the spring that pushes back. E zero is the field we apply. E in is what's left inside. P measures dipole moment per volume, so it tells us how much charge builds up on the flanks. Chi is the susceptibility, which tells us how much P a given internal field produces. We need both relations because the same P has to satisfy them both.",
     "sentenceStarts": [
       0,
-      2.4,
-      4.84,
-      6.98,
-      12.625,
-      17.68
+      4.28,
+      8.6,
+      12.62,
+      20.145,
+      27.08
     ]
   },
   "4.22/review": {
-    "duration": 20.486,
-    "file": "assets/voice/f66bf03e26725d3343117f49-893ac49a7a48.ogg",
-    "fallback": "assets/voice/f66bf03e26725d3343117f49-893ac49a7a48.mp3",
+    "duration": 29.887,
+    "file": "assets/voice/f66bf03e26725d3343117f49-2062800fe5d6.ogg",
+    "fallback": "assets/voice/f66bf03e26725d3343117f49-2062800fe5d6.mp3",
     "text": "Before we start the problem, let's define the variables we'll be working with. The applied field pulls the charges apart. Polarization is dipole moment per volume, so circle its linear response to the internal field. Susceptibility measures that response. For the electric field, circle the cylinder result, where the exposed charges oppose the applied field.",
     "sentenceStarts": [
       0,
-      4.465,
-      6.89,
-      12.58,
-      14.96
+      6.345,
+      10.65,
+      18.22,
+      22.48
     ]
+  },
+  "4.22/variables/E₀": {
+    "duration": 7.766,
+    "file": "assets/voice/b60ad79ba57ff214fdf9af44-c35b96400b25.ogg",
+    "fallback": "assets/voice/b60ad79ba57ff214fdf9af44-c35b96400b25.mp3",
+    "text": "E zero is the field you apply from outside. It is the starting contribution to the field that an atom inside the cylinder experiences."
+  },
+  "4.22/variables/P": {
+    "duration": 8.326,
+    "file": "assets/voice/4e5d0118eb1c91024edb11a1-4778ce95c17d.ogg",
+    "fallback": "assets/voice/4e5d0118eb1c91024edb11a1-4778ce95c17d.mp3",
+    "text": "Polarization is the electric dipole moment in each unit volume. The ends of those dipoles expose charge on opposite sides of the cylinder."
+  },
+  "4.22/variables/Eᵦ": {
+    "duration": 7.287,
+    "file": "assets/voice/ceb4aa3a3b145bd91b66f60f-1e03215ce12d.ogg",
+    "fallback": "assets/voice/ceb4aa3a3b145bd91b66f60f-1e03215ce12d.mp3",
+    "text": "The bound-charge field is the field made by the displaced material charges. In this cylinder it points against the applied field."
+  },
+  "4.22/variables/Eᵢₙ": {
+    "duration": 9.447,
+    "file": "assets/voice/9f293599b91681131c5e4217-c2a4cb1b1257.ogg",
+    "fallback": "assets/voice/9f293599b91681131c5e4217-c2a4cb1b1257.mp3",
+    "text": "The internal field is the net field inside the cylinder. Add the applied field and the field of the bound charges before calculating the material response."
+  },
+  "4.22/variables/χ": {
+    "duration": 8.646,
+    "file": "assets/voice/0d1026896ba6681074c94d56-c3e2ab8a4cc5.ogg",
+    "fallback": "assets/voice/0d1026896ba6681074c94d56-c3e2ab8a4cc5.mp3",
+    "text": "Chi is the electric susceptibility. Multiply it by the vacuum permittivity and the internal field to find the polarization of this linear material."
   },
   "4.26/steps/0/0": {
     "duration": 4.487,
@@ -752,32 +964,81 @@ const recordedVoice = {
     ]
   },
   "4.26/symbols": {
-    "duration": 20.727,
-    "file": "assets/voice/9881e355171f59187039aa2d-6cb68f8f955c.ogg",
-    "fallback": "assets/voice/9881e355171f59187039aa2d-6cb68f8f955c.mp3",
-    "text": "Think of each thin shell as one entry on an energy bill. Capital Q is the charge we hold fixed. The radii a and b tell us where the coating starts and ends. Little r locates the shell we're pricing. Little u is energy per unit volume. Multiply it by the shell volume and add the entries. Capital W is the total, including the vacuum outside.",
+    "duration": 41.666,
+    "file": "assets/voice/51769ee203e61c6fce2c53ca-8ab0b104832a.ogg",
+    "fallback": "assets/voice/51769ee203e61c6fce2c53ca-8ab0b104832a.mp3",
+    "text": "Think of each thin shell as one entry on an energy bill. Capital Q is the charge we hold fixed. Little a marks the inner edge of the coating, right at the metal surface. Little b marks its outer edge, where the vacuum begins. Little r locates the shell we're pricing. Little u is energy per unit volume. Multiply it by the shell volume and add the entries. Capital W is the total, including the vacuum outside.",
     "sentenceStarts": [
       0,
-      3.46,
-      6.08,
-      9.535,
-      11.56,
-      14.0,
-      17.15
+      6.2,
+      10.93,
+      16.425,
+      21.57,
+      26.155,
+      30.74,
+      35.795
     ]
   },
   "4.26/review": {
-    "duration": 20.646,
-    "file": "assets/voice/7e0b5528042967a69a427059-b3a1807265fb.ogg",
-    "fallback": "assets/voice/7e0b5528042967a69a427059-b3a1807265fb.mp3",
+    "duration": 30.047,
+    "file": "assets/voice/7e0b5528042967a69a427059-8ddf21063c56.ogg",
+    "fallback": "assets/voice/7e0b5528042967a69a427059-8ddf21063c56.mp3",
     "text": "Before we start the problem, let's define the variables we'll be working with. Capital Q is the free charge on the metal core. Energy density measures joules per cubic meter, so circle half the electric field times displacement in this linear material. For work, circle the coated sphere result. Include shells in the vacuum as well as in the coating.",
     "sentenceStarts": [
       0,
-      4.555,
-      7.755,
-      14.82,
-      17.4
+      6.435,
+      11.515,
+      20.46,
+      24.92
     ]
+  },
+  "4.26/variables/Q": {
+    "duration": 6.966,
+    "file": "assets/voice/65ddaefefc404ec4d847eefe-3c315d711aa2.ogg",
+    "fallback": "assets/voice/65ddaefefc404ec4d847eefe-3c315d711aa2.mp3",
+    "text": "Capital Q is the free charge held on the metal. Holding it fixed lets us compare the energy stored with different coatings."
+  },
+  "4.26/variables/a": {
+    "duration": 7.367,
+    "file": "assets/voice/a554ca78dd751af8aa261d90-a369a78985b3.ogg",
+    "fallback": "assets/voice/a554ca78dd751af8aa261d90-a369a78985b3.mp3",
+    "text": "Little a is the radius of the metal core. The field energy outside the conductor starts accumulating at that radius."
+  },
+  "4.26/variables/b": {
+    "duration": 7.766,
+    "file": "assets/voice/03b52b35ac0303cdfc744742-2e4ee1cb40a8.ogg",
+    "fallback": "assets/voice/03b52b35ac0303cdfc744742-2e4ee1cb40a8.mp3",
+    "text": "Little b is the outer radius of the coating. Beyond it the field energy must be calculated with the vacuum permittivity."
+  },
+  "4.26/variables/r": {
+    "duration": 7.846,
+    "file": "assets/voice/4b76e1cf4da16bb657d4a1a4-4898ac3b5832.ogg",
+    "fallback": "assets/voice/4b76e1cf4da16bb657d4a1a4-4898ac3b5832.mp3",
+    "text": "Little r locates a thin spherical shell. Use its radius to find both the local field and the area of that shell."
+  },
+  "4.26/variables/u": {
+    "duration": 6.886,
+    "file": "assets/voice/f7fc8d336d80f15d01f277f4-668605ba914c.ogg",
+    "fallback": "assets/voice/f7fc8d336d80f15d01f277f4-668605ba914c.mp3",
+    "text": "Little u is stored energy per unit volume. Multiply it by a thin shell's volume to count only the energy in that shell."
+  },
+  "4.26/variables/W": {
+    "duration": 6.726,
+    "file": "assets/voice/2496f7ad9f7757b47f06daad-65071d484762.ogg",
+    "fallback": "assets/voice/2496f7ad9f7757b47f06daad-65071d484762.mp3",
+    "text": "Capital W is the total stored energy. Add up the energies of the shells in the dielectric and in the vacuum beyond it."
+  },
+  "4.26/variables/E": {
+    "duration": 8.166,
+    "file": "assets/voice/d34a6f6e8405539b600e2564-745da8b00a22.ogg",
+    "fallback": "assets/voice/d34a6f6e8405539b600e2564-745da8b00a22.mp3",
+    "text": "The electric field is the force per unit charge at the shell. In this linear material, half its dot product with displacement gives energy per volume."
+  },
+  "4.26/variables/D": {
+    "duration": 8.246,
+    "file": "assets/voice/65abc00044d4bc1adec23436-521172305fff.ogg",
+    "fallback": "assets/voice/65abc00044d4bc1adec23436-521172305fff.mp3",
+    "text": "Displacement measures the flux due to the free charge on the metal. Spherical symmetry lets you get its magnitude by dividing that charge by the shell area."
   },
   "5.14/steps/0/0": {
     "duration": 6.726,
@@ -883,31 +1144,75 @@ const recordedVoice = {
     ]
   },
   "5.14/symbols": {
-    "duration": 22.407,
-    "file": "assets/voice/1ea4b0e1a907762e266d598f-7322fc27f3dd.ogg",
-    "fallback": "assets/voice/1ea4b0e1a907762e266d598f-7322fc27f3dd.mp3",
-    "text": "Imagine counting people through a gate. Current density J tells you the traffic per unit area. Here J equals k times the distance from the axis. The wire ends at radius a, and the specified total current I sets k. Your counting disk ends at radius s. Add the traffic only up to s to get the enclosed current that makes the field around your loop.",
+    "duration": 36.767,
+    "file": "assets/voice/05fb687c00109bc37e45f0b4-00b04d13e608.ogg",
+    "fallback": "assets/voice/05fb687c00109bc37e45f0b4-00b04d13e608.mp3",
+    "text": "Imagine counting people through a gate. Current density J tells you the traffic per unit area. Here J equals k times the distance from the axis. Little a is the radius where the wire ends. Capital I is the specified total current, which fixes the value of k. Your counting disk ends at radius s. Add the traffic only up to s to get the enclosed current that makes the field around your loop.",
     "sentenceStarts": [
       0,
-      2.22,
-      6.0,
-      9.47,
-      14.6,
-      17.215
+      4.02,
+      9.36,
+      14.535,
+      19.09,
+      25.825,
+      30.295
     ]
   },
   "5.14/review": {
-    "duration": 18.806,
-    "file": "assets/voice/0e83c1a1d17b906bf7350649-f695f5b475f6.ogg",
-    "fallback": "assets/voice/0e83c1a1d17b906bf7350649-f695f5b475f6.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Little s is the counting radius and a is the wire radius. For current, circle the flux of current density through the disk. For magnetic field, circle the wire form and the two interior cases. A loop inside a surface current catches none of it.",
+    "duration": 31.206,
+    "file": "assets/voice/09b4bd447b5d5e6376617f5d-9c6851e36ab2.ogg",
+    "fallback": "assets/voice/09b4bd447b5d5e6376617f5d-9c6851e36ab2.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Little s is the radius of the loop used to count the current. Little a is the wire radius. For current, circle the flux of current density through the disk. For magnetic field, circle the wire form and the two interior cases. A loop inside a surface current catches none of it.",
     "sentenceStarts": [
       0,
-      4.48,
-      8.33,
-      11.69,
-      15.925
+      6.545,
+      11.48,
+      15.205,
+      20.51,
+      26.305
     ]
+  },
+  "5.14/variables/a": {
+    "duration": 5.527,
+    "file": "assets/voice/bd1be4036381d8f58f4099e3-96561a750cef.ogg",
+    "fallback": "assets/voice/bd1be4036381d8f58f4099e3-96561a750cef.mp3",
+    "text": "Little a is the wire radius. Once your counting loop reaches it, the loop encloses the whole current."
+  },
+  "5.14/variables/s": {
+    "duration": 7.606,
+    "file": "assets/voice/8c2ed363725b5e5753229e6e-4a751163e046.ogg",
+    "fallback": "assets/voice/8c2ed363725b5e5753229e6e-4a751163e046.mp3",
+    "text": "Little s measures distance from the wire axis to the counting loop. Inside the wire, that distance sets how much current the loop surrounds."
+  },
+  "5.14/variables/I": {
+    "duration": 6.646,
+    "file": "assets/voice/9973e3df622fb2ac09df3427-c1361e9a8290.ogg",
+    "fallback": "assets/voice/9973e3df622fb2ac09df3427-c1361e9a8290.mp3",
+    "text": "Capital I is the total current through the full wire cross section. Use it to set the scale of the current density."
+  },
+  "5.14/variables/J": {
+    "duration": 6.247,
+    "file": "assets/voice/edd1419e282c14385fecc978-ff25138fd07b.ogg",
+    "fallback": "assets/voice/edd1419e282c14385fecc978-ff25138fd07b.mp3",
+    "text": "Current density is current per unit area. Add its contributions over the disk inside your loop to get the enclosed current."
+  },
+  "5.14/variables/k": {
+    "duration": 7.846,
+    "file": "assets/voice/cb8f9bfdcfc6d11060116497-789ea5c20ef8.ogg",
+    "fallback": "assets/voice/cb8f9bfdcfc6d11060116497-789ea5c20ef8.mp3",
+    "text": "Little k tells how fast current density grows with radius. Choose it so the current integrated over the entire wire equals the specified total."
+  },
+  "5.14/variables/Iₑ": {
+    "duration": 8.806,
+    "file": "assets/voice/227050bccd261e1a8e5ae0e2-d7248d44953c.ogg",
+    "fallback": "assets/voice/227050bccd261e1a8e5ae0e2-d7248d44953c.mp3",
+    "text": "Enclosed current counts only the current passing through the disk bounded by your loop. It is the current that enters Ampere's law for that loop."
+  },
+  "5.14/variables/B": {
+    "duration": 7.046,
+    "file": "assets/voice/9498a3b146f3e916d08477b2-1131545c15cb.ogg",
+    "fallback": "assets/voice/9498a3b146f3e916d08477b2-1131545c15cb.mp3",
+    "text": "The magnetic field points around the wire. Its circulation around a circular loop measures the current enclosed by that loop."
   },
   "5.15/steps/0/0": {
     "duration": 4.806,
@@ -1001,32 +1306,68 @@ const recordedVoice = {
     ]
   },
   "5.15/symbols": {
-    "duration": 19.767,
-    "file": "assets/voice/d81392298301b18e162b93c5-47da8df5122b.ogg",
-    "fallback": "assets/voice/d81392298301b18e162b93c5-47da8df5122b.mp3",
+    "duration": 32.926,
+    "file": "assets/voice/d81392298301b18e162b93c5-a003c0b6caf2.ogg",
+    "fallback": "assets/voice/d81392298301b18e162b93c5-a003c0b6caf2.mp3",
     "text": "Label the deck of cards. J is current per area through the rectangle. Little z is the signed height above the middle. Little a is the height of the top card. L is the length of a horizontal leg. The rectangle counts current only where it cuts cards. The field component we want is B along y, so keep its direction when you trace the upper leg.",
     "sentenceStarts": [
       0,
-      2.185,
-      5.02,
-      7.485,
-      9.51,
-      11.65,
-      14.75
+      4.065,
+      8.78,
+      13.125,
+      17.03,
+      21.05,
+      26.03
     ]
   },
   "5.15/review": {
-    "duration": 20.966,
-    "file": "assets/voice/cac8a6354cf9d4500d4c166b-e643300dcc6b.ogg",
-    "fallback": "assets/voice/cac8a6354cf9d4500d4c166b-e643300dcc6b.mp3",
+    "duration": 30.366,
+    "file": "assets/voice/cac8a6354cf9d4500d4c166b-be725ec0eded.ogg",
+    "fallback": "assets/voice/cac8a6354cf9d4500d4c166b-be725ec0eded.mp3",
     "text": "Before we start the problem, let's define the variables we'll be working with. Capital J is current per unit area through our rectangle. For current, circle the area integral because only the slab inside the rectangle contributes. For magnetic field, circle the signed slab form. Height sets the sign, and the half thickness limits the magnitude.",
     "sentenceStarts": [
       0,
-      4.785,
-      8.86,
-      14.32,
-      17.3
+      6.665,
+      12.62,
+      19.96,
+      24.82
     ]
+  },
+  "5.15/variables/J": {
+    "duration": 9.207,
+    "file": "assets/voice/bc30d71d7f759c4609ee5ef3-b311322809fc.ogg",
+    "fallback": "assets/voice/bc30d71d7f759c4609ee5ef3-b311322809fc.mp3",
+    "text": "Capital J is current per unit cross-sectional area in the slab. Multiply by the part of the rectangle cut by current to find the enclosed current."
+  },
+  "5.15/variables/z": {
+    "duration": 7.046,
+    "file": "assets/voice/7f0f5b9ebc282142471f107a-80ce91f465b1.ogg",
+    "fallback": "assets/voice/7f0f5b9ebc282142471f107a-80ce91f465b1.mp3",
+    "text": "Little z is signed height from the middle of the slab. Its sign distinguishes the two sides where the magnetic field points in opposite directions."
+  },
+  "5.15/variables/a": {
+    "duration": 6.966,
+    "file": "assets/voice/7ac3bf370f22ca11c3567fdc-5dc04df537ce.ogg",
+    "fallback": "assets/voice/7ac3bf370f22ca11c3567fdc-5dc04df537ce.mp3",
+    "text": "Little a is the half thickness of the slab. Beyond that height a taller rectangle encloses no additional current."
+  },
+  "5.15/variables/L": {
+    "duration": 8.086,
+    "file": "assets/voice/db8341acba4736092e6fb203-d5cee09aa4f7.ogg",
+    "fallback": "assets/voice/db8341acba4736092e6fb203-d5cee09aa4f7.mp3",
+    "text": "Capital L is the length of a horizontal leg of the counting rectangle. It enters both the circulation and the area pierced by the current."
+  },
+  "5.15/variables/Bᵧ": {
+    "duration": 8.246,
+    "file": "assets/voice/a5fec9b283045e6e43032a5a-4dbd8caca37b.ogg",
+    "fallback": "assets/voice/a5fec9b283045e6e43032a5a-4dbd8caca37b.mp3",
+    "text": "The field along y is the signed magnetic field parallel to the slab. Keep its sign when you trace the horizontal sides of the rectangle."
+  },
+  "5.15/variables/h": {
+    "duration": 9.527,
+    "file": "assets/voice/2d968d322290cd5270229691-12604ab98476.ogg",
+    "fallback": "assets/voice/2d968d322290cd5270229691-12604ab98476.mp3",
+    "text": "Little h is the height of the upper leg above the midplane. Its partner sits equally far below, so the two legs give equal contributions to circulation."
   },
   "5.18/steps/0/0": {
     "duration": 4.646,
@@ -1145,31 +1486,75 @@ const recordedVoice = {
     ]
   },
   "5.18/symbols": {
-    "duration": 19.686,
-    "file": "assets/voice/6a31472ccbb5bac6f521cf6a-ae9b10077b62.ogg",
-    "fallback": "assets/voice/6a31472ccbb5bac6f521cf6a-ae9b10077b62.mp3",
-    "text": "Picture a turnstile on each plate. Sigma tells us how much charge sits on a square meter, and v how fast that area sweeps past. Their signed product gives K, the current per unit width. For the push on the upper plate we need B from the lower one. Take K cross that external B. The result is force per square meter.",
+    "duration": 34.926,
+    "file": "assets/voice/9008d6a939838214f1f01b9a-2601aeaca9a7.ogg",
+    "fallback": "assets/voice/9008d6a939838214f1f01b9a-2601aeaca9a7.mp3",
+    "text": "Picture a turnstile on each plate. Sigma tells us how much charge sits on a square meter of plate. Little v tells us how fast that plate sweeps past. Their signed product gives K, the current per unit width. For the push on the upper plate we need B from the lower one. Take K cross that external B. The result is force per square meter.",
     "sentenceStarts": [
       0,
-      2.745,
-      8.425,
-      11.615,
-      15.01,
-      17.345
+      4.67,
+      9.925,
+      15.345,
+      21.39,
+      26.51,
+      30.76
     ]
   },
   "5.18/review": {
-    "duration": 21.607,
-    "file": "assets/voice/c00dd1e4d801cbf4341ddbc8-6fd8ab21d041.ogg",
-    "fallback": "assets/voice/c00dd1e4d801cbf4341ddbc8-6fd8ab21d041.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Sigma is charge per plate area, and v is plate speed. For sheet current, circle charge density times velocity. For magnetic field, circle the gap result to predict the compass reading. For pressure, circle the two sheet forces and their ratio, using only the other sheet to push the upper one.",
+    "duration": 34.407,
+    "file": "assets/voice/17cfdadfa5322601535469d2-8e1270b4d78c.ogg",
+    "fallback": "assets/voice/17cfdadfa5322601535469d2-8e1270b4d78c.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Sigma is charge per plate area. Little v is the speed of the moving plates. For sheet current, circle charge density times velocity. For magnetic field, circle the gap result to predict the compass reading. For pressure, circle the two sheet forces and their ratio, using only the other sheet to push the upper one.",
     "sentenceStarts": [
       0,
-      4.09,
-      8.005,
-      11.955,
-      15.84
+      5.9,
+      10.695,
+      14.83,
+      20.6,
+      26.375
     ]
+  },
+  "5.18/variables/σ": {
+    "duration": 7.287,
+    "file": "assets/voice/f6b804cce17d872d7452a46f-6ae8b53b3e94.ogg",
+    "fallback": "assets/voice/f6b804cce17d872d7452a46f-6ae8b53b3e94.mp3",
+    "text": "Sigma is charge per unit plate area. Its sign tells you whether the conventional sheet current follows the moving plate or runs the other way."
+  },
+  "5.18/variables/v": {
+    "duration": 7.766,
+    "file": "assets/voice/12c43927de1d09e6135d1ac4-fdf9499843dd.ogg",
+    "fallback": "assets/voice/12c43927de1d09e6135d1ac4-fdf9499843dd.mp3",
+    "text": "Little v is the velocity shared by the plates. Multiply it by the signed surface charge density to find the current on each plate."
+  },
+  "5.18/variables/K": {
+    "duration": 8.086,
+    "file": "assets/voice/0e2a46c92b7a54ddfc6b8bcc-8c6fcde32796.ogg",
+    "fallback": "assets/voice/0e2a46c92b7a54ddfc6b8bcc-8c6fcde32796.mp3",
+    "text": "The sheet current is current per unit width, measured across a line on the plate. It sets the magnetic field produced by that moving sheet of charge."
+  },
+  "5.18/variables/B₊": {
+    "duration": 6.966,
+    "file": "assets/voice/49a742ec1d1aea9ef8d675ef-47825811752a.ogg",
+    "fallback": "assets/voice/49a742ec1d1aea9ef8d675ef-47825811752a.mp3",
+    "text": "This is the field made by the upper sheet alone. Leave its own field out when calculating the force on that sheet."
+  },
+  "5.18/variables/B₋": {
+    "duration": 7.046,
+    "file": "assets/voice/3366f73c16a80bd5937e67c6-9d0d4c4b4ce4.ogg",
+    "fallback": "assets/voice/3366f73c16a80bd5937e67c6-9d0d4c4b4ce4.mp3",
+    "text": "This is the field made by the lower sheet alone. It supplies the external magnetic field that pushes on the current of the upper plate."
+  },
+  "5.18/variables/B": {
+    "duration": 6.006,
+    "file": "assets/voice/3cac828cf6a71ea3758da1ba-a9959658e313.ogg",
+    "fallback": "assets/voice/3cac828cf6a71ea3758da1ba-a9959658e313.mp3",
+    "text": "The combined magnetic field is what a compass measures. Add the two sheet fields with their directions to find it."
+  },
+  "5.18/variables/Π": {
+    "duration": 7.447,
+    "file": "assets/voice/0dcedbca684934e5a71a06ad-fe00e4cb8a73.ogg",
+    "fallback": "assets/voice/0dcedbca684934e5a71a06ad-fe00e4cb8a73.mp3",
+    "text": "Here we want magnetic force per unit area of plate. Take the sheet current crossed with the other plate's field to get that force density."
   },
   "5.37/steps/0/0": {
     "duration": 5.527,
@@ -1312,32 +1697,70 @@ const recordedVoice = {
     ]
   },
   "5.37/symbols": {
-    "duration": 23.607,
-    "file": "assets/voice/9c0461f3de3ffd417f55cc26-d929e74866e7.ogg",
-    "fallback": "assets/voice/9c0461f3de3ffd417f55cc26-d929e74866e7.mp3",
-    "text": "The loop's calling card is its moment, m. I is the current and capital R is the loop radius. Multiply I by the disk area to get the size of m. Your right thumb gives its direction. Little r is how far the observer is from the center. On the axis we use z. Compare that distance with R before treating the loop as a tiny bar magnet.",
+    "duration": 37.447,
+    "file": "assets/voice/1d1b4743669ef8b53b84af21-f516f2f90898.ogg",
+    "fallback": "assets/voice/1d1b4743669ef8b53b84af21-f516f2f90898.mp3",
+    "text": "The loop's calling card is its moment, m. Capital I is the current around the loop. Capital R is the loop radius. Multiply I by the disk area to get the size of m. Your right thumb gives its direction. Little r is how far the observer is from the center. On the axis we use z. Compare that distance with R before treating the loop as a tiny bar magnet.",
     "sentenceStarts": [
       0,
-      3.145,
-      6.83,
-      10.235,
-      12.775,
-      16.575,
-      18.91
+      5.11,
+      9.185,
+      13.295,
+      18.81,
+      22.82,
+      27.775,
+      31.52
     ]
   },
   "5.37/review": {
-    "duration": 21.366,
-    "file": "assets/voice/033999e4f066c59ef62e383f-9a72ca1f40b3.ogg",
-    "fallback": "assets/voice/033999e4f066c59ef62e383f-9a72ca1f40b3.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Capital I is the loop current and R its radius. For area, circle the disk because the wire encloses a circle. For moment, circle current times oriented area. For magnetic field, circle the exact axial loop result and the distant dipole form to compare their limits.",
+    "duration": 33.047,
+    "file": "assets/voice/1d2ac7e0e87be7d9aabd2ef5-6927c3a6d651.ogg",
+    "fallback": "assets/voice/1d2ac7e0e87be7d9aabd2ef5-6927c3a6d651.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Capital I is the loop current. Capital R is the loop radius. For area, circle the disk because the wire encloses a circle. For moment, circle current times oriented area. For magnetic field, circle the exact axial loop result and the distant dipole form to compare their limits.",
     "sentenceStarts": [
       0,
-      4.495,
-      7.55,
-      11.625,
-      14.95
+      6.45,
+      10.465,
+      14.65,
+      20.28,
+      25.325
     ]
+  },
+  "5.37/variables/I": {
+    "duration": 8.406,
+    "file": "assets/voice/b1cf64058c687ecc0c93b682-3e72b5f0617f.ogg",
+    "fallback": "assets/voice/b1cf64058c687ecc0c93b682-3e72b5f0617f.mp3",
+    "text": "Capital I is the current around the loop. Its size sets the field strength, and its direction sets the direction of the magnetic moment."
+  },
+  "5.37/variables/R": {
+    "duration": 8.086,
+    "file": "assets/voice/86f98977baabf4b943d938dc-734024dcc4e4.ogg",
+    "fallback": "assets/voice/86f98977baabf4b943d938dc-734024dcc4e4.mp3",
+    "text": "Capital R is the loop radius. It sets the enclosed area and helps you judge whether an observer is far enough away for the dipole approximation."
+  },
+  "5.37/variables/m": {
+    "duration": 7.766,
+    "file": "assets/voice/9b040d58cfa782321243dc3a-16e059e71e5f.ogg",
+    "fallback": "assets/voice/9b040d58cfa782321243dc3a-16e059e71e5f.mp3",
+    "text": "Little m is the magnetic moment of the loop. Its magnitude is current times enclosed area, and its direction follows the right-hand rule."
+  },
+  "5.37/variables/r": {
+    "duration": 6.726,
+    "file": "assets/voice/64eda5c0fa2447c4c4874f1e-3500b1b02d5a.ogg",
+    "fallback": "assets/voice/64eda5c0fa2447c4c4874f1e-3500b1b02d5a.mp3",
+    "text": "Little r is distance from the loop center to the observer. Compare it with the loop radius before using a distant dipole field."
+  },
+  "5.37/variables/z": {
+    "duration": 8.166,
+    "file": "assets/voice/8494013c9154f898cda30c6e-a49527ed875d.ogg",
+    "fallback": "assets/voice/8494013c9154f898cda30c6e-a49527ed875d.mp3",
+    "text": "Little z gives the observer's position along the loop axis. On that line the sideways field contributions from opposite pieces of wire cancel."
+  },
+  "5.37/variables/B": {
+    "duration": 7.846,
+    "file": "assets/voice/4c4278f312d34e4f3ac8bf31-875e1eeafb70.ogg",
+    "fallback": "assets/voice/4c4278f312d34e4f3ac8bf31-875e1eeafb70.mp3",
+    "text": "The axial magnetic field is what a probe on the loop axis reads. Contributions along the axis add when the sideways contributions cancel."
   },
   "5.39/steps/0/0": {
     "duration": 5.527,
@@ -1454,32 +1877,90 @@ const recordedVoice = {
     ]
   },
   "5.39/symbols": {
-    "duration": 23.047,
-    "file": "assets/voice/742ff462f24359de1f80bca5-9adbe2a66be4.ogg",
-    "fallback": "assets/voice/742ff462f24359de1f80bca5-9adbe2a66be4.mp3",
-    "text": "Return to the painted stripe. Sigma is charge per area of paint. Capital R is the globe radius, and theta tells which latitude we're painting. R times sine theta is its distance from the spin axis. Omega gives the turn period. The stripe holds a little charge, d q. Divide by the period for its current, then multiply by the flat orbit area for its moment.",
+    "duration": 48.947,
+    "file": "assets/voice/5ac18a9c189c75e8f130c513-71605e96bc99.ogg",
+    "fallback": "assets/voice/5ac18a9c189c75e8f130c513-71605e96bc99.mp3",
+    "text": "Return to the painted stripe. Sigma is charge per area of paint. Capital R is the globe radius. Theta measures the angle from the spin axis to the stripe we're painting. R times sine theta is its distance from the spin axis. Omega gives the turn period. The stripe holds a little charge, d q. Divide the band's charge by the turn period for its current. The area we need is the flat disk enclosed by that orbit. Multiply the current by that area for the band's magnetic moment.",
     "sentenceStarts": [
       0,
-      2.655,
-      5.105,
-      9.735,
-      13.16,
-      15.26,
-      17.85
+      4.155,
+      8.5,
+      12.53,
+      18.085,
+      23.595,
+      27.685,
+      32.47,
+      37.39,
+      43.385
     ]
   },
   "5.39/review": {
-    "duration": 20.567,
-    "file": "assets/voice/3a77b1a6ea6778b0bb3fb13d-a9ee9a3ceeca.ogg",
-    "fallback": "assets/voice/3a77b1a6ea6778b0bb3fb13d-a9ee9a3ceeca.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Omega is angular speed and theta locates a band on the sphere. For period, circle one full turn divided by angular speed. For current, circle the ring charge per revolution time. For magnetic moment, circle the disk and shell results, keeping band area separate from orbit area.",
+    "duration": 32.886,
+    "file": "assets/voice/398dcf9c04388b322799012c-64b8360b3c49.ogg",
+    "fallback": "assets/voice/398dcf9c04388b322799012c-64b8360b3c49.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Omega is angular speed. Theta locates a band on the sphere. For period, circle one full turn divided by angular speed. For current, circle the ring charge per revolution time. For magnetic moment, circle the disk and shell results, keeping band area separate from orbit area.",
     "sentenceStarts": [
       0,
-      4.37,
-      8.36,
-      12.025,
-      15.15
+      5.95,
+      9.98,
+      14.235,
+      19.94,
+      25.075
     ]
+  },
+  "5.39/variables/σ": {
+    "duration": 7.527,
+    "file": "assets/voice/cc5586a65f6efa606f3cf597-cb2a99727d8f.ogg",
+    "fallback": "assets/voice/cc5586a65f6efa606f3cf597-cb2a99727d8f.mp3",
+    "text": "Sigma is charge per unit surface area on the rotating body. Multiply by the curved area of a thin band to find the charge it carries."
+  },
+  "5.39/variables/R": {
+    "duration": 7.447,
+    "file": "assets/voice/02b37c05f6158f7e48b335c4-293ad261f7c9.ogg",
+    "fallback": "assets/voice/02b37c05f6158f7e48b335c4-293ad261f7c9.mp3",
+    "text": "Capital R is the body's radius. Together with the polar angle it fixes how far a rotating band sits from the spin axis."
+  },
+  "5.39/variables/θ": {
+    "duration": 7.127,
+    "file": "assets/voice/b0347ddd595165d1e864618e-4d3d8fb3d60c.ogg",
+    "fallback": "assets/voice/b0347ddd595165d1e864618e-4d3d8fb3d60c.mp3",
+    "text": "Theta is the angle measured from the spin axis. It locates the band and determines the radius of the circle that the band traces."
+  },
+  "5.39/variables/s": {
+    "duration": 7.367,
+    "file": "assets/voice/71980beb3ab0d95ae615ac9c-c3eb28ca1add.ogg",
+    "fallback": "assets/voice/71980beb3ab0d95ae615ac9c-c3eb28ca1add.mp3",
+    "text": "Little s is the band's distance from the spin axis. It is the radius of its orbit, so it sets the flat area enclosed by the current loop."
+  },
+  "5.39/variables/ω": {
+    "duration": 8.326,
+    "file": "assets/voice/30ea03bb8271dfd7ce49f3e4-7b8ce9ebc43a.ogg",
+    "fallback": "assets/voice/30ea03bb8271dfd7ce49f3e4-7b8ce9ebc43a.mp3",
+    "text": "Omega is angular speed in radians per second. One full turn is two pi radians, so dividing two pi by omega gives the revolution time."
+  },
+  "5.39/variables/dq": {
+    "duration": 6.167,
+    "file": "assets/voice/9b1b0559159a17503bea7aea-b770850abd87.ogg",
+    "fallback": "assets/voice/9b1b0559159a17503bea7aea-b770850abd87.mp3",
+    "text": "D q is the small charge on one thin band. Divide it by the time for one revolution to get the current from that band."
+  },
+  "5.39/variables/dI": {
+    "duration": 7.287,
+    "file": "assets/voice/85edbb3dbcb290ee74820351-f96956f9c4e7.ogg",
+    "fallback": "assets/voice/85edbb3dbcb290ee74820351-f96956f9c4e7.mp3",
+    "text": "D I is the small current carried by one rotating band. It is the band's charge passing a fixed point once per revolution."
+  },
+  "5.39/variables/dm": {
+    "duration": 7.367,
+    "file": "assets/voice/43ad418b3fc8ff3fd04bff20-3f2525c1195f.ogg",
+    "fallback": "assets/voice/43ad418b3fc8ff3fd04bff20-3f2525c1195f.mp3",
+    "text": "D m is one band's contribution to the magnetic moment. Multiply its current by the flat disk area enclosed by its orbit."
+  },
+  "5.39/variables/A": {
+    "duration": 8.246,
+    "file": "assets/voice/cab717684035762cd0c40aea-f3228bf3c8a6.ogg",
+    "fallback": "assets/voice/cab717684035762cd0c40aea-f3228bf3c8a6.mp3",
+    "text": "Here the area for magnetic moment is the flat disk inside the orbit. Use the curved band's area separately when counting its charge."
   },
   "4.13/steps/0/0": {
     "duration": 6.487,
@@ -1548,31 +2029,61 @@ const recordedVoice = {
     ]
   },
   "4.13/symbols": {
-    "duration": 19.846,
-    "file": "assets/voice/958e7eb4aa9f053dfc2d9aa5-30a30c4925a1.ogg",
-    "fallback": "assets/voice/958e7eb4aa9f053dfc2d9aa5-30a30c4925a1.mp3",
+    "duration": 31.127,
+    "file": "assets/voice/958e7eb4aa9f053dfc2d9aa5-17c270e5e4d1.ogg",
+    "fallback": "assets/voice/958e7eb4aa9f053dfc2d9aa5-17c270e5e4d1.mp3",
     "text": "Think of those rows ending at the wall. Capital P is the strength and direction of the frozen polarization. The normal is an arrow sticking straight out of your patch. Phi is the angle it makes with P. Sigma bound measures the charge exposed per patch area. We need the projection of P onto the normal to draw that charge and predict the field it makes.",
     "sentenceStarts": [
       0,
-      2.63,
-      6.6,
-      10.02,
-      12.05,
-      15.405
+      4.51,
+      10.36,
+      15.66,
+      19.57,
+      24.805
     ]
   },
   "4.13/review": {
-    "duration": 18.407,
-    "file": "assets/voice/4d66a66681325a48cc025b19-ca3b159ddb2a.ogg",
-    "fallback": "assets/voice/4d66a66681325a48cc025b19-ca3b159ddb2a.mp3",
+    "duration": 27.806,
+    "file": "assets/voice/4d66a66681325a48cc025b19-c3f3a663cb1e.ogg",
+    "fallback": "assets/voice/4d66a66681325a48cc025b19-c3f3a663cb1e.mp3",
     "text": "Before we start the problem, let's define the variables we'll be working with. Capital P is the locked dipole moment per volume. For bound surface charge, circle polarization dotted with the local outward normal. Now look at the electric field row. Circle the cylinder forms because the polarization runs across its axis.",
     "sentenceStarts": [
       0,
-      4.15,
-      7.39,
-      12.125,
-      14.35
+      6.03,
+      11.15,
+      17.765,
+      21.87
     ]
+  },
+  "4.13/variables/P": {
+    "duration": 8.246,
+    "file": "assets/voice/60ffa41114033050c47f486b-48817facfb79.ogg",
+    "fallback": "assets/voice/60ffa41114033050c47f486b-48817facfb79.mp3",
+    "text": "Capital P gives the size and direction of the frozen dipole moment per unit volume. Project it onto a surface normal to find the bound surface charge."
+  },
+  "4.13/variables/n": {
+    "duration": 7.606,
+    "file": "assets/voice/ddfe99ae09d87af2a2edb5d6-0a6459d2f252.ogg",
+    "fallback": "assets/voice/ddfe99ae09d87af2a2edb5d6-0a6459d2f252.mp3",
+    "text": "The unit normal is a short arrow pointing straight out of the material. It tells you which component of polarization leaves a patch of the wall."
+  },
+  "4.13/variables/φ": {
+    "duration": 8.406,
+    "file": "assets/voice/6bbf9572cbe9fb3534010570-036e771f7487.ogg",
+    "fallback": "assets/voice/6bbf9572cbe9fb3534010570-036e771f7487.mp3",
+    "text": "Phi measures the angle between polarization and the outward normal. Its cosine determines the sign and magnitude of the exposed charge on a patch."
+  },
+  "4.13/variables/σᵦ": {
+    "duration": 8.566,
+    "file": "assets/voice/e6357ed6a39dbb9cf5552273-7a94f51bba24.ogg",
+    "fallback": "assets/voice/e6357ed6a39dbb9cf5552273-7a94f51bba24.mp3",
+    "text": "Sigma bound is bound charge per unit wall area. It changes sign as the outward normal turns from pointing with the polarization to pointing against it."
+  },
+  "4.13/variables/Eᵢₙ": {
+    "duration": 8.326,
+    "file": "assets/voice/9e9f2bd1f155b83811e26050-523bba959ee3.ogg",
+    "fallback": "assets/voice/9e9f2bd1f155b83811e26050-523bba959ee3.mp3",
+    "text": "The internal electric field is the field inside the polarized cylinder. The exposed wall charges make it point opposite to the frozen polarization."
   },
   "4.15/steps/0/0": {
     "duration": 6.327,
@@ -1639,31 +2150,82 @@ const recordedVoice = {
     ]
   },
   "4.15/symbols": {
-    "duration": 21.927,
-    "file": "assets/voice/de8e12c76084c9fce63831a3-300629324750.ogg",
-    "fallback": "assets/voice/de8e12c76084c9fce63831a3-300629324750.mp3",
-    "text": "Let's label both exits from the shell. Little a is the cavity radius, b is the outside radius, and r is where you stand. The constant k sets the strength of the polarization, k over r. Sigma bound is charge per square meter of wall. Rho bound is charge per cubic meter inside. Multiply by the right area or volume before you add those accounts.",
+    "duration": 42.227,
+    "file": "assets/voice/0fc0160aa7e2f21d0aabb2a0-9e278c0d026a.ogg",
+    "fallback": "assets/voice/0fc0160aa7e2f21d0aabb2a0-9e278c0d026a.mp3",
+    "text": "Let's label both exits from the shell. Little a is the cavity radius. Little b is the radius of the outside wall. Little r is the distance from the center to the point you are testing. The constant k sets the strength of the polarization, k over r. Sigma bound is charge per square meter of wall. Rho bound is charge per cubic meter inside. Multiply by the right area or volume before you add those accounts.",
     "sentenceStarts": [
       0,
-      2.845,
-      7.815,
-      12.49,
-      15.455,
-      18.36
+      5.13,
+      9.37,
+      14.11,
+      19.585,
+      26.3,
+      31.49,
+      36.395
     ]
   },
   "4.15/review": {
-    "duration": 22.966,
-    "file": "assets/voice/63f8c71615060175825d8880-41b90e17f3e1.ogg",
-    "fallback": "assets/voice/63f8c71615060175825d8880-41b90e17f3e1.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Little a and b mark the inner and outer walls. For surface charge, circle both wall values because their outward normals point opposite ways. For bulk charge, circle minus the divergence of polarization and its inverse square result. The wall and bulk contributions must both enter your charge count.",
+    "duration": 33.846,
+    "file": "assets/voice/912b6c92dd20d0a0264f6824-198c2c7603b9.ogg",
+    "fallback": "assets/voice/912b6c92dd20d0a0264f6824-198c2c7603b9.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Little a marks the inner wall. Little b marks the outer wall. For surface charge, circle both wall values because their outward normals point opposite ways. For bulk charge, circle minus the divergence of polarization and its inverse square result. The wall and bulk contributions must both enter your charge count.",
     "sentenceStarts": [
       0,
-      4.3,
-      7.185,
-      13.015,
-      18.66
+      6.88,
+      10.55,
+      14.2,
+      21.21,
+      28.175
     ]
+  },
+  "4.15/variables/a": {
+    "duration": 6.327,
+    "file": "assets/voice/6f3c9389a94d46746b82268b-d065bd967562.ogg",
+    "fallback": "assets/voice/6f3c9389a94d46746b82268b-d065bd967562.mp3",
+    "text": "Little a is the radius of the cavity. At this inner wall the outward normal from the material points toward the center."
+  },
+  "4.15/variables/b": {
+    "duration": 5.287,
+    "file": "assets/voice/7cfa9bb976e87558d1357183-c1eebc9af06d.ogg",
+    "fallback": "assets/voice/7cfa9bb976e87558d1357183-c1eebc9af06d.mp3",
+    "text": "Little b is the outer wall radius. The outward normal there points away from the center."
+  },
+  "4.15/variables/r": {
+    "duration": 7.046,
+    "file": "assets/voice/5713a94702de74c22574da3e-c494d7a10e8f.ogg",
+    "fallback": "assets/voice/5713a94702de74c22574da3e-c494d7a10e8f.mp3",
+    "text": "Little r is distance from the center. Inside the material, changing that distance changes the strength of the polarization."
+  },
+  "4.15/variables/P": {
+    "duration": 8.406,
+    "file": "assets/voice/51eb6acb0c796ed44995afb6-14f549c4d04f.ogg",
+    "fallback": "assets/voice/51eb6acb0c796ed44995afb6-14f549c4d04f.mp3",
+    "text": "The polarization is dipole moment per unit volume. Here it points outward and its strength decreases as the inverse of distance from the center."
+  },
+  "4.15/variables/n": {
+    "duration": 6.006,
+    "file": "assets/voice/3a0f3691b84c224f1be431d2-d5b8821abef9.ogg",
+    "fallback": "assets/voice/3a0f3691b84c224f1be431d2-d5b8821abef9.mp3",
+    "text": "The unit normal points out of the material. It points into the cavity on the inner wall and away from the sphere on the outer wall."
+  },
+  "4.15/variables/k": {
+    "duration": 6.886,
+    "file": "assets/voice/e92b835414f3aa3b1af274b1-77575f975b57.ogg",
+    "fallback": "assets/voice/e92b835414f3aa3b1af274b1-77575f975b57.mp3",
+    "text": "Little k sets the strength of the polarization. Divide it by the radius to find the local dipole moment per unit volume."
+  },
+  "4.15/variables/σᵦ": {
+    "duration": 6.566,
+    "file": "assets/voice/1b6bac9796386ac5d46edb16-97da6be9f197.ogg",
+    "fallback": "assets/voice/1b6bac9796386ac5d46edb16-97da6be9f197.mp3",
+    "text": "Sigma bound is charge per unit area of a wall. Multiply by that wall's area before adding its charge to the total."
+  },
+  "4.15/variables/ρᵦ": {
+    "duration": 8.806,
+    "file": "assets/voice/ac1e64abf03653224bf4fe0c-4d709ab5f52d.ogg",
+    "fallback": "assets/voice/ac1e64abf03653224bf4fe0c-4d709ab5f52d.mp3",
+    "text": "Rho bound is charge per unit volume in the material. It is the negative divergence of polarization, so it counts what accumulates between the walls."
   },
   "4.27/steps/0/0": {
     "duration": 4.806,
@@ -1728,31 +2290,61 @@ const recordedVoice = {
     ]
   },
   "4.27/symbols": {
-    "duration": 21.846,
-    "file": "assets/voice/0cbbd23d5f0bb7b2a06f9c17-965316cd2b14.ogg",
-    "fallback": "assets/voice/0cbbd23d5f0bb7b2a06f9c17-965316cd2b14.mp3",
+    "duration": 33.127,
+    "file": "assets/voice/0cbbd23d5f0bb7b2a06f9c17-8236825c6ddb.ogg",
+    "fallback": "assets/voice/0cbbd23d5f0bb7b2a06f9c17-8236825c6ddb.mp3",
     "text": "In our clamped-spring picture, P is what was fixed before we arrived. It is the dipole moment per volume. R gives the size of the polarized sphere. E tells the force on a unit test charge. D keeps track of free-charge flux. To find the energy in the field itself we need E squared in every little volume, even the empty space outside.",
     "sentenceStarts": [
       0,
-      4.58,
-      7.09,
-      10.065,
-      12.895,
-      15.375
+      6.46,
+      10.85,
+      15.705,
+      20.415,
+      24.775
     ]
   },
   "4.27/review": {
-    "duration": 22.407,
-    "file": "assets/voice/70c2c02c40688016ab69d074-b854203bd4d0.ogg",
-    "fallback": "assets/voice/70c2c02c40688016ab69d074-b854203bd4d0.mp3",
+    "duration": 31.806,
+    "file": "assets/voice/70c2c02c40688016ab69d074-f94575ab55f0.ogg",
+    "fallback": "assets/voice/70c2c02c40688016ab69d074-f94575ab55f0.mp3",
     "text": "Before we start the problem, let's define the variables we'll be working with. Capital P measures the dipoles already frozen into each unit volume. For electric field, circle the polarized sphere's internal field. For energy density, circle the field squared times half the vacuum permittivity. For total energy, circle the frozen sphere results and distinguish the two preparations.",
     "sentenceStarts": [
       0,
-      4.38,
-      8.5,
-      12.525,
-      17.42
+      6.26,
+      12.26,
+      18.165,
+      24.94
     ]
+  },
+  "4.27/variables/P": {
+    "duration": 8.007,
+    "file": "assets/voice/1ea78f9543d7114d5190ce3c-704f37981928.ogg",
+    "fallback": "assets/voice/1ea78f9543d7114d5190ce3c-704f37981928.mp3",
+    "text": "The frozen polarization is the dipole moment already present per unit volume. Its surface charge is the source of the sphere's field."
+  },
+  "4.27/variables/R": {
+    "duration": 8.406,
+    "file": "assets/voice/eba197126a8caafb4315c7c0-0f5f92cb37d0.ogg",
+    "fallback": "assets/voice/eba197126a8caafb4315c7c0-0f5f92cb37d0.mp3",
+    "text": "Capital R is the sphere radius. It separates the uniform interior field from the exterior dipole field in the energy integral."
+  },
+  "4.27/variables/E": {
+    "duration": 8.406,
+    "file": "assets/voice/e2ce7c27358c604e917ec0c8-e75e4b139183.ogg",
+    "fallback": "assets/voice/e2ce7c27358c604e917ec0c8-e75e4b139183.mp3",
+    "text": "The electric field tells you the force on a unit positive test charge. Its square determines the field energy density for this frozen charge distribution."
+  },
+  "4.27/variables/D": {
+    "duration": 6.966,
+    "file": "assets/voice/ecabd47e239e741fbeb01602-fe4f4ba9b27c.ogg",
+    "fallback": "assets/voice/ecabd47e239e741fbeb01602-fe4f4ba9b27c.mp3",
+    "text": "Displacement keeps track of free charge. This sphere can contain an electric field even when there is no free charge anywhere."
+  },
+  "4.27/variables/U": {
+    "duration": 6.886,
+    "file": "assets/voice/950fdc3d9c09e91d0d14fa63-4aa5fb012977.ogg",
+    "fallback": "assets/voice/950fdc3d9c09e91d0d14fa63-4aa5fb012977.mp3",
+    "text": "Capital U is the total field energy. Count the energy density both inside the polarized sphere and in the space beyond it."
   },
   "4.30/steps/0/0": {
     "duration": 5.846,
@@ -1822,31 +2414,61 @@ const recordedVoice = {
     ]
   },
   "4.30/symbols": {
-    "duration": 21.767,
-    "file": "assets/voice/d3410cf4886e96f4dac9683a-3b6287e77584.ogg",
-    "fallback": "assets/voice/d3410cf4886e96f4dac9683a-3b6287e77584.mp3",
+    "duration": 33.047,
+    "file": "assets/voice/d3410cf4886e96f4dac9683a-6809232b80e6.ogg",
+    "fallback": "assets/voice/d3410cf4886e96f4dac9683a-6809232b80e6.mp3",
     "text": "Here's our energy landscape. Little p is the dipole moment, charge times separation, pointing toward the positive end. Little x measures position toward the wide end. E of x is the local field. U is the energy of that fixed arrow p in that field. We need the slope of U along x because a free dipole accelerates downhill on that landscape.",
     "sentenceStarts": [
       0,
-      2.4,
-      8.0,
-      10.895,
-      12.87,
-      16.205
+      4.28,
+      11.76,
+      16.535,
+      20.39,
+      25.605
     ]
   },
   "4.30/review": {
-    "duration": 19.526,
-    "file": "assets/voice/49c10712fa80674da0a4ee18-c3bafdfafefe.ogg",
-    "fallback": "assets/voice/49c10712fa80674da0a4ee18-c3bafdfafefe.mp3",
+    "duration": 28.927,
+    "file": "assets/voice/49c10712fa80674da0a4ee18-feb4acd262ca.ogg",
+    "fallback": "assets/voice/49c10712fa80674da0a4ee18-feb4acd262ca.mp3",
     "text": "Before we start the problem, let's define the variables we'll be working with. Little p points from negative charge to positive charge. For dipole energy, circle minus the dot product with the electric field. In the assigned setup the dipole points up and the field down. For force, circle the fixed dipole gradient and its direction toward the wider gap.",
     "sentenceStarts": [
       0,
-      4.415,
-      7.54,
-      11.525,
-      15.215
+      6.295,
+      11.3,
+      17.165,
+      22.735
     ]
+  },
+  "4.30/variables/p": {
+    "duration": 8.726,
+    "file": "assets/voice/3e6cb2ddfa20855da8cd989c-805acdb1f178.ogg",
+    "fallback": "assets/voice/3e6cb2ddfa20855da8cd989c-805acdb1f178.mp3",
+    "text": "Little p is charge times separation, pointing from the negative end to the positive end of the dipole. Its orientation determines the sign of the dipole energy."
+  },
+  "4.30/variables/x": {
+    "duration": 7.686,
+    "file": "assets/voice/2b60d677394bf3b7d3eceac8-efd2b2391051.ogg",
+    "fallback": "assets/voice/2b60d677394bf3b7d3eceac8-efd2b2391051.mp3",
+    "text": "Little x measures position toward the wide end of the gap. Compare energies at nearby positions along this axis to find the force."
+  },
+  "4.30/variables/E": {
+    "duration": 6.886,
+    "file": "assets/voice/a766e7c6546016269b56cbf3-e9994fc7a821.ogg",
+    "fallback": "assets/voice/a766e7c6546016269b56cbf3-e9994fc7a821.mp3",
+    "text": "The local electric field changes as the plate gap changes. Use its value at the dipole to find the energy at that position."
+  },
+  "4.30/variables/U": {
+    "duration": 7.686,
+    "file": "assets/voice/a2daa1311a8a77a397f9d4b0-1b26300281b2.ogg",
+    "fallback": "assets/voice/a2daa1311a8a77a397f9d4b0-1b26300281b2.mp3",
+    "text": "Capital U is the energy of the dipole in the local field. Its decrease per unit distance along the gap gives the force in that direction."
+  },
+  "4.30/variables/Fₓ": {
+    "duration": 9.127,
+    "file": "assets/voice/584aa559b899d88e645a72cf-8bdf26d5514d.ogg",
+    "fallback": "assets/voice/584aa559b899d88e645a72cf-8bdf26d5514d.mp3",
+    "text": "The force along x is how strongly the dipole is pushed toward the wide end, with its sign included. It equals the negative slope of the energy along x."
   },
   "4.35/steps/0/0": {
     "duration": 5.287,
@@ -1911,31 +2533,69 @@ const recordedVoice = {
     ]
   },
   "4.35/symbols": {
-    "duration": 21.447,
-    "file": "assets/voice/e8dff2db0a6579b41f9bdecc-e2482514854f.ogg",
-    "fallback": "assets/voice/e8dff2db0a6579b41f9bdecc-e2482514854f.mp3",
-    "text": "Give each sheet in our stack an address, x, and call the whole spacing d. Epsilon r of x tells us what material is at that address. D along x records the free charge on the plates. P along x records the local dipole moment per volume. To find the charge left in a slice, compare P on its two faces. The difference per thickness gives the slope we need.",
+    "duration": 36.687,
+    "file": "assets/voice/ee06e31a76ce3c2e03f060ef-d9d72d232117.ogg",
+    "fallback": "assets/voice/ee06e31a76ce3c2e03f060ef-d9d72d232117.mp3",
+    "text": "Give each sheet in our stack an address called x. Call the full distance between the plates d. Epsilon r of x tells us what material is at that address. D along x records the free charge on the plates. P along x records the local dipole moment per volume. To find the charge left in a slice, compare P on its two faces. The difference per thickness gives the slope we need.",
     "sentenceStarts": [
       0,
-      4.23,
-      7.775,
-      11.065,
-      14.42,
-      18.705
+      5.125,
+      9.41,
+      15.0,
+      19.745,
+      25.345,
+      31.715
     ]
   },
   "4.35/review": {
-    "duration": 22.247,
-    "file": "assets/voice/611cf1613df2024f3c7e71c1-1ad249117bfb.ogg",
-    "fallback": "assets/voice/611cf1613df2024f3c7e71c1-1ad249117bfb.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Little x locates a slice and d is the plate spacing. For displacement, circle the constant value across this graded gap. For polarization, circle displacement minus the vacuum field contribution. For bound charge, circle the negative polarization slope and the listed bulk and face values.",
+    "duration": 35.687,
+    "file": "assets/voice/4cbe42f82bc27e5768a473e8-04af3188174f.ogg",
+    "fallback": "assets/voice/4cbe42f82bc27e5768a473e8-04af3188174f.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Little x locates a slice. Little d is the full plate spacing. For displacement, circle the constant value across this graded gap. For polarization, circle displacement minus the vacuum field contribution. For bound charge, circle the negative polarization slope and the listed bulk and face values.",
     "sentenceStarts": [
       0,
-      4.715,
-      8.32,
-      12.605,
-      17.255
+      6.525,
+      10.495,
+      15.42,
+      21.615,
+      28.34
     ]
+  },
+  "4.35/variables/d": {
+    "duration": 7.447,
+    "file": "assets/voice/2bc66c9ea7f21bbfcfc33708-caf1ece02cbd.ogg",
+    "fallback": "assets/voice/2bc66c9ea7f21bbfcfc33708-caf1ece02cbd.mp3",
+    "text": "Little d is the full plate spacing. It sets the interval over which the dielectric changes and the field must produce the applied voltage."
+  },
+  "4.35/variables/x": {
+    "duration": 7.046,
+    "file": "assets/voice/d1076b63f30d6e78854a8a5d-5c4ebdf65666.ogg",
+    "fallback": "assets/voice/d1076b63f30d6e78854a8a5d-5c4ebdf65666.mp3",
+    "text": "Little x locates a thin slice between the plates. Once you know its position, you know which material response belongs there."
+  },
+  "4.35/variables/εᵣ": {
+    "duration": 7.287,
+    "file": "assets/voice/5a170659cb1973c0d1d32529-b8f0569cd61e.ogg",
+    "fallback": "assets/voice/5a170659cb1973c0d1d32529-b8f0569cd61e.mp3",
+    "text": "Relative permittivity tells how strongly a slice responds compared with vacuum. Here it changes from one slice to the next."
+  },
+  "4.35/variables/Dₓ": {
+    "duration": 7.046,
+    "file": "assets/voice/784f6438b38ea4496826fe60-9b437d913bc7.ogg",
+    "fallback": "assets/voice/784f6438b38ea4496826fe60-9b437d913bc7.mp3",
+    "text": "Displacement along x tracks free charge on the plates. It stays constant across the gap because there is no free charge between them."
+  },
+  "4.35/variables/Pₓ": {
+    "duration": 10.086,
+    "file": "assets/voice/23457c3dbe7bac12ec401f2e-fb4083e36b86.ogg",
+    "fallback": "assets/voice/23457c3dbe7bac12ec401f2e-fb4083e36b86.mp3",
+    "text": "Polarization along x is the dipole moment per unit volume pointing across the gap. Compare its values on the two sides of a thin slice to find bound charge."
+  },
+  "4.35/variables/ρᵦ": {
+    "duration": 7.686,
+    "file": "assets/voice/4b35acd59b42dc7c6135f1ac-cccbfbb5ff9b.ogg",
+    "fallback": "assets/voice/4b35acd59b42dc7c6135f1ac-cccbfbb5ff9b.mp3",
+    "text": "Rho bound is bound charge per unit volume. In this one-dimensional slab it is the negative slope of polarization with position."
   },
   "4.38/steps/0/0": {
     "duration": 6.966,
@@ -2002,31 +2662,76 @@ const recordedVoice = {
     ]
   },
   "4.38/symbols": {
-    "duration": 21.846,
-    "file": "assets/voice/0b6e6a3a7e635e2ddd4a82b6-842d2389cd25.ogg",
-    "fallback": "assets/voice/0b6e6a3a7e635e2ddd4a82b6-842d2389cd25.mp3",
-    "text": "Think of two witnesses. A nearby probe sees the bare dipole p in the dielectric. A distant probe reports an effective moment from the whole assembly. R is the sphere radius and epsilon r sets its response. Little r and theta locate either probe. Join the potentials and normal displacements at R to relate what those two witnesses report.",
+    "duration": 43.106,
+    "file": "assets/voice/e2182cd012c949f4d450e157-dc3b86a0b1e0.ogg",
+    "fallback": "assets/voice/e2182cd012c949f4d450e157-dc3b86a0b1e0.mp3",
+    "text": "Think of two witnesses. A nearby probe sees the bare dipole p in the dielectric. A distant probe reports an effective moment from the whole assembly. Capital R is the sphere radius. Epsilon r gives the material response relative to vacuum. Little r measures distance from the center to your probe. Theta measures its angle from the dipole axis. Join the potentials and normal displacements at R to relate what those two witnesses report.",
     "sentenceStarts": [
       0,
-      1.62,
-      5.7,
-      9.39,
-      13.91,
-      16.845
+      3.865,
+      9.525,
+      15.1,
+      19.345,
+      25.015,
+      29.94,
+      34.945
     ]
   },
   "4.38/review": {
-    "duration": 21.927,
-    "file": "assets/voice/0c66e433a89e30d53f144ce1-53fc76658bf9.ogg",
-    "fallback": "assets/voice/0c66e433a89e30d53f144ce1-53fc76658bf9.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Little p is the source dipole and theta is measured from its axis. For voltage, circle the dipole form and both sphere potentials. The singular term belongs to the source. In the coefficient row, circle the exterior coefficient because it tells a distant observer the effective moment.",
+    "duration": 32.806,
+    "file": "assets/voice/ae6d7396dc1a6f69c73a01af-87602e61f6ac.ogg",
+    "fallback": "assets/voice/ae6d7396dc1a6f69c73a01af-87602e61f6ac.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Little p is the source dipole moment. Theta is the angle measured from its axis. For voltage, circle the dipole form and both sphere potentials. The singular term belongs to the source. In the coefficient row, circle the exterior coefficient because it tells a distant observer the effective moment.",
     "sentenceStarts": [
       0,
-      4.885,
-      9.155,
-      13.55,
-      15.905
+      6.21,
+      10.51,
+      15.035,
+      20.955,
+      25.145
     ]
+  },
+  "4.38/variables/p": {
+    "duration": 6.407,
+    "file": "assets/voice/37770036415e95ab941b6440-181527a8c0f6.ogg",
+    "fallback": "assets/voice/37770036415e95ab941b6440-181527a8c0f6.mp3",
+    "text": "Little p is the moment of the source dipole at the center. It sets the singular part of the potential very near the source."
+  },
+  "4.38/variables/R": {
+    "duration": 6.566,
+    "file": "assets/voice/6f8972b6ee70b7c7ae886203-28f7020ab5fb.ogg",
+    "fallback": "assets/voice/6f8972b6ee70b7c7ae886203-28f7020ab5fb.mp3",
+    "text": "Capital R is the radius of the dielectric sphere. Match the inner and outer solutions at that surface."
+  },
+  "4.38/variables/εᵣ": {
+    "duration": 8.326,
+    "file": "assets/voice/f96af82f441e252cafd756b3-db63c0202e1f.ogg",
+    "fallback": "assets/voice/f96af82f441e252cafd756b3-db63c0202e1f.mp3",
+    "text": "Relative permittivity measures the sphere's material response compared with vacuum. That response changes the moment inferred by a distant observer."
+  },
+  "4.38/variables/r": {
+    "duration": 7.846,
+    "file": "assets/voice/0b0e2e611ed14eab8db3a4c4-1bbcbb6f6ed5.ogg",
+    "fallback": "assets/voice/0b0e2e611ed14eab8db3a4c4-1bbcbb6f6ed5.mp3",
+    "text": "Little r is the distance from the center to your probe. A probe inside the sphere and one outside use different potential formulas."
+  },
+  "4.38/variables/θ": {
+    "duration": 8.966,
+    "file": "assets/voice/a28558c76ae8b1fc090f0f43-73e024790aa2.ogg",
+    "fallback": "assets/voice/a28558c76ae8b1fc090f0f43-73e024790aa2.mp3",
+    "text": "Theta is the angle from the dipole axis to the probe. At the equator its cosine vanishes, so the dipole contribution to the potential vanishes there."
+  },
+  "4.38/variables/pₑ": {
+    "duration": 8.966,
+    "file": "assets/voice/f0b85c035f238ee3d5aa45f9-e93ca81882d2.ogg",
+    "fallback": "assets/voice/f0b85c035f238ee3d5aa45f9-e93ca81882d2.mp3",
+    "text": "The effective dipole moment is what a distant observer would infer from the field. It includes the effect of the polarized sphere as well as the source."
+  },
+  "4.38/variables/V": {
+    "duration": 7.287,
+    "file": "assets/voice/4a65223104529b60e7de6010-2d7073986598.ogg",
+    "fallback": "assets/voice/4a65223104529b60e7de6010-2d7073986598.mp3",
+    "text": "The potential is the energy per unit test charge at the probe. Its value must match on both sides of the sphere's surface."
   },
   "4.40/steps/0/0": {
     "duration": 4.646,
@@ -2095,31 +2800,69 @@ const recordedVoice = {
     ]
   },
   "4.40/symbols": {
-    "duration": 22.646,
-    "file": "assets/voice/da1a966d80698e48ab415dcd-fd2799664479.ogg",
-    "fallback": "assets/voice/da1a966d80698e48ab415dcd-fd2799664479.mp3",
-    "text": "Here's the checklist for our guess. R is the metal radius and V zero is the voltage you hold it at. Little r is distance from the center. Their combination, V zero times R over r, fits the metal and infinity. Epsilon differs above and below the table. We need the component of E through the tabletop to test whether the normal displacement matches.",
+    "duration": 37.647,
+    "file": "assets/voice/a4be9d7c3a366b653ad349d2-f4402ffbafb5.ogg",
+    "fallback": "assets/voice/a4be9d7c3a366b653ad349d2-f4402ffbafb5.mp3",
+    "text": "Here's the checklist for our guess. Capital R is the metal radius. V zero is the voltage you hold the metal at. Little r is distance from the center. Their combination, V zero times R over r, fits the metal and infinity. Epsilon differs above and below the table. We need the component of E through the tabletop to test whether the normal displacement matches.",
     "sentenceStarts": [
       0,
-      2.52,
-      7.25,
-      9.77,
-      14.71,
-      17.465
+      4.355,
+      9.185,
+      14.815,
+      19.015,
+      26.12,
+      30.74
     ]
   },
   "4.40/review": {
-    "duration": 21.607,
-    "file": "assets/voice/c05e8cbe0d3925fb1671ea4c-28319119f084.ogg",
-    "fallback": "assets/voice/c05e8cbe0d3925fb1671ea4c-28319119f084.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Capital R is the metal radius and V zero is the voltage you hold it at. For potential, circle the exterior inverse radius form. For electric field, circle the negative gradient. For free surface charge, circle the normal displacement jump, using the medium on each hemisphere.",
+    "duration": 32.727,
+    "file": "assets/voice/baa2528e80beeab77f5d18ea-770f6c895275.ogg",
+    "fallback": "assets/voice/baa2528e80beeab77f5d18ea-770f6c895275.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Capital R is the metal radius. V zero is the voltage you hold the metal at. For potential, circle the exterior inverse radius form. For electric field, circle the negative gradient. For free surface charge, circle the normal displacement jump, using the medium on each hemisphere.",
     "sentenceStarts": [
       0,
-      4.685,
-      9.235,
-      13.125,
-      16.275
+      6.79,
+      10.91,
+      15.85,
+      21.32,
+      25.645
     ]
+  },
+  "4.40/variables/R": {
+    "duration": 6.886,
+    "file": "assets/voice/a23b287a80f5c5601e0a69a2-d48097e7c85a.ogg",
+    "fallback": "assets/voice/a23b287a80f5c5601e0a69a2-d48097e7c85a.mp3",
+    "text": "Capital R is the metal sphere's radius. At that distance the trial potential must equal the voltage held on the metal."
+  },
+  "4.40/variables/V₀": {
+    "duration": 6.646,
+    "file": "assets/voice/37dda53393bf92b259a995b6-8b32d89493b1.ogg",
+    "fallback": "assets/voice/37dda53393bf92b259a995b6-8b32d89493b1.mp3",
+    "text": "V zero is the voltage maintained on the conductor. It fixes the scale of the potential everywhere outside the sphere."
+  },
+  "4.40/variables/r": {
+    "duration": 6.006,
+    "file": "assets/voice/1ad54f95f0427c03974de36a-ce4a09ad53ce.ogg",
+    "fallback": "assets/voice/1ad54f95f0427c03974de36a-ce4a09ad53ce.mp3",
+    "text": "Little r is the probe's distance from the center. The trial potential falls as the inverse of that distance."
+  },
+  "4.40/variables/ε": {
+    "duration": 8.326,
+    "file": "assets/voice/7a40eeada6271a79437e6ca3-71604ae30ec9.ogg",
+    "fallback": "assets/voice/7a40eeada6271a79437e6ca3-71604ae30ec9.mp3",
+    "text": "Epsilon is the permittivity of the medium. The same radial field can require different free surface charge densities on the two hemispheres."
+  },
+  "4.40/variables/E": {
+    "duration": 7.367,
+    "file": "assets/voice/dc976edb8ec22e0e3d42c5f6-de080fcab673.ogg",
+    "fallback": "assets/voice/dc976edb8ec22e0e3d42c5f6-de080fcab673.mp3",
+    "text": "The radial electric field is the outward voltage drop per unit distance. Use it to calculate the surface charge on each hemisphere."
+  },
+  "4.40/variables/Dₙ": {
+    "duration": 9.127,
+    "file": "assets/voice/1728c2dd7574f81cbe23a286-ec27b6042ead.ogg",
+    "fallback": "assets/voice/1728c2dd7574f81cbe23a286-ec27b6042ead.mp3",
+    "text": "Normal displacement is the component of displacement crossing an interface. Its jump measures free surface charge, so it tests the proposed field at the tabletop."
   },
   "4.42/steps/0/0": {
     "duration": 6.407,
@@ -2187,32 +2930,75 @@ const recordedVoice = {
     ]
   },
   "4.42/symbols": {
-    "duration": 21.206,
-    "file": "assets/voice/7a6b30c18f50a2a97cadb479-ea12dc3d6593.ogg",
-    "fallback": "assets/voice/7a6b30c18f50a2a97cadb479-ea12dc3d6593.mp3",
-    "text": "Return to the local weather reading. E local is the field at one atom. Alpha tells how much dipole moment p that field induces. N counts atoms per unit volume. Multiply N by p and you get the bulk polarization P. We want epsilon r, the response seen on the large scale. That's why we must relate the field at one site to the averaged field.",
+    "duration": 41.507,
+    "file": "assets/voice/29acf712be19856ccb946698-0a97f7312a54.ogg",
+    "fallback": "assets/voice/29acf712be19856ccb946698-0a97f7312a54.mp3",
+    "text": "Return to the local weather reading. E local is the field at one atom. Alpha measures how easily one atom polarizes. Little p is the dipole moment you get when you multiply alpha by the local field. N counts atoms per unit volume. Multiply N by p and you get the bulk polarization P. We want epsilon r, the response seen on the large scale. That's why we must relate the field at one site to the averaged field.",
     "sentenceStarts": [
       0,
-      2.09,
-      4.425,
-      8.09,
-      10.63,
-      14.195,
-      17.805
+      4.37,
+      8.465,
+      13.45,
+      19.74,
+      24.19,
+      29.935,
+      35.67
     ]
   },
   "4.42/review": {
-    "duration": 22.646,
-    "file": "assets/voice/c437e0bc363f3d3f67dff676-69468f9f7271.ogg",
-    "fallback": "assets/voice/c437e0bc363f3d3f67dff676-69468f9f7271.mp3",
+    "duration": 32.047,
+    "file": "assets/voice/c437e0bc363f3d3f67dff676-e4fbdd892c1a.ogg",
+    "fallback": "assets/voice/c437e0bc363f3d3f67dff676-e4fbdd892c1a.mp3",
     "text": "Before we start the problem, let's define the variables we'll be working with. Little p measures the moment of one atom. For polarizability, circle induced moment divided by local field and its bulk relation. For polarization, circle number density times average dipole moment. For local field, circle the cavity correction, which adds a forward field at the atom.",
     "sentenceStarts": [
       0,
-      4.48,
-      7.025,
-      12.495,
-      17.22
+      6.36,
+      10.785,
+      18.135,
+      24.74
     ]
+  },
+  "4.42/variables/E": {
+    "duration": 8.007,
+    "file": "assets/voice/25b44385273bb50a5d439433-defd7339d336.ogg",
+    "fallback": "assets/voice/25b44385273bb50a5d439433-defd7339d336.mp3",
+    "text": "The averaged electric field is what a measurement over many atoms detects. We relate it to the local field to predict the bulk permittivity."
+  },
+  "4.42/variables/Eₗ": {
+    "duration": 7.207,
+    "file": "assets/voice/8ecfef00960e4834190c7cbd-f1758dab2267.ogg",
+    "fallback": "assets/voice/8ecfef00960e4834190c7cbd-f1758dab2267.mp3",
+    "text": "The local field is the field from the other charges at one atom. This is the field that induces that atom's dipole moment."
+  },
+  "4.42/variables/α": {
+    "duration": 7.127,
+    "file": "assets/voice/2574e4a15123c84436d2ca68-4926875f0cbc.ogg",
+    "fallback": "assets/voice/2574e4a15123c84436d2ca68-4926875f0cbc.mp3",
+    "text": "Alpha is the atomic polarizability. Multiply it by the local field to find the induced dipole moment of one atom."
+  },
+  "4.42/variables/p": {
+    "duration": 6.806,
+    "file": "assets/voice/d590e14cde2b9e3a38589974-ae81b809b0f9.ogg",
+    "fallback": "assets/voice/d590e14cde2b9e3a38589974-ae81b809b0f9.mp3",
+    "text": "Little p is the induced dipole moment of one atom. Add these moments per unit volume to obtain the bulk polarization."
+  },
+  "4.42/variables/N": {
+    "duration": 6.966,
+    "file": "assets/voice/5af2cf8f0e980a06a11afcb9-edcd1cec5486.ogg",
+    "fallback": "assets/voice/5af2cf8f0e980a06a11afcb9-edcd1cec5486.mp3",
+    "text": "Capital N counts atoms per unit volume. Multiplying it by the average moment per atom gives the polarization."
+  },
+  "4.42/variables/P": {
+    "duration": 7.367,
+    "file": "assets/voice/9b6a9c913341890c85430c27-e6f3b95f07e7.ogg",
+    "fallback": "assets/voice/9b6a9c913341890c85430c27-e6f3b95f07e7.mp3",
+    "text": "Capital P is the bulk dipole moment per unit volume. It also sets the cavity correction relating the local and averaged fields."
+  },
+  "4.42/variables/εᵣ": {
+    "duration": 7.606,
+    "file": "assets/voice/b183c4b57c2251bcfeed8102-f8888b6788a4.ogg",
+    "fallback": "assets/voice/b183c4b57c2251bcfeed8102-f8888b6788a4.mp3",
+    "text": "Relative permittivity is the bulk permittivity divided by the vacuum value. It is the material property we want to predict from the atoms."
   },
   "5.16/steps/0/0": {
     "duration": 6.407,
@@ -2280,31 +3066,77 @@ const recordedVoice = {
     ]
   },
   "5.16/symbols": {
-    "duration": 19.047,
-    "file": "assets/voice/03e4592c76c108af0dafdd43-e5b2b9e5e104.ogg",
-    "fallback": "assets/voice/03e4592c76c108af0dafdd43-e5b2b9e5e104.mp3",
-    "text": "Think of footprints at the sheet crossings. Little q is the signed charge, m is the particle mass, v its speed, and B the field strength. Those four set the radius of each arc. The sign of q tells you which way it bends. For drift we need the spacing of the footprints divided by elapsed time. The length of the curved track tells us that time.",
+    "duration": 43.147,
+    "file": "assets/voice/758f30050bd5b2f274e93247-826c43d1357e.ogg",
+    "fallback": "assets/voice/758f30050bd5b2f274e93247-826c43d1357e.mp3",
+    "text": "Think of footprints at the sheet crossings. Little q is the signed charge, which decides the direction of the bend. Little m is the particle mass. Little v is its speed along the curved track. Capital B is the magnetic field strength. Those four set the radius of each arc. The sign of q tells you which way it bends. For drift we need the spacing of the footprints divided by elapsed time. The length of the curved track tells us that time.",
     "sentenceStarts": [
       0,
-      2.705,
-      7.84,
-      10.22,
-      12.695,
-      16.27
+      4.605,
+      10.455,
+      14.33,
+      18.81,
+      23.465,
+      27.82,
+      32.24,
+      37.945
     ]
   },
   "5.16/review": {
-    "duration": 22.247,
-    "file": "assets/voice/a978ee2f9d56ee81cce7481c-d9ae84dffa6c.ogg",
-    "fallback": "assets/voice/a978ee2f9d56ee81cce7481c-d9ae84dffa6c.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Little q and m are particle charge and mass. For orbit radius, circle momentum across the field divided by charge magnitude times field. For the turn time, circle the cyclotron period and take half. For drift, circle the sheet crossing result and use displacement along the sheet.",
+    "duration": 34.886,
+    "file": "assets/voice/f8fb80b4ea73245602bc1597-6fb5f3020dc2.ogg",
+    "fallback": "assets/voice/f8fb80b4ea73245602bc1597-6fb5f3020dc2.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Little q is the signed particle charge. Little m is the particle mass. For orbit radius, circle momentum across the field divided by charge magnitude times field. For the turn time, circle the cyclotron period and take half. For drift, circle the sheet crossing result and use displacement along the sheet.",
     "sentenceStarts": [
       0,
-      5.1,
-      8.63,
-      14.555,
-      18.145
+      6.42,
+      11.045,
+      15.065,
+      22.83,
+      28.37
     ]
+  },
+  "5.16/variables/q": {
+    "duration": 7.447,
+    "file": "assets/voice/873a2e595d80058b510d8a3d-c586c0471b2b.ogg",
+    "fallback": "assets/voice/873a2e595d80058b510d8a3d-c586c0471b2b.mp3",
+    "text": "Little q is the particle's signed charge. Its magnitude affects the orbit radius, and its sign tells you which way the track bends."
+  },
+  "5.16/variables/m": {
+    "duration": 6.566,
+    "file": "assets/voice/83fea88ff2039030ba7b8372-b4031d71e0db.ogg",
+    "fallback": "assets/voice/83fea88ff2039030ba7b8372-b4031d71e0db.mp3",
+    "text": "Little m is the particle's mass. More mass at the same speed means more momentum and a wider magnetic arc."
+  },
+  "5.16/variables/v": {
+    "duration": 6.886,
+    "file": "assets/voice/215d08aebfb02cfb8d6d9f67-4b94eeddfe5a.ogg",
+    "fallback": "assets/voice/215d08aebfb02cfb8d6d9f67-4b94eeddfe5a.mp3",
+    "text": "The velocity points along the tangent to the track. Its magnitude stays fixed because the magnetic force does no work."
+  },
+  "5.16/variables/B": {
+    "duration": 7.926,
+    "file": "assets/voice/feaea0efb0ed8427eee0605d-6d20cc552ed1.ogg",
+    "fallback": "assets/voice/feaea0efb0ed8427eee0605d-6d20cc552ed1.mp3",
+    "text": "The magnetic field bends the track. Its magnitude sets how tightly the particle turns, and reversing the field reverses the bend."
+  },
+  "5.16/variables/r": {
+    "duration": 7.606,
+    "file": "assets/voice/e47529fb20bb2c4a6ca9d36c-44df7de53546.ogg",
+    "fallback": "assets/voice/e47529fb20bb2c4a6ca9d36c-44df7de53546.mp3",
+    "text": "Little r is the radius of a circular arc. Divide momentum perpendicular to the field by charge magnitude times field strength to find it."
+  },
+  "5.16/variables/Δx": {
+    "duration": 8.566,
+    "file": "assets/voice/9cbeb6ab6653b0849dbefb5b-04138b33f3fd.ogg",
+    "fallback": "assets/voice/9cbeb6ab6653b0849dbefb5b-04138b33f3fd.mp3",
+    "text": "Delta x is the net progress along the sheet between crossings. Use that displacement to calculate the drift even though the particle travels a curved path."
+  },
+  "5.16/variables/Δt": {
+    "duration": 7.367,
+    "file": "assets/voice/47b7d3457cdc2a487b1fd083-5c1cb0006679.ogg",
+    "fallback": "assets/voice/47b7d3457cdc2a487b1fd083-5c1cb0006679.mp3",
+    "text": "Delta t is the time between the chosen crossings. Divide the net displacement by that elapsed time to find average drift velocity."
   },
   "5.41/steps/0/0": {
     "duration": 6.167,
@@ -2371,32 +3203,82 @@ const recordedVoice = {
     ]
   },
   "5.41/symbols": {
-    "duration": 22.326,
-    "file": "assets/voice/9c946461de966c281dc0cf2e-fc566bc05fa0.ogg",
-    "fallback": "assets/voice/9c946461de966c281dc0cf2e-fc566bc05fa0.mp3",
-    "text": "Picture the wire as an axle. I is the current that makes the field, and s is the particle's distance from the axle. Little q is its charge and m its mass. Phi dot tells how fast it swings around. Z dot tells how fast it travels along the wire. Keep those motions separate. No twist about the axle constrains the first, while an axial force can change the second.",
+    "duration": 43.947,
+    "file": "assets/voice/b584e5e737989abe755d6625-070c80d987ab.ogg",
+    "fallback": "assets/voice/b584e5e737989abe755d6625-070c80d987ab.mp3",
+    "text": "Picture the wire as an axle. Capital I is the current that makes the field. Little s is the particle's distance from the wire axis. Little q is the signed charge on the particle. Little m is its mass. Phi dot tells how fast it swings around. Z dot tells how fast it travels along the wire. Keep those motions separate. No twist about the axle constrains the first, while an axial force can change the second.",
     "sentenceStarts": [
       0,
-      1.87,
-      6.22,
-      8.92,
-      11.86,
-      15.2,
-      17.055
+      4.38,
+      9.015,
+      14.65,
+      19.305,
+      22.835,
+      27.56,
+      32.94,
+      36.78
     ]
   },
   "5.41/review": {
-    "duration": 21.287,
-    "file": "assets/voice/2e0ec421b14480875abbfdcb-0f8c16da0033.ogg",
-    "fallback": "assets/voice/2e0ec421b14480875abbfdcb-0f8c16da0033.mp3",
+    "duration": 30.686,
+    "file": "assets/voice/2e0ec421b14480875abbfdcb-8a4370f78936.ogg",
+    "fallback": "assets/voice/2e0ec421b14480875abbfdcb-8a4370f78936.mp3",
     "text": "Before we start the problem, let's define the variables we'll be working with. Little s measures distance from the wire. For magnetic field, circle the wire form because it weakens with radius. For angular momentum, circle its axial component because the force cannot twist about the wire. For wire motion, circle the constants that link radial, angular and axial speeds.",
     "sentenceStarts": [
       0,
-      4.02,
-      6.585,
-      10.7,
-      16.095
+      5.9,
+      10.345,
+      16.34,
+      23.615
     ]
+  },
+  "5.41/variables/I": {
+    "duration": 7.606,
+    "file": "assets/voice/d453a432855176804276fbc6-95d431649b7d.ogg",
+    "fallback": "assets/voice/d453a432855176804276fbc6-95d431649b7d.mp3",
+    "text": "Capital I is the current along the wire. It produces the magnetic field that curls around the wire and bends the particle's motion."
+  },
+  "5.41/variables/s": {
+    "duration": 6.806,
+    "file": "assets/voice/830c4bde2a5fca02844869a3-b20760a57c55.ogg",
+    "fallback": "assets/voice/830c4bde2a5fca02844869a3-b20760a57c55.mp3",
+    "text": "Little s is the particle's distance from the wire axis. It sets both the local field strength and the lever arm for angular momentum."
+  },
+  "5.41/variables/Bφ": {
+    "duration": 8.007,
+    "file": "assets/voice/b7731c5fe6f4f4432cd12030-46a12a23f736.ogg",
+    "fallback": "assets/voice/b7731c5fe6f4f4432cd12030-46a12a23f736.mp3",
+    "text": "The azimuthal magnetic field points around the wire. It weakens with distance from the axis and sets the direction used in the magnetic force law."
+  },
+  "5.41/variables/q": {
+    "duration": 7.527,
+    "file": "assets/voice/e5976dd461f530ad0bb05c9f-158204f841c4.ogg",
+    "fallback": "assets/voice/e5976dd461f530ad0bb05c9f-158204f841c4.mp3",
+    "text": "Little q is the signed particle charge. Changing its sign reverses the magnetic force for the same velocity and field."
+  },
+  "5.41/variables/m": {
+    "duration": 6.487,
+    "file": "assets/voice/c5a7cb79215eee14be32824c-2e02642169ed.ogg",
+    "fallback": "assets/voice/c5a7cb79215eee14be32824c-2e02642169ed.mp3",
+    "text": "Little m is the particle mass. It converts velocity into momentum when we calculate angular momentum about the wire."
+  },
+  "5.41/variables/φ̇": {
+    "duration": 7.606,
+    "file": "assets/voice/a2b570a298e92ad597ed97fc-ad2648eeb7f8.ogg",
+    "fallback": "assets/voice/a2b570a298e92ad597ed97fc-ad2648eeb7f8.mp3",
+    "text": "Phi dot is the rate at which the particle's angle around the wire changes. Multiply it by distance from the axis to get its sideways speed."
+  },
+  "5.41/variables/ż": {
+    "duration": 6.726,
+    "file": "assets/voice/a1fa5b6651868d6977692b1e-95c60e3b6506.ogg",
+    "fallback": "assets/voice/a1fa5b6651868d6977692b1e-95c60e3b6506.mp3",
+    "text": "Z dot is the velocity component along the wire. It can change even though the total speed stays fixed."
+  },
+  "5.41/variables/Lz": {
+    "duration": 9.127,
+    "file": "assets/voice/41e9738e0aabe220fd344da8-d32e3fc88e60.ogg",
+    "fallback": "assets/voice/41e9738e0aabe220fd344da8-d32e3fc88e60.mp3",
+    "text": "This is the component of angular momentum along the wire. The magnetic force supplies no torque about that axis, so this component is conserved."
   },
   "5.50/steps/0/0": {
     "duration": 6.487,
@@ -2463,32 +3345,70 @@ const recordedVoice = {
     ]
   },
   "5.50/symbols": {
-    "duration": 22.087,
-    "file": "assets/voice/5ddb2a4dd23d9c730086dada-779c5a2c4b22.ogg",
-    "fallback": "assets/voice/5ddb2a4dd23d9c730086dada-779c5a2c4b22.mp3",
-    "text": "Put labels on the hill we drew. I is the common current and sets the field scale. R is each coil's radius. Little d is the spacing you can adjust, and z is how far the probe moves from the middle. B of z is its reading. A level tangent comes free from symmetry. To flatten a whole stretch of the hill, tune d until the second derivative vanishes.",
+    "duration": 38.407,
+    "file": "assets/voice/7153b1298ab638cc467739ef-3dbdaa51dd54.ogg",
+    "fallback": "assets/voice/7153b1298ab638cc467739ef-3dbdaa51dd54.mp3",
+    "text": "Put labels on the hill we drew. I is the common current and sets the field scale. R is each coil's radius. Little d is the spacing between coil centers that you can adjust. Little z tells you how far along the axis the probe is from the middle. B of z is its reading. A level tangent comes free from symmetry. To flatten a whole stretch of the hill, tune d until the second derivative vanishes.",
     "sentenceStarts": [
       0,
-      2.175,
-      5.51,
-      7.73,
-      13.16,
-      15.12,
-      17.575
+      4.3,
+      8.835,
+      12.87,
+      18.535,
+      24.44,
+      27.94,
+      32.4
     ]
   },
   "5.50/review": {
-    "duration": 20.966,
-    "file": "assets/voice/5f96d0719e02b8cb4ddc3bf7-5803b8269275.ogg",
-    "fallback": "assets/voice/5f96d0719e02b8cb4ddc3bf7-5803b8269275.mp3",
-    "text": "Before we start the problem, let's define the variables we'll be working with. Capital R is each coil radius, and d separates their centers. For magnetic field, circle the single loop and the sum of two shifted loop fields. For geometry, circle the Helmholtz spacing. Setting the midpoint curvature to zero makes that spacing equal to one radius.",
+    "duration": 33.687,
+    "file": "assets/voice/72361728b52d7576f7af99c3-a7c8fa3566e2.ogg",
+    "fallback": "assets/voice/72361728b52d7576f7af99c3-a7c8fa3566e2.mp3",
+    "text": "Before we start the problem, let's define the variables we'll be working with. Capital R is the radius of each coil. Little d is the separation between their centers. For magnetic field, circle the single loop and the sum of two shifted loop fields. For geometry, circle the Helmholtz spacing. Setting the midpoint curvature to zero makes that spacing equal to one radius.",
     "sentenceStarts": [
       0,
-      4.345,
-      8.85,
-      13.465,
-      16.47
+      6.005,
+      10.74,
+      15.6,
+      22.245,
+      27.17
     ]
+  },
+  "5.50/variables/R": {
+    "duration": 6.806,
+    "file": "assets/voice/f7c52531ed7803429ed82e7f-5bb992576a03.ogg",
+    "fallback": "assets/voice/f7c52531ed7803429ed82e7f-5bb992576a03.mp3",
+    "text": "Capital R is the radius of each coil. Compare it with the coil spacing to find the arrangement that flattens the central field."
+  },
+  "5.50/variables/I": {
+    "duration": 6.006,
+    "file": "assets/voice/37f11108d916ebb4161eead5-018c9da6fca7.ogg",
+    "fallback": "assets/voice/37f11108d916ebb4161eead5-018c9da6fca7.mp3",
+    "text": "Capital I is the common coil current. Changing it scales the magnetic field from both coils together."
+  },
+  "5.50/variables/d": {
+    "duration": 6.566,
+    "file": "assets/voice/4ae183e775f8adb88437a62a-9f4eae382401.ogg",
+    "fallback": "assets/voice/4ae183e775f8adb88437a62a-9f4eae382401.mp3",
+    "text": "Little d is the distance between the coil centers. Adjust it to make the field as uniform as possible near the midpoint."
+  },
+  "5.50/variables/z": {
+    "duration": 7.367,
+    "file": "assets/voice/945b3c6945ea1f1b856215a9-3aad579b0252.ogg",
+    "fallback": "assets/voice/945b3c6945ea1f1b856215a9-3aad579b0252.mp3",
+    "text": "Little z is the probe's signed distance along the axis from the midpoint. Moving it samples the shape of the central magnetic field."
+  },
+  "5.50/variables/B": {
+    "duration": 7.926,
+    "file": "assets/voice/1ee4f6a5549460d24a3c4a31-8dac3eeba8fd.ogg",
+    "fallback": "assets/voice/1ee4f6a5549460d24a3c4a31-8dac3eeba8fd.mp3",
+    "text": "The on-axis magnetic field is the sum of the two coil fields at the probe. Its variation near the midpoint is what we want to minimize."
+  },
+  "5.50/variables/κ": {
+    "duration": 9.367,
+    "file": "assets/voice/4ae25eb1e010d9f2231d397b-b77a78aedb79.ogg",
+    "fallback": "assets/voice/4ae25eb1e010d9f2231d397b-b77a78aedb79.mp3",
+    "text": "Midpoint curvature is the second derivative of field with respect to axial position at the center. Set it to zero to remove the leading quadratic change in field."
   },
   "shared/retry": {
     "duration": 2.966,
@@ -2509,9 +3429,9 @@ const recordedVoice = {
     "text": "Follow the extra step on the board. Your place is saved."
   },
   "shared/review": {
-    "duration": 4.566,
-    "file": "assets/voice/5fa916e45d30abe4226e3ab3-08062322edda.ogg",
-    "fallback": "assets/voice/5fa916e45d30abe4226e3ab3-08062322edda.mp3",
+    "duration": 6.447,
+    "file": "assets/voice/5fa916e45d30abe4226e3ab3-f6ac15854a7b.ogg",
+    "fallback": "assets/voice/5fa916e45d30abe4226e3ab3-f6ac15854a7b.mp3",
     "text": "Try this changed case on your own. Use the new values in the question."
   },
   "shared/checked": {

@@ -6,10 +6,10 @@ const vm = require("node:vm");
 const docs = path.resolve(__dirname, "../docs");
 const katex = require(path.join(docs, "assets/katex/katex.min.js"));
 const context = vm.createContext({});
-for (const name of ["course", "lectures", "lecture-cues", "lecture-drawings", "review-rows", "problem-review", "worked-math", "voice-bank"]) {
+for (const name of ["course", "lectures", "lecture-cues", "lecture-drawings", "review-rows", "problem-review", "worked-math", "diagram-context", "voice-bank"]) {
  vm.runInContext(fs.readFileSync(path.join(docs, name + ".js"), "utf8"), context);
 }
-const data = vm.runInContext("({bank,lectureBoards,lectureFigures,lectureInks,workedMath,problemReviews,reviewSetups,setupStepTex,quantityRows,variableRow,reviewMacros,recordedVoice})", context);
+const data = vm.runInContext("({bank,lectureBoards,lectureFigures,lectureInks,workedMath,problemReviews,reviewSetups,setupStepTex,quantityRows,variableRow,reviewMacros,recordedVoice,variableRelations,diagramFrames,plotOrigins})", context);
 function checkMath(tex) {
  assert.equal(typeof tex, "string");
  katex.renderToString(tex, {output:"mathml", macros:data.reviewMacros, strict:"ignore"});
@@ -20,7 +20,17 @@ for (const id of Object.keys(data.bank)) {
  const stages = ["orientation", "foundation", "explain", "symbols", "worked", "review"];
  assert.equal(data.lectureBoards[id].length, stages.length, id);
  assert.ok(Object.keys(figure.vars).length <= data.lectureInks.length);
+ assert.ok(["xy","xz","yz","zx"].includes(data.diagramFrames[id][0]), id + " view axes");
+ assert.ok(data.plotOrigins[id] || id==="5.50", id + " spatial origin");
+ for(const [keys,tex] of data.variableRelations[id]){
+  checkMath(tex);
+  for(const symbol of keys.split(" "))assert.ok(figure.vars[symbol], id + " unexpected diagram symbol " + symbol);
+ }
  for (const symbol of Object.keys(figure.vars)) {
+  assert.ok(data.variableRelations[id].some(([keys])=>keys.split(" ").includes(symbol)), id + " missing equation for " + symbol);
+  const aside=data.recordedVoice[id + "/variables/" + symbol];
+  assert.ok(aside?.text && aside.duration > 0, id + " missing explanation for " + symbol);
+  for (const media of [aside.file,aside.fallback]) assert.ok(fs.existsSync(path.join(docs,media)), media);
   assert.ok(data.quantityRows[data.variableRow(id, symbol)], id + " has no quantity row for " + symbol);
  }
  for (const [index, stage] of stages.entries()) {

@@ -92,8 +92,8 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(540px,100%);
 #figureVariables{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:3px 8px;margin:0}
 .figure-variable{display:flex;align-items:center;gap:7px;padding:4px;border:1px solid transparent;border-radius:5px;line-height:1.22}
 .figure-variable.selected{border-color:#657e6d;background:#e5ecdf}
-.figure-variable dt{color:var(--ink);background:#203b32;border-radius:4px;padding:3px 5px;font:600 15px/1.15 var(--serif);min-width:30px;text-align:center}
-.figure-variable dd{margin:0;font-size:12px;color:#344b3f}
+.figure-variable .variable-symbol{color:var(--ink);background:#203b32;border-radius:4px;padding:3px 5px;font:600 15px/1.15 var(--serif);min-width:30px;text-align:center}
+.figure-variable .variable-name{margin:0;font-size:12px;color:#344b3f}
 .current-sentence{background:#e7eddf;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 @media(max-width:760px){.narrated-figure.board{aspect-ratio:1.6}.narrated-figure #boardFigure{left:16%;width:80%;height:68%;top:12%}.narrated-figure #mentor{left:-4%;height:49%}.narrated-figure #chalkTitle{left:18%;bottom:11%;font-size:13px}#figureGuide{margin-inline:12px}#figureEquation{font-size:16px}.figure-step button{min-height:34px}}
 
@@ -124,7 +124,18 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(540px,100%);
 #workedSteps li[aria-current]{color:#fff0c2}
 #workedSteps li[aria-current]::marker{font-weight:bold;color:#ffe09a}
 @media(max-width:1000px){.worked-board #boardFigure{grid-template-columns:minmax(0,1fr);gap:3px}.worked-board #boardFigure .plate{position:static;height:170px}.worked-board #workedSteps{padding-inline-start:30px}}
-.variable-link{padding:2px 0;text-align:left;font:inherit;text-decoration:underline;text-decoration-color:#a5b1a3;text-underline-offset:3px}
+.figure-variable{text-align:left}
+.figure-variable:hover .variable-name{text-decoration:underline;text-underline-offset:3px}
+.variable-hint{font-size:12px;margin:0 0 6px;color:var(--muted)}
+#figureVariables.explaining .figure-variable.selected{border-color:transparent;background:transparent}
+#figureVariables.explaining .figure-variable[aria-current=true]{border-color:#315c44;background:#dae7d6;box-shadow:inset 0 0 0 1px #315c44}
+#variableAside{border-inline-start:3px solid var(--green);padding:0 10px;margin:10px 0}
+#variableAside p{font-size:14px;margin:0}
+.board [data-variable]{cursor:pointer}
+.board .aside-focus{font-weight:750}
+.board g.aside-focus{stroke-width:3}
+.board :is(text,b,mi,msub).aside-focus{text-decoration:underline}
+.board.explaining-variable #reviewSetup{display:none}
 #reviewSetup{border-top:1px solid #728778;padding:10px 5px 0;margin-top:12px}
 #setupPage{display:block;color:#d9e3d7;font-size:11px}
 #setupHeading{display:block;font-size:14px;font-weight:600;margin:4px 0}
@@ -134,3 +145,60 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(540px,100%);
 #musicShuffle[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
 
 .board:has(#chatBoard:not([hidden])) :is(#boardFigure,#mentor,#pointerLine,#chalkTitle,#figureEquation,.board-meta){visibility:hidden}
+
+/* Keep the review forms and their spatial reference together on the board. */
+.introduction-board.board{aspect-ratio:auto;color:#ecf1df}
+.introduction-board :is(#mentor,.board-meta,#figureEquation,#pointerLine){display:none!important}
+.introduction-board #boardFigure,.review-board #boardFigure{position:relative;inset:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(10px,2vw,26px);width:100%;height:auto;padding:30px 6% 48px}
+.review-board #boardFigure{align-items:start}
+.quantity-sketch{position:sticky;top:0;min-width:0}
+.review-chalk{min-width:0}
+.quantity-sketch .plate,.introduction-board .plate{height:auto;width:100%}
+#diagramNote{min-width:0;color:#f0f4e6;font-size:14px}
+#diagramNote p{margin:.55em 0;line-height:1.4}
+.chalk-variable{display:block;padding:2px 0;margin:0;text-align:left;font:600 16px/1.2 var(--serif)}
+.context-equation{display:block;max-width:100%;overflow-x:auto;padding:10px 0;font-size:1.05rem}
+.review-board .review-head{align-items:flex-start}
+.lecture-plate g.in-focus>text{font-weight:750;text-decoration:underline}
+.coordinate-axes text{font-weight:500}
+@media(max-width:760px){
+ .review-board #boardFigure,.introduction-board #boardFigure{grid-template-columns:minmax(0,1fr);gap:6px;padding:24px 7% 62px}
+ .quantity-sketch{position:static}
+ .quantity-sketch .plate,.introduction-board .plate{max-height:240px}
+ .review-board .review-chalk{padding:4px 0}
+}
+
+.variable-word{color:color-mix(in srgb,var(--term-ink) 42%,#10251c);font-weight:600;text-decoration:underline;text-decoration-color:var(--term-ink);text-decoration-thickness:.15em;text-underline-offset:.14em}
+.spoken-quantity{text-decoration:underline}
+/* Slice the original classroom artwork at the green surface. Long derivations
+   can grow vertically without stretching the wooden rails into the writing. */
+.board:is(.introduction-board,.review-board,.worked-board){
+ border-style:solid;
+ border-width:clamp(16px,2vw,28px) clamp(14px,1.9vw,26px) clamp(32px,4vw,52px);
+ border-color:transparent;
+ border-image:url(assets/classroom.webp) 36 45 94 50 fill / 1 stretch;
+ background:#234337;
+}
+.board:is(.introduction-board,.review-board,.worked-board) #boardFigure{
+ min-width:0;
+ padding:clamp(13px,2vw,25px) clamp(10px,2.6vw,36px) clamp(18px,2.4vw,34px);
+}
+#workedSteps,#workedSteps li,.review-head label,#setupMath{min-width:0;max-width:100%}
+#workedSteps li>span:last-child,.context-equation,#setupMath{overscroll-behavior-x:contain}
+.board:not(.narrated-figure) #chalkTitle{bottom:18%;right:8%}
+.board:not(.narrated-figure) #boardFigure{right:8%;width:60%;height:63%}
+.narrated-figure:not(.worked-board):not(.review-board):not(.introduction-board) #boardFigure{top:12%;height:55%;width:66%}
+.narrated-figure:not(.worked-board):not(.review-board):not(.introduction-board) #figureEquation{bottom:18%;right:8%}
+.chat-board{inset:9% 7% 18%}
+.board:is(.introduction-board,.review-board,.worked-board) .chat-board{inset:0;padding:clamp(14px,2vw,28px)}
+@media(max-width:760px){
+ .narrated-figure:not(.worked-board):not(.review-board):not(.introduction-board) #boardFigure{left:17%;width:76%}
+}
+.board:is(.introduction-board,.review-board,.worked-board) #boardFigure{justify-items:stretch}
+.board:is(.introduction-board,.review-board,.worked-board) #boardFigure>*{max-width:100%;min-width:0}
+.visual{container-type:inline-size}
+@container(max-width:600px){
+ .board:is(.introduction-board,.review-board,.worked-board) #boardFigure{grid-template-columns:minmax(0,1fr);gap:8px}
+ .quantity-sketch{position:static}
+ .quantity-sketch .plate,.introduction-board .plate{max-height:235px}
+}

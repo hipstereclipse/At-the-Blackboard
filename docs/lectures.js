@@ -24,7 +24,7 @@ const lectureBoards = {
   ],
   "4.21": [
     ["What would a voltmeter see across the cable?", "Mark the material boundary before you assign a permittivity to either voltage drop."],
-    ["Flux around a line of charge", "A length L encloses charge λL. Flux passes through curved area 2πsL. Both scale with L, so its arbitrary length drops out."],
+    ["Flux around a line of charge", "The radial electric displacement field Dₛ is free charge per unit curved area: Dₛ = λL/(2πsL). Doubling s halves Dₛ while the enclosed charge stays fixed."],
     ["What a voltmeter adds", "Compare two vacuum intervals, a to 2a and 2a to 4a. The second is twice as wide but starts at half the field. Both give the same logarithm, ln 2."],
     ["λ, a, b, c, s, ε", "λ is free charge per length. a and c mark the conductors and b separates the materials. s locates the probe. The local ε converts Dₛ to Eₛ. C/L = λ/ΔV uses the sum of both drops."],
     ["Put numbers on the two drops", "For equal radius ratios and fixed λ, replacing vacuum by εᵣ = 3 divides that interval’s drop by three.\n\nLabel three radii a, b, c on one horizontal line. Put the material above each interval. Once their voltage drops are added, divide λ by that total to obtain capacitance per length."]

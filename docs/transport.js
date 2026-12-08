@@ -58,7 +58,7 @@ function bindVoiceTransport() {
   if (scrub) return;
   const timeline = narrationTimeline();
   if (!timeline) return;
-  scrub = {timeline, playing:!!voiceAudio && !voiceAudio.paused};
+  scrub = {timeline, playing:variableAside.stop() || (!!voiceAudio && !voiceAudio.paused)};
   if (scrub.playing) voiceAudio.pause();
  }
  function finish() {
@@ -108,6 +108,7 @@ function bindVoiceTransport() {
  speed.onchange = () => {
   state.voiceRate = Number(speed.value);
   voicePlayer.defaultPlaybackRate = voicePlayer.playbackRate = state.voiceRate;
+  variableAside.setRate(state.voiceRate);
   save();
  };
  for (const event of ["timeupdate","play","pause","seeked","durationchange"]) {
