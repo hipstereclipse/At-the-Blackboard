@@ -1,0 +1,49 @@
+name: Publish physics tutor
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish-tutor
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04-arm
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check bundled recordings
+        working-directory: docs
+        run: |
+          node <<'JS'
+          const fs = require('node:fs');
+          const vm = require('node:vm');
+          const bank = vm.runInNewContext(fs.readFileSync('voice-bank.js', 'utf8') + '; recordedVoice');
+          const lines = Object.entries(bank);
+          if (!lines.length) throw new Error('Empty voice bank');
+          for (const [key, line] of lines) {
+            for (const path of [line.file, line.fallback]) {
+              if (!path || !fs.statSync(path).size) throw new Error('Missing recording for ' + key);
+            }
+          }
+          console.log('Verified both audio formats for ' + lines.length + ' lines.');
+          JS
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Publish
+        id: publish
+        uses: actions/deploy-pages@v5
