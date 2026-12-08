@@ -43,6 +43,7 @@ function syncVoiceTimeline() {
  if (!timeline) return;
  const passage = timeline.passages.find(p => p.stage === lectureStage()) || timeline.passages[0];
  const localTime = voiceAudio && voiceAudio.readyState >= 1 ? voiceAudio.currentTime : idleVoiceTime;
+ if (passage.stage) lectureFigurePlayer.sync(localTime);
  const seconds = passage.start + Math.min(localTime,passage.length);
  $("voiceSeek").max = timeline.total;
  $("voiceSeek").value = seconds;

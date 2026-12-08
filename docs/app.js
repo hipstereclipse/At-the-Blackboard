@@ -59,7 +59,7 @@ function clip(frames, fps, duration){
  }
  if(duration !== undefined) settler = setTimeout(still, duration);
 }
-const lectureStages = ["orientation", "foundation", "explain", "symbols", "worked"];
+const lectureStages = ["orientation", "foundation", "explain", "symbols", "worked", "review"];
 function lectureStage(){
  if(quiz()) return null;
  const stage = state.lectures[state.id] || (taskNow() ? "orientation" : "practice");
@@ -107,19 +107,20 @@ function renderLecture(stage){
  const [heading, working] = lectureBoards[state.id][index];
  const passage = recordedVoice[state.id + "/" + stage]?.text ?? lessonNow().concept;
  const handoff = pos().index || pos().done || pos().attempts ? "Return to practice" : "Try the problem";
- const nextLabel = ["Explore the concept", "See the picture", "Meet the variables", "Work an example", handoff][index];
+ const nextLabel = ["Explore the concept", "See the picture", "Meet the variables", "Work an example", "Review the variables", handoff][index];
  $("task").innerHTML = `<div class="kicker">Blackboard lecture &nbsp;·&nbsp; ${index + 1} / ${lectureStages.length}</div>
   <h2 id="qtitle" tabindex="-1">${esc(heading)}</h2>
-  <p class="lecture-passage">${esc(passage)}</p>
+  <p class="lecture-passage">${passage.split(/(?<=[.!?])\s+(?=\S)/u).map((sentence,i)=>`<span data-sentence="${i}">${esc(sentence)}</span>`).join(" ")}</p>
   <p class="lecture-working">${esc(working)}</p>
   <div class="actions"><button id="lecturePlay" class="${state.sound ? "secondary" : "primary"}">Play lecture</button>
   <button id="lectureNext" class="${state.sound ? "primary" : "secondary"}">${nextLabel} ${ico("arrow")}</button></div>
   <div class="aux">${previous ? '<button id="lectureBack" class="quiet">Previous passage</button>' : ""}
-  ${next ? `<button id="lectureSkip" class="quiet">${handoff}</button>` : ""}</div>`;
+  ${next && stage !== "worked" ? `<button id="lectureSkip" class="quiet">Go to pre-problem review</button>` : ""}</div>`;
+ lectureFigurePlayer.highlightTranscript();
  $("lecturePlay").onclick = toggleVoicePlayback;
  $("lectureNext").onclick = () => setLectureStage(next || "practice");
  if(previous) $("lectureBack").onclick = () => setLectureStage(previous);
- if(next) $("lectureSkip").onclick = () => setLectureStage("practice");
+ if($("lectureSkip")) $("lectureSkip").onclick = () => setLectureStage("review");
 }
 function voiceLine(event = "prompt"){
  const l = lessonNow(), p = pos();
@@ -201,7 +202,9 @@ function speak(key, gesture = false, playback = {}){
   if(voiceAudio !== audio || turn !== voiceTurn) return;
   updateLecturePlay();
   clip(frames, 7);
-  if(!state.reduced && (stage === "explain" || (gesture && (key === "shared/hint" || key === "shared/help")))) pointAt(diagramKind());
+  reviewBoard.resume();
+  lectureFigurePlayer.wake();
+  if(!state.reduced && !stage && gesture && (key === "shared/hint" || key === "shared/help")) pointAt(diagramKind());
  };
  audio.onwaiting = audio.onpause = () => { if(voiceAudio === audio && turn === voiceTurn && (audio.paused || audio.readyState < 3)){still();updateLecturePlay();} };
  audio.onended = () => {
@@ -252,14 +255,15 @@ function diagramModel(){
 }
 function updateDiagram(){
  const p=pos(), kind=diagramKind(), stage=lectureStage(), model=diagramModel();
- $("boardFigure").innerHTML=plateSVG(kind,model,!stage && p.focus,stage ? 0 : p.index);
- if(stage){
-  const note=lectureBoards[state.id][lectureStages.indexOf(stage)];
-  $("boardFigure").querySelector("svg").setAttribute("aria-label",note[0]+". "+note[1]);
+ if(stage) lectureFigurePlayer.open(stage);
+ else {
+  lectureFigurePlayer.clear();
+  $("boardFigure").innerHTML=plateSVG(kind,model,p.focus,p.index);
  }
  $("chalkTitle").textContent=({
  biot:"Pair opposite current elements",
  radialShell:"The inward cavity normal",permanent:"Uniform frozen polarization",disk:"A narrow strip on the disk",sphere:"A concentric Gaussian surface",pointSphere:"Flux through a shrinking sphere",angular:"The ℓ = 1 boundary problem",shell:"One latitude at a time",wire:!stage&&p.index===2?"Two current distributions":"A circular Ampèrian path",slab:"A rectangle in the yz plane",loop:model.reverse?"Clockwise from +z":"Counterclockwise from +z",sheets:"Two moving sheets",coax:"One charge, two media",energy:"Integrate one shell at a time",cylinder:"Transverse polarization",polar:"An axial dipole",pair:"Equal currents, common axis",half:"The equatorial interface",graded:"Permittivity varies across the gap",arcs:"A pair of cyclotron arcs",tilt:"Compare neighboring positions",cavity:"A spherical cavity"})[kind];
+ if(stage) $("chalkTitle").textContent=lectureBoards[state.id][lectureStages.indexOf(stage)][0];
 }
 function setModel(k,v){yieldToStudent();params[k]=v;pos().model={...params};save();updateDiagram();tutorChat.refresh()}
 function renderBoard(){
@@ -411,7 +415,7 @@ function openReference(){
 }
 window.openTutorSettings = settings;
 function settings(){
- dialog("Tutor settings", '<label class="switch"><input type="checkbox" id="sound"> Play recorded Feynman voice lines</label><label class="switch"><input type="checkbox" id="motion"> Reduce motion</label><p>The synthetic voice of this illustrated portrayal uses the Feroxworks Golden Flux cast. The recordings play offline.</p><p>Play lecture introduces the problem, explains what to watch for, and leads into the concept, physical picture, variables and worked example. Use the bottom slider to move through the explanation and Speed to set the narration rate. The question follows the example. Pause to work on paper, or choose Try the problem to start sooner. Listen or Replay reads the current turn. Each explanation plays at its recorded speed. Choosing or entering an answer stops the voice. Mute stops playback immediately. Tab moves between controls and Escape closes this panel.</p>',true);
+ dialog("Tutor settings", '<label class="switch"><input type="checkbox" id="sound"> Play recorded Feynman voice lines</label><label class="switch"><input type="checkbox" id="motion"> Reduce motion</label><p>The synthetic voice of this illustrated portrayal uses the Feroxworks Golden Flux cast. The recordings play offline.</p><p>Play lecture introduces the problem, explains what to watch for, and leads into the concept, physical picture, variables and worked example. Use the bottom slider to move through the explanation and Speed to set the narration rate. The example builds the math beside the diagram. A review of the variables and their circled formulas comes before the question. Pause to work on paper, or choose Go to pre-problem review to start sooner. Listen or Replay reads the current turn. Each explanation plays at its recorded speed. Choosing or entering an answer stops the voice. Mute stops playback immediately. Tab moves between controls and Escape closes this panel.</p>',true);
  tutorChat.settings($("drawerBody"));
  $("sound").checked = state.sound;
  $("motion").checked = state.reduced;
@@ -423,7 +427,7 @@ function settings(){
  };
  $("motion").onchange = e => {
   state.reduced = e.target.checked;still();
-  document.body.classList.toggle("reduced",state.reduced);save();
+  document.body.classList.toggle("reduced",state.reduced);lectureFigurePlayer.wake();save();
  };
 }
 function credits(){dialog("Sources & credits",'<p><em>At the Blackboard with Richard Feynman</em> is an illustrated historical portrayal. The teaching dialogue and practice variants were written for this tutor.</p><h3>Physics and study priorities</h3><p>David J. Griffiths, <em>Introduction to Electrodynamics</em>, fifth edition, Chapters 4–5. Each board identifies the problem and printed page. The four-page PHY 524 final-review scan supplied the priority map, coordinate conventions and quantity reminders. The local fields–matter guide informed the staged constructions.</p><p>Current board · Problem '+state.id+' · printed p. '+lessonNow().pg+'.</p><h3>Recorded narration</h3><p>These original teaching lines are synthetic performances generated with the Feroxworks Golden Flux Feynman profile and the local Qwen3-TTS Base model. The casting reference comes from the 1964 Messenger Lectures.</p><h3>Classroom artwork</h3><p>New raster artwork made with native image generation: a blank oak-framed classroom board, eight exam gestures edited from the Golden Flux lecturer, and four mouth positions edited from its talking sheet. Requests specified tracing a Gaussian sphere, pointing at an interface, sweeping a latitude band and inviting an explanation, with fixed feet and a locked speech pose.</p><p>Reused from the supplied Feroxworks Golden Flux art: measured teaching, speaking and gesture-speaking frames for listening, thinking, writing and explanation. Diagram overlays are drawn locally.</p><h3>Local fonts</h3><p>Adwaita Sans and Liberation Serif. Font licenses accompany the offline assets.</p>')}

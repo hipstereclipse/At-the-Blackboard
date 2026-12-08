@@ -50,7 +50,7 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(540px,100%);
 #replyText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
 #chatHistory{margin-top:1rem}#chatHistory summary{cursor:pointer}
 #chatHistoryList button{display:block;text-align:left;padding:.55rem;max-width:100%;overflow-wrap:anywhere}
-.chat-board{position:absolute;inset:4% 4% 5%;z-index:5;overflow:auto;border-radius:3px;background:#203932;color:#fff5df;padding:clamp(10px,2vw,24px);text-align:left}
+.chat-board{position:absolute;inset:7% 5% 13%;z-index:5;overflow:auto;border-radius:3px;background:transparent;color:#fff5df;padding:clamp(10px,2vw,24px);text-align:left}
 .chat-board[hidden],#chatReply[hidden],.chat-actions [hidden]{display:none}
 .chat-board button{float:right;position:relative;color:#fff6df;background:#304b40;border:1px solid #9ea99b;border-radius:3px;padding:.35rem .5rem;font:inherit;font-size:.76rem;cursor:pointer}
 #liveChalk{clear:both;padding-top:.6rem;line-height:1.4;overflow-wrap:anywhere}
@@ -74,3 +74,63 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(540px,100%);
 #chatRelated h3{font-size:1rem;margin:0 0 .45rem}
 #relatedTopics,#threadTurns{display:flex;gap:.65rem;flex-wrap:wrap}
 #chatCheck{margin-top:1rem}#chatCheck p{font-family:Georgia,serif;font-style:italic}
+
+.narrated-figure #boardFigure{left:27%;width:69%;top:15%;height:62%}
+.narrated-figure #mentor{height:69%;left:0}
+.narrated-figure #chalkTitle{left:28%;right:4%;bottom:12%;font-size:clamp(12px,1.23vw,19px);line-height:1.1}
+.lecture-plate text{font-family:var(--sans);font-weight:550;stroke:#203a30;stroke-width:2.4px}
+.lecture-plate .in-focus{stroke-width:3}
+.lecture-plate .in-focus text{font-weight:750}
+#figureGuide{margin:0 18px 14px}
+#figureGuide[hidden]{display:none}
+#figureEquation{display:none}
+.narrated-figure:not(.worked-board):not(.review-board) #figureEquation{display:block;position:absolute;left:27%;right:5%;bottom:12%;color:#f7f4e6;font:clamp(14px,1.2vw,19px)/1.3 var(--serif);text-align:center}
+.narrated-figure #chalkTitle{display:none}
+.figure-step{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin:8px 0}
+.figure-step span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.figure-step button{border-radius:5px;background:var(--card);border:1px solid var(--line);font-size:16px;width:34px;height:30px}
+#figureVariables{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:3px 8px;margin:0}
+.figure-variable{display:flex;align-items:center;gap:7px;padding:4px;border:1px solid transparent;border-radius:5px;line-height:1.22}
+.figure-variable.selected{border-color:#657e6d;background:#e5ecdf}
+.figure-variable dt{color:var(--ink);background:#203b32;border-radius:4px;padding:3px 5px;font:600 15px/1.15 var(--serif);min-width:30px;text-align:center}
+.figure-variable dd{margin:0;font-size:12px;color:#344b3f}
+.current-sentence{background:#e7eddf;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+@media(max-width:760px){.narrated-figure.board{aspect-ratio:1.6}.narrated-figure #boardFigure{left:16%;width:80%;height:68%;top:12%}.narrated-figure #mentor{left:-4%;height:49%}.narrated-figure #chalkTitle{left:18%;bottom:11%;font-size:13px}#figureGuide{margin-inline:12px}#figureEquation{font-size:16px}.figure-step button{min-height:34px}}
+
+.review-board.board{aspect-ratio:auto;min-height:300px;color:#f0f4e8}
+.review-board .board-meta,.review-board #mentor,.review-board #chalkTitle,.review-board #pointerLine{display:none}
+.review-board #boardFigure{position:relative;inset:auto;width:100%;height:auto;padding:28px 6% 48px}
+.review-chalk{padding:8px 0}
+.review-head,.review-head label{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.review-head{font-size:12px;color:#dae3d6}
+.review-head select{font:inherit;max-width:100%;color:#eff5e9;background:#26483b;border:1px solid #92a998;border-radius:4px;padding:5px}
+.review-chalk h3{font:23px/1.3 var(--serif);margin:14px 0 4px}
+.review-chalk p{font-size:14px;margin:0 0 12px}
+#reviewForms{position:relative;display:flex;align-content:flex-start;align-items:center;flex-wrap:wrap;gap:7px;padding:7px 4px;overflow:auto;max-height:clamp(200px,37vh,400px);scrollbar-color:#849f8f #203a32}
+.review-form{max-width:100%;overflow-x:auto;border:2px solid transparent;padding:7px 12px;font-size:16px}
+.review-form{position:relative}
+.chalk-ring{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#ffe09a;stroke-width:2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:var(--chalk-offset,0)}
+.circled .chalk-ring{display:block}
+@media(max-width:760px){.review-board #boardFigure{padding:24px 6% 45px}.review-chalk{padding:12px}.review-head label{flex-wrap:nowrap}.review-head select{max-width:180px}.review-chalk h3{font-size:21px}.review-form{font-size:15px}}
+
+.worked-board.board{aspect-ratio:auto;min-height:280px}
+.worked-board #mentor,.worked-board .board-meta,.worked-board #chalkTitle{display:none}
+.worked-board #boardFigure{position:relative;inset:auto;width:100%;height:auto;display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:4px;align-items:start;padding:26px 6% 45px}
+.worked-board #boardFigure .plate{position:sticky;top:0;height:auto;align-self:center}
+#workedSteps{margin:0;padding:4px 0 4px 23px;color:#e3eadc;font-size:13px;line-height:1.35}
+#workedSteps li{padding:5px 3px 6px}
+#workedSteps li>span{display:block}
+#workedSteps li>span:last-child{font-size:16px;overflow-x:auto;padding:3px 2px}
+#workedSteps li[aria-current]{color:#fff0c2}
+#workedSteps li[aria-current]::marker{font-weight:bold;color:#ffe09a}
+@media(max-width:1000px){.worked-board #boardFigure{grid-template-columns:minmax(0,1fr);gap:3px}.worked-board #boardFigure .plate{position:static;height:170px}.worked-board #workedSteps{padding-inline-start:30px}}
+.variable-link{padding:2px 0;text-align:left;font:inherit;text-decoration:underline;text-decoration-color:#a5b1a3;text-underline-offset:3px}
+#reviewSetup{border-top:1px solid #728778;padding:10px 5px 0;margin-top:12px}
+#setupPage{display:block;color:#d9e3d7;font-size:11px}
+#setupHeading{display:block;font-size:14px;font-weight:600;margin:4px 0}
+#setupMath{padding:5px 0;max-width:100%;overflow-x:auto}
+
+.music-transport{flex-wrap:wrap}
+#musicShuffle[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+
+.board:has(#chatBoard:not([hidden])) :is(#boardFigure,#mentor,#pointerLine,#chalkTitle,#figureEquation,.board-meta){visibility:hidden}

@@ -45,8 +45,10 @@ jobs:
           for (const format of ['ogg', 'mp3']) {
             if (!fs.statSync('assets/chat-voice/satisfied.' + format).size) throw new Error('Missing spoken check-in');
           }
-          for (const name of ['chamber-review1', 'chamber-review2', 'chamber-vector-potential']) {
-            if (!fs.statSync('assets/music/' + name + '.mp3').size) throw new Error('Empty study music');
+          const playlist = [...fs.readFileSync('index.html', 'utf8').matchAll(/<option value="(assets\/music\/[^"<>]+\.mp3)"/g)];
+          if (!playlist.length) throw new Error('Empty study playlist');
+          for (const [, path] of playlist) {
+            if (!fs.statSync(path).size) throw new Error('Empty study music: ' + path);
           }
           for (const [key, line] of lines) {
             for (const path of [line.file, line.fallback]) {
@@ -55,6 +57,8 @@ jobs:
           }
           console.log('Verified both audio formats for ' + lines.length + ' lines.');
           JS
+      - name: Check lecture diagrams and formula selections
+        run: node tools/check-lecture-boards.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

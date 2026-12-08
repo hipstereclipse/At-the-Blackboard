@@ -70,7 +70,8 @@ def install(bank, lines, complete=True):
         original = source.read_bytes()
         digest = hashlib.sha256(original).hexdigest()
         offsets = pauses.get(digest, [])
-        handoff = key.rsplit("/", 1)[-1] in {"orientation", "foundation", "explain", "symbols", "worked"}
+        lesson, _, stage = key.partition("/")
+        handoff = lesson != "shared" and stage in {"orientation", "foundation", "explain", "symbols", "worked", "review"}
         target = dest / source.name
         if offsets or handoff:
             recipe = json.dumps([digest, PAUSE_MS, offsets, handoff]).encode()
@@ -99,6 +100,10 @@ def install(bank, lines, complete=True):
                              "format=duration", "-of", "csv=p=0", str(target)], text=True))
         manifest[key] = {"duration": round(duration, 3), "file": "assets/voice/" + target.name,
                          "fallback": "assets/voice/" + fallback.name, "text": text}
+        if handoff:
+            manifest[key]["sentenceStarts"] = [0] + [
+                round((ms + PAUSE_MS * n) / 1000, 3) for n, ms in enumerate(offsets, 1)
+            ]
     temporary = packed.with_suffix(".tmp")
     temporary.write_text(header + json.dumps(manifest, ensure_ascii=False, indent=2) + ";\n")
     temporary.replace(packed)

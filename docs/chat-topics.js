@@ -1,6 +1,6 @@
 "use strict";
 
-// Rank against the actual 110 lecture passages. Rare course vocabulary carries more weight.
+// Rank against the recorded lecture passages. Rare course vocabulary carries more weight.
 const chatTopics=(()=>{
  const stop=new Set(("about again also another answer are back because before being both can change could does down each example explain first from give goes have here into just keep know like look make more much must need only other over part physical picture problem question same shall should show since some take than that their them then there these they thing this those through turn two use using want what when where which while why will with would your").split(" "));
  const aliases={gauss:"gaussian",gausses:"gaussian",amperian:"ampere",amperes:"ampere",polarisation:"polarization",magnetisation:"magnetization",spherical:"sphere",radii:"radius",radial:"radius",densities:"density"};

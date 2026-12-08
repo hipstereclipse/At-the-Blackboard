@@ -44,7 +44,7 @@ const tutorChat = (() => {
    lecture:lectureBoards[state.id].map(([heading,notes],i)=>({heading,notes,spoken:recordedVoice[state.id+"/"+lectureStages[i]]?.text})),
    problem:task?.prompt || "",problemTitle:task?.title,phase:stage || (quiz()?"retrieval practice":"guided practice"),
    fields:task?.fields?.map((f,i)=>({label:f.label,unit:f.unit,options:f.options?[...f.options].sort():undefined,learnerEntry:pos().answers[i] || ""})),
-   diagram:diagramKind(),diagramDescription:$("capText").textContent,model:{...diagramModel()},
+   diagram:diagramKind(),diagramDescription:$("capText").textContent,model:stage ? lectureFigurePlayer.context() : {...diagramModel()},
    feedback:pos().feedback || ""};
  }
  function prior(ctx){

@@ -2,11 +2,13 @@
 
 [Play the physics tutor](https://hipstereclipse.github.io/At-the-Blackboard/).
 
-Study electric fields in matter and magnetostatics through 22 narrated blackboard lessons. Choose **Play lecture** to hear why the problem matters, what to watch for on the board, the underlying concept, the variables in the picture, and a worked example. Drag the bottom slider to any passage and use **Speed** to set the narration rate. The first question follows automatically. You can pause, skip to practice, or use the practice map to choose another problem. Progress is saved in your browser.
+Study electric fields in matter and magnetostatics through 22 narrated blackboard lessons. Choose **Play lecture** to hear why the problem matters, what to watch for on the board, the underlying concept, the variables in the picture, and a worked example. Drag the bottom slider to any passage and use **Speed** to set the narration rate. The board follows each recorded sentence. A color key names the variables, and the worked example adds one line of math at a time beside the diagram. Earlier calculation lines stay visible, and the sentence arrows below the board let you step through silently. **Reduce motion** in Settings shows the same construction as still frames.
 
-The illustrated lecturer is a historical portrayal. The original teaching dialogue is performed with a synthetic voice. All 239 voice recordings, diagrams, fonts and classroom artwork ship with the tutor.
+Before practice, the tutor introduces the quantities in the four-page PHY 524 review. The board shows the current row’s meaning, SI units and alternative forms, then draws chalk circles around the forms used in this problem. Select a quantity to pause and inspect its row. The first question follows the review automatically. You can pause, jump to the pre-problem review, or use the practice map to choose another problem. Progress is saved in your browser.
 
-Open **Study music** below the blackboard for the three recordings from Feynman’s Golden Flux study rooms. You can seek, select the previous or next track, repeat one or all tracks, and adjust music volume independently of narration. [Music credits](docs/assets/music/credits.html).
+The illustrated lecturer is a historical portrayal. The original teaching dialogue is performed with a synthetic voice. All 261 course voice recordings, diagrams, fonts and classroom artwork ship with the tutor.
+
+Open **Study music** below the blackboard for ten offline tracks, including the original Golden Flux recordings, Joplin rags and muted-trumpet jazz. **Shuffle** plays each track once per round. **Previous** retraces your listening order. You can seek, repeat a track or the playlist, and adjust music volume independently of narration. [Music credits](docs/assets/music/credits.html).
 
 ## Ask at the blackboard
 
