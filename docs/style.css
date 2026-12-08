@@ -129,7 +129,7 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(540px,100%);
 .variable-hint{font-size:12px;margin:0 0 6px;color:var(--muted)}
 #figureVariables.explaining .figure-variable.selected{border-color:transparent;background:transparent}
 #figureVariables.explaining .figure-variable[aria-current=true]{border-color:#315c44;background:#dae7d6;box-shadow:inset 0 0 0 1px #315c44}
-#variableAside{border-inline-start:3px solid var(--green);padding:0 10px;margin:10px 0}
+#variableAside{border-inline-start:3px solid var(--green);padding:0 10px;margin:10px 18px}
 #variableAside p{font-size:14px;margin:0}
 .board [data-variable]{cursor:pointer}
 .board .aside-focus{font-weight:750}
@@ -168,7 +168,7 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(540px,100%);
  .review-board .review-chalk{padding:4px 0}
 }
 
-.variable-word{color:color-mix(in srgb,var(--term-ink) 42%,#10251c);font-weight:600;text-decoration:underline;text-decoration-color:var(--term-ink);text-decoration-thickness:.15em;text-underline-offset:.14em}
+.variable-word{display:inline;appearance:none;margin:0;border:0;border-radius:0;padding:0;background:transparent;font:inherit;line-height:inherit;color:color-mix(in srgb,var(--term-ink) 42%,#10251c);font-weight:600;text-decoration:underline;text-decoration-color:var(--term-ink);text-decoration-thickness:.15em;text-underline-offset:.14em}
 .spoken-quantity{text-decoration:underline}
 /* Slice the original classroom artwork at the green surface. Long derivations
    can grow vertically without stretching the wooden rails into the writing. */
@@ -202,3 +202,5 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(540px,100%);
  .quantity-sketch{position:static}
  .quantity-sketch .plate,.introduction-board .plate{max-height:235px}
 }
+
+.variable-word:is(:hover,:focus-visible,.is-explaining){text-decoration-color:currentColor}

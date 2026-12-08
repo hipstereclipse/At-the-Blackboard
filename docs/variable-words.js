@@ -99,7 +99,7 @@ const variableWords=(()=>{
    if(["a","A"].includes(token) && !/(?:radius|radii|distance|area|[=()+/−])\s*$/i.test(before)
     && !/^\s*(?:[=,²)×/]|and [bc]\b|to [bc]\b|is the (?:radius|start|area))/.test(after))continue;
    if(["m","V","A","T","W","s"].includes(token) && /\d\s+$/.test(before))continue;
-   html+=esc(value.slice(end,m.index))+'<span class="variable-word" data-term="'+esc(key)+'" style="--term-ink:'+lectureInks[vars.indexOf(key)]+'" title="'+esc(symbolLabel(key)+" · "+lectureFigures[id].vars[key])+'">'+esc(token)+'</span>';
+   html+=esc(value.slice(end,m.index))+'<button type="button" class="variable-word" data-term="'+esc(key)+'" style="--term-ink:'+lectureInks[vars.indexOf(key)]+'" aria-label="'+esc("Explain "+token+", "+lectureFigures[id].vars[key])+'">'+esc(token)+'</button>';
    end=m.index+token.length;
   }
   return html+esc(value.slice(end));

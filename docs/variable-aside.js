@@ -23,7 +23,8 @@ const variableAside = (() => {
   still();
   restoreRow?.();
   $("variableAside").hidden=true;
-  button.removeAttribute("aria-current");
+  button?.removeAttribute("aria-current");
+  for(const word of document.querySelectorAll(".variable-word.is-explaining"))word.classList.remove("is-explaining");
   $("figureVariables").classList.remove("explaining");
   const board=document.querySelector(".board");
   board.classList.remove("explaining-variable");
@@ -34,33 +35,37 @@ const variableAside = (() => {
 
  function finish(){
   const hadFocus=document.activeElement===$("endAside");
-  const button=active?.button;
+  const button=active?.trigger;
   const resume=stop();
   if(hadFocus)button?.focus({preventScroll:true});
   if(resume && voiceAudio)resumeVoice();
   syncVoiceTimeline();
  }
 
- function explain(symbol){
+ function explain(symbol,trigger){
   const stage=lectureStage(), id=state.id;
-  if(!stage)return;
   const line=recordedVoice[id+"/variables/"+symbol];
-  const button=Array.from($("figureVariables").children).find(el=>el.dataset.symbol===symbol);
-  if(!line || !button)return;
+  const button=stage ? Array.from($("figureVariables").children).find(el=>el.dataset.symbol===symbol) : null;
+  if(!line)return;
+  if(trigger && $("variableAside").contains(trigger))trigger=active?.trigger;
   const playing=stop() || !!(voiceAudio && !voiceAudio.paused && !voiceAudio.ended);
   voiceAudio?.pause();
   tutorChat.cancel();
   $("chatBoard").hidden=true;
   const audio=new Audio();
   const restoreRow=stage==="review" ? reviewBoard.preview(variableRow(id,symbol)) : null;
-  active={audio,playing,button,symbol,restoreRow};
-  button.setAttribute("aria-current","true");
+  active={audio,playing,button,symbol,restoreRow,trigger:trigger || button};
+  button?.setAttribute("aria-current","true");
   $("figureVariables").classList.add("explaining");
   document.querySelector(".board").classList.add("explaining-variable");
   lectureFigurePlayer.refresh();
   highlightBoard();
   $("variableAside").hidden=false;
   $("asideCaption").innerHTML=variableWords(id,symbolLabel(symbol)+" — "+line.text,[symbol]);
+  for(const word of document.querySelectorAll(".variable-word")){
+   if(word.dataset.term===symbol)word.classList.add("is-explaining");
+  }
+  $("endAside").textContent=stage?"Return to lecture":"Return to problem";
   $("endAside").onclick=finish;
   audio.src=audio.canPlayType('audio/ogg; codecs="opus"') ? line.file : line.fallback;
   audio.defaultPlaybackRate=audio.playbackRate=state.voiceRate || 1;
@@ -78,6 +83,10 @@ const variableAside = (() => {
 
  function bind(){
   const guide=$("figureVariables"),board=document.querySelector(".board");
+  document.addEventListener("click",e=>{
+   const word=e.target.closest("button.variable-word[data-term]");
+   if(word)explain(word.dataset.term,word);
+  });
   guide.onclick=e=>{const button=e.target.closest("button[data-symbol]");if(button)explain(button.dataset.symbol);};
   // Animated SVG labels can be redrawn between pointer down and click.
   let pressed=null;
