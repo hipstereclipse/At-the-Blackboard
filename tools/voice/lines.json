@@ -1,0 +1,385 @@
+{
+  "4.20": {
+    "steps": [
+      [
+        "I put the same free charge Q on a tiny bead at the center, or spread it evenly through this ball. At half the radius, which arrangement puts more free charge inside your Gaussian surface?",
+        "The bead is wholly inside. For the ball, count only the material inside the dashed surface."
+      ],
+      [
+        "Place the surface at half the radius. How much free charge does each surface enclose?",
+        "The bead gives you all of Q. The uniform ball gives you one eighth of Q."
+      ],
+      [
+        "Suppose the free charge density is positive. How much charge lies inside your test surface in each region?",
+        "Outside the ball, increasing the radius adds area but no new charge."
+      ],
+      [
+        "Which permittivity belongs to the radial electric field on each side?",
+        "Divide the displacement by the permittivity where you are measuring the field."
+      ],
+      [
+        "Start at infinity with zero potential. How much potential do you gain on each leg of the trip?",
+        "Add the vacuum rise to the rise through the dielectric. Both contribute to the center potential."
+      ]
+    ],
+    "check": "Hold the free density and radius fixed. Where does the center potential go as the relative permittivity grows?",
+    "transfer": "Use the measured exterior rise and the new dielectric constant to find the center potential.",
+    "explain": "Imagine painting the outer half of the ball red, all the way down to half the radius. Shrink your imaginary surface until the red is outside. Where did that charge go? It's still there. It simply stopped counting toward the flux through the little sphere. Now try that trick with all the charge on the bead.",
+    "foundation": "Let's draw a boundary in chalk. It has no effect on the charges. It's a counting device. Gauss's law says the outward flux of electric displacement through that closed surface equals the free charge inside. On a sphere centered on a spherically symmetric source, every square inch gets the same share. So first count the charge, then divide by the area.",
+    "worked": "Give the ball twenty-seven units of charge, spread evenly through its volume. Draw a sphere one third as big in each direction. Multiply those three fractions. The little sphere contains one unit of charge. Now suppose the central bead carries the entire charge. Leave your chalk line exactly where it was. How many units are inside this time? All twenty-seven."
+  },
+  "4.36": {
+    "steps": [
+      [
+        "Put a positive point charge at the center. What is the radial electric field on each side?",
+        "Every concentric surface encloses the same free charge. The permittivity changes at the boundary."
+      ],
+      [
+        "Use eta, one minus the reciprocal of the relative permittivity. Find the polarization and its bound charge.",
+        "The polarization has zero ordinary divergence away from the origin. At the rim it gives positive surface charge."
+      ],
+      [
+        "Shrink a little sphere around the origin. What happens to the polarization flux and the bound charge inside?",
+        "The area shrinks just as fast as the polarization grows. The finite flux reveals a negative point charge."
+      ]
+    ],
+    "check": "Halve the radius of the tiny sphere. What happens to the outward polarization flux?",
+    "transfer": "The bead now has negative free charge. Give both signed bound charges.",
+    "explain": "Take a little sphere around the bead. Make it half as wide. Each patch now sees four times the polarization, and you've only a quarter of the area to put patches on. The flux hasn't budged. If somebody tells you the divergence is zero, ask them exactly where they took the derivative.",
+    "foundation": "Put a positive bead in a material whose charges can shift a little. The negative end of each induced dipole sits closer to the bead. Polarization tells us the dipole moment per unit volume. When the dipoles end at a surface, bound charge can appear there. The interesting question is whether their other ends can leave bound charge somewhere inside as well.",
+    "worked": "Suppose the dielectric cuts the bead's field in half. A probe inside measures the field of half a bead charge. Yet we put a whole positive bead in there. What made up the difference? Half a bead charge of negative bound charge. Move your probe outside the material and the positive charge at the outer surface restores the full tally."
+  },
+  "4.24": {
+    "steps": [
+      [
+        "The applied field picks out an axis. Which potential belongs in the metal, the coating, and the vacuum?",
+        "An equipotential core and a uniform field at infinity select the dipole angular dependence."
+      ],
+      [
+        "What must match at the dielectric boundary? What condition does the metal supply?",
+        "Match the potential and the normal displacement at the outer surface. Keep the metal equipotential."
+      ],
+      [
+        "Use the two outer boundary conditions to eliminate the exterior coefficient.",
+        "Substitute the potential match into the normal field equation. The vacuum limit gives back the applied field."
+      ],
+      [
+        "Differentiate the potential in the coating. Find both the radial and the polar component.",
+        "The angular derivative includes one over the radius. The tangential field vanishes at the metal."
+      ]
+    ],
+    "check": "Which field condition holds everywhere on the metal surface?",
+    "transfer": "Evaluate both signed field components at the new observation point.",
+    "explain": "Suppose I walk on the metal from the north pole to the equator carrying a little charge. Could I get any work out of that trip? If I could, the charges in the metal would already be moving. Try that same walk out in the coating. There's no conductor there to enforce the bargain.",
+    "foundation": "Voltage is a number you can assign to a point. Carry a little positive charge downhill in voltage and the electric field does work. In a conductor, charges can move until there's no downhill direction along its surface. In the empty space far away we impose a uniform field. We've just specified what the voltage must do at two very different places.",
+    "worked": "Let's pretend two marks on a meridian are ten centimeters apart. The voltage falls by a fifth of a volt as you walk toward increasing angle. The field along that walk is two volts per meter. At twice the radius the same angular step covers twice the distance. That's why an angular derivative by itself can't give the electric field."
+  },
+  "4.21": {
+    "steps": [
+      [
+        "Follow the radius across both layers. Which permittivity belongs under each logarithm?",
+        "The first interval is vacuum. The second is dielectric. Both enclose the same free line charge."
+      ],
+      [
+        "You have the total voltage drop. How do you get the capacitance per unit length?",
+        "Divide the line charge by the sum of the two voltage drops."
+      ]
+    ],
+    "check": "Move the interface down to the inner conductor. Which material fills the gap?",
+    "transfer": "Use the layer widths and permittivity on the board to find the normalized capacitance.",
+    "explain": "Slide a cylindrical sleeve out from the wire. What new free charge did you catch when you crossed into the plastic? None. Yet a test charge can feel a different force there. Keep one account of the charge on the wire, then walk the gap with a second account for the voltage.",
+    "foundation": "Look at a long coaxial cable end on. The charge is spread along the inner conductor, so draw an imaginary tube around a short length of it. Its curved wall carries the flux. Double the radius and that wall has twice the area. The displacement falls by half. To find a voltage, we'll add the electric field times each little step across the gap.",
+    "worked": "Take two intervals that each double the radius. With vacuum in both, suppose each costs six volts. Now fill only the outer interval with a material that cuts its field to a third, keeping the wire charge fixed. The drops become six volts and two volts. The terminal voltmeter reads eight. That's the sum you use to find the capacitance."
+  },
+  "4.22": {
+    "steps": [
+      [
+        "What field polarizes the cylinder, and which way does its own polarization field point?",
+        "The polarization responds to the total internal field. Its own field opposes the applied field."
+      ],
+      [
+        "In the same applied field, which has the larger internal field, the sphere or the transverse cylinder?",
+        "The sphere has a depolarizing factor of one third. The transverse cylinder has one half."
+      ]
+    ],
+    "check": "If the susceptibility is zero, what field remains inside?",
+    "transfer": "For the new cylinder, find the internal field and the signed depolarizing field.",
+    "explain": "Draw the field to the right. Separate the ends of each little dipole just a bit. Inside, a positive end has a negative neighbor. At the right edge it runs out of neighbors. Which way does that exposed charge push a positive test charge at the center? Now ask what field the next dipole feels.",
+    "foundation": "An atom in a dielectric can be neutral and still pull its positive and negative charges a little apart. Add up those little dipoles per unit volume and you have the polarization. In a linear material it follows the field the material actually experiences. But all those displaced charges themselves produce a field. We must find a field and a polarization that agree.",
+    "worked": "Try an applied field of four volts per meter and a susceptibility of two. Guess that the field inside is two. In this cylinder the bound charges subtract half the susceptibility times your guessed field. That's two volts per meter backward. Four forward and two backward leave exactly the two you guessed. That's what solving a self-consistent equation amounts to."
+  },
+  "4.26": {
+    "steps": [
+      [
+        "Separate the coating and the exterior. Which radial integral belongs to each?",
+        "The exterior still stores energy. Its contribution stays fixed when the coating changes."
+      ],
+      [
+        "Keep the free charge fixed and increase the relative permittivity. Which energy changes?",
+        "Inside the coating the displacement stays fixed, while the electric field and energy density decrease."
+      ]
+    ],
+    "check": "Set the relative permittivity to one. What energy do you recover?",
+    "transfer": "Compare the coated sphere with the same conductor in vacuum. What fraction of its energy remains?",
+    "explain": "Imagine adding the last speck of charge to the metal. Bring it in from very far away. Before it even touches the coating, your hand has done some work against the electric force. Change the coating and make the trip again with the same charge on the metal. Which stretch of the trip could feel different?",
+    "foundation": "Charge a metal sphere slowly, a little at a time. The first speck is easy to bring in. Later specks meet the repulsion of everything you've already assembled. That's stored energy. For a linear dielectric the local energy density is half the electric field times the displacement along it. To count all the energy, give each region its own volume and material.",
+    "worked": "Here's a quick check on the energy. Double the charge while keeping the sphere and coating as they were. Both the displacement and the electric field double, so their product goes up fourfold. You can see the same thing in the assembly experiment. There's twice as much charge to carry in, and on average each bit is twice as hard to bring."
+  },
+  "5.14": {
+    "steps": [
+      [
+        "Put all the current on the surface. What current pierces an interior circle, and which way does the exterior field run?",
+        "An interior disk misses the current skin entirely. An exterior disk encloses the whole current."
+      ],
+      [
+        "Now let the current density grow with distance from the axis. Normalize it to the same total current.",
+        "The area of the thin ring gives one power of radius. The density gives another. After integration, the current grows as the cube of the radius."
+      ],
+      [
+        "Choose the two field graphs. What happens inside the wire, and how do the curves join the exterior?",
+        "The bulk field rises quadratically. The surface-only field jumps at the edge. Both decay outside."
+      ]
+    ],
+    "check": "Viewed from positive z, current now flows away from you. Which way does the magnetic field circulate?",
+    "transfer": "At the indicated radius, find the enclosed current fraction and the magnetic field fraction.",
+    "explain": "Draw two narrow rings inside the wire, one twice as far from the axis as the other. Give them equal widths. The outer ring has twice as much area, and every bit of it carries twice the current per unit area. That's four times the current in that slice. Now add the slices from the center out.",
+    "foundation": "Run a steady current up a long straight wire. A compass circles the axis, and turning the apparatus around that axis changes nothing. That's a splendid place for Ampère's law. Walk around a circle and add up the field along your path. The result measures the current piercing a disk with that rim. Where the current lives inside the wire now matters.",
+    "worked": "Try an easier wire first. Spread the current uniformly. A loop at half the wire radius catches a quarter of the current, and its circumference is half as long. Divide one fraction by the other. You get half the surface field. Now you know exactly which part of the argument to change when the current density varies across the wire."
+  },
+  "5.15": {
+    "steps": [
+      [
+        "Draw the rectangle around positive x current. In which direction do you traverse the top leg?",
+        "With the normal along positive x, the top leg points toward negative y. Symmetry cancels the field at the center."
+      ],
+      [
+        "Write the signed magnetic field below the slab, inside it, and above it.",
+        "The field grows linearly away from the midplane. Its magnitude stops growing at the edge."
+      ]
+    ],
+    "check": "Stretch the loop farther beyond the slab. What happens to the enclosed current?",
+    "transfer": "Use the edge field to predict the signed field at both marked heights.",
+    "explain": "Stand in the middle of the slab. Pick a thin layer of current above your head. There's a partner just as far below your feet. Here in the middle their magnetic fields cancel. Walk up through one layer. Its field points the other way now. Keep walking. What changes when you pass the very last layer?",
+    "foundation": "Build a thick slab out of very many thin sheets of current, all flowing the same way. Each infinite sheet makes a field parallel to itself that reverses on crossing the sheet. You can add these arrows layer by layer. There's also a shortcut. Draw a rectangle whose long sides follow the field and count the current that pierces it.",
+    "worked": "Draw the top edge a centimeter above the middle and the bottom edge a centimeter below. Now put them two centimeters away, still inside the material. You've caught twice the current with the same length of horizontal edge. The field must double. Try the same construction with both edges already outside. You catch no additional current at all."
+  },
+  "5.18": {
+    "steps": [
+      [
+        "Both plates move together. Which way does each conventional surface current flow?",
+        "The negative plate carries conventional current opposite to its velocity."
+      ],
+      [
+        "Add the sheet fields above, between, and below the plates.",
+        "Outside, the fields cancel. In the gap they point the same way and add."
+      ],
+      [
+        "Which field belongs in the force law for the upper plate?",
+        "Only the lower sheet supplies the external field. Its magnitude is half the gap field."
+      ],
+      [
+        "Compare magnetic repulsion with electric attraction. At what speed would they formally balance?",
+        "The pressure ratio is speed squared over the speed of light squared. Formal equality occurs at the speed of light."
+      ]
+    ],
+    "check": "Remove the lower sheet. What magnetic interaction force from that sheet remains?",
+    "transfer": "At the specified speed, find the magnetic pressure and the net downward pressure.",
+    "explain": "Put a little compass in the gap. It responds to both plates. Now change the question. What's pushing the upper plate away from the lower one? Imagine sliding the lower plate off to infinity. The upper plate still makes its own field. The part of the force we're calculating disappears with the lower plate.",
+    "foundation": "How would you measure a current on a broad moving plate? Draw a line across it. In one second a strip of charge sweeps past your line. Charge crossing per second, per unit length of line, is surface current. Give the charge its sign. A sheet of that current makes a magnetic field on both sides, so we'll have two sets of arrows to add.",
+    "worked": "Here's another way to remove a sheet's own field. Suppose a compass reads four units in the gap and zero just above the upper sheet. Average the two readings. The upper sheet's contribution reverses across it and averages to zero. The lower sheet's field hardly changes on that tiny walk. The two units left over belong to the lower sheet."
+  },
+  "5.37": {
+    "steps": [
+      [
+        "Look down from positive z. Curl your fingers with the counterclockwise current and choose the area vector.",
+        "The positive normal points up. Current times oriented area gives the magnetic moment."
+      ],
+      [
+        "For an upward moment, give the signed far field on the axis and at the equator.",
+        "The axial field follows the moment. At equal distance the equatorial field is opposite and half as large."
+      ],
+      [
+        "Take the distant axial limit of the exact loop field. Which expression survives?",
+        "At great distance the denominator scales as distance cubed, with the axial dipole coefficient."
+      ]
+    ],
+    "reverse": [
+      [
+        "Now the current runs clockwise from above. What are its oriented area and magnetic moment?",
+        "The reversed current gives a moment along negative z."
+      ],
+      [
+        "For the reversed current, give the signed axial and equatorial fields.",
+        "Reversing the moment reverses both fields. Their two to one magnitude ratio survives."
+      ],
+      [
+        "With clockwise current, what signed axial field survives far from the loop?",
+        "The axial field is negative and falls as the inverse cube of distance."
+      ]
+    ],
+    "check": "At equal large distance, which observer sees a field opposite the magnetic moment?",
+    "transfer": "Reverse the current and resize the loop. What is its new signed magnetic moment?",
+    "explain": "Put your eye on the axis of the loop. Pick two little pieces of wire directly opposite each other. Their sideways fields cancel at your eye. Their axial fields add. Back away a long distance. The two pieces are almost in the same direction from your eye now. Draw their arrows again and see how little survives.",
+    "foundation": "A current loop has two faces. Turn it over and a compass above it swings the other way. We describe that distinction with an arrow perpendicular to the loop. Its length is the current times the enclosed area. We call it the magnetic moment. Up close you can see details of the wire. Far away that single arrow tells you the leading field.",
+    "worked": "Suppose you measure eight units of field far out on the axis. Walk twice as far away. A dipole field falls with the cube of distance, so you'd expect one unit. If your first position was right at the wire, that reasoning would be foolish. The tiny ratio that justified forgetting the shape of the loop was its radius divided by your distance."
+  },
+  "5.39": {
+    "steps": [
+      [
+        "Cut a thin ring from the disk. How much charge does it carry, and what area does its orbit enclose?",
+        "The strip area determines its charge. The disk enclosed by the orbit determines its moment."
+      ],
+      [
+        "Choose one narrow band on the sphere. How far is it from the spin axis? What is its width along a meridian? Which area carries its charge?",
+        "Multiply the latitude circumference by the width along a meridian. That gives the area carrying charge."
+      ],
+      [
+        "Now use the area inside the loop. Which angular integral adds the moments from pole to pole?",
+        "The band supplies one sine, and the loop area supplies two more. Integrate sine cubed from pole to pole."
+      ],
+      [
+        "Insert the shell moment into the dipole vector potential. Where does it agree with the exact exterior solution?",
+        "The agreement holds everywhere outside the uniformly rotating shell."
+      ]
+    ],
+    "check": "Which geometric average controls the moment at fixed charge and angular velocity?",
+    "transfer": "For equal charge, size, and angular speed, calculate both the disk moment and the shell moment.",
+    "explain": "Imagine putting a dot of paint near the north pole of a spinning globe. It goes around once while a dot on the equator goes around once. Same time, quite different circles. The charge in a narrow painted stripe tells you the current. The flat area inside its orbit tells you what that current is worth as a magnet.",
+    "foundation": "Stick a little charge on a toy turntable. Set it spinning and sit at a mark on the rim. Every revolution the charge passes you once. Charge per revolution divided by the time per revolution is a current. Its magnetic moment is that current times the area of its orbit. A whole charged disk is a stack of thin rings, each with its own orbit.",
+    "worked": "Pick a latitude thirty degrees down from the pole. Its orbit radius is half the globe radius. A bit of charge there goes around in the same time as an equal bit at the equator. Same current. But its orbit encloses a quarter as much area, so that bit supplies a quarter as much magnetic moment. Now add the bits in a whole band."
+  },
+  "4.13": {
+    "steps": [
+      [
+        "The polarization is frozen across the cylinder. Where is the surface most positive, and what field appears inside?",
+        "The positive side lies along the polarization. The uniform internal field points the other way."
+      ]
+    ],
+    "explain": "Lay a row of little arrows across the cylinder. Each arrow stands for a negative charge and a positive charge a whisker apart. Follow the row to the right edge. Which end is left sticking out? Try the top edge, where the arrows skim along the wall. That little picture tells you where the surface charge is strongest.",
+    "foundation": "Imagine a cylinder packed with tiny electric dipoles, locked pointing sideways. A dipole is a pair of opposite charges displaced a little. Deep inside, neighboring ends cancel in the average. At an edge, cancellation depends on the angle between the dipoles and the wall. Draw that edge before you try to calculate the electric field of the charges left on it.",
+    "worked": "Hold a little patch of the wall squarely across the dipoles. You see the full surface density of exposed ends. Tilt the normal sixty degrees from their direction. Only half the polarization projects onto it. Turn another thirty degrees and the projection vanishes. Carry your patch around the cylinder and you can sketch the whole charge pattern."
+  },
+  "4.15": {
+    "steps": [
+      [
+        "For outward frozen polarization, find the surface charges and the volume density. Watch the inner normal.",
+        "The inner normal points inward. Its negative surface charge and the negative bulk charge balance the positive outer surface."
+      ]
+    ],
+    "explain": "Put your pencil point just inside the material next to the cavity. Draw an arrow that takes you out of the material by the shortest route. It points toward the center. Now do the same thing at the outer wall. The polarization points outward at both places. What changed in the surface charge calculation?",
+    "foundation": "Here's a hollow ball with dipoles frozen into its walls. To find bound charge, ask where the polarization begins or ends. At a wall you project it onto the normal pointing out of the material. Inside, compare how much polarization enters a little volume with how much leaves. That lets us count both the surfaces and the space in between.",
+    "worked": "Double the radius of a spherical surface inside the material. Each square centimeter sees half as much polarization, but you've got four times the area. So the outward flux doubles. A layer between those radii has more going out than coming in. Apply the minus sign in the bound charge rule and you already know the sign of the bulk charge."
+  },
+  "4.27": {
+    "steps": [
+      [
+        "For a permanently polarized sphere, compare the two proposed energy integrals.",
+        "The electric field stores positive energy. The linear free-charge assembly formula misses the preparation of frozen polarization."
+      ]
+    ],
+    "explain": "Take a little test charge past a sphere full of frozen dipoles. Your hand feels a force even if nobody ever put free charge on the sphere. There's energy in that field. A calculation that only adds up the work of bringing in free charge has left out a whole operation. Who lined up the dipoles in the first place?",
+    "foundation": "You can store energy by arranging charges and holding them in place. One way to count it is to add up the electric field squared throughout space, with the vacuum permittivity and a factor of one half. Another experiment charges up an ordinary linear dielectric from an unpolarized state. Think carefully about which preparation procedure could make a permanently polarized sphere.",
+    "worked": "Take two otherwise identical frozen spheres and give the second twice the polarization. The exposed charge doubles, and the electric field doubles everywhere. A little box of vacuum outside the second sphere now contains four times the field energy of the corresponding box outside the first. Yet the amount of free charge brought in was zero in both preparations."
+  },
+  "4.30": {
+    "steps": [
+      [
+        "Hold the aligned dipole fixed in orientation. Which end of the wedge does it accelerate toward?",
+        "The aligned dipole moves toward stronger field, at the narrow end. Reversing it reverses this force."
+      ]
+    ],
+    "explain": "What if I hold the dipole lined up with the field so it has no tendency to turn? I can still move it sideways. Try that on paper. Slide it toward the narrow end, keeping its direction fixed. The field gets stronger there. Look at its energy in the two positions and see which way it wants to go.",
+    "foundation": "Put a positive charge and a negative charge a little way apart. In a uniform electric field they feel equal and opposite forces. They can turn as a pair. Now let the field vary from place to place. The two forces can differ, so the whole pair can travel. We can predict its direction by comparing the dipole energy at neighboring positions.",
+    "worked": "Imagine making the plates parallel. Slide the aligned dipole sideways, well away from the edges. Its two charges still feel forces, but you haven't changed the field or the energy by sliding it. Now restore the wedge. The energy changes from one position to the next. That difference gives you a test for the sign of the force."
+  },
+  "4.35": {
+    "steps": [
+      [
+        "The permittivity changes across the capacitor. Determine the signs of the bound charges and their total.",
+        "The negative volume contribution cancels the positive surface charge on the high-permittivity side."
+      ]
+    ],
+    "explain": "Slice a thin box out of the middle of the graded material. More polarization flows out of its right face than enters its left face. Think about the ends of all those little dipoles. An excess of positive ends farther to the right leaves a deficit here. Follow the material to its last face and see where the positive charge turns up.",
+    "foundation": "A capacitor can have the same free charge on its metal plates even if the insulator between them changes from one place to another. A flat pillbox in the interior catches no free charge. The normal displacement passing through one face must leave the other. But the electric field depends on the local material, and so does the dipole moment per unit volume.",
+    "worked": "Suppose the polarization at the left face of a slice is two units, and at the right face it's five, measured in the same direction. The difference is three units flowing outward. That puts minus three units of bound charge per unit area in the slice. You didn't have to know the detailed curve in between to get the integrated charge."
+  },
+  "4.38": {
+    "steps": [
+      [
+        "Set the relative permittivity to four. What effective central dipole does a distant observer see?",
+        "Matching the potential and normal displacement gives an exterior dipole of half the original moment."
+      ]
+    ],
+    "explain": "Close to the central dipole, its field is enormous. Far away, you see the central dipole and every little dipole it induced in the sphere, all together. Why should the two measurements give the same strength? Keep the singular term near the center. Let the surface matching tell you what a distant observer would infer.",
+    "foundation": "A point dipole has a distinctive voltage pattern. It changes sign across the equator and falls as the inverse square of the distance. Put it at the center of a dielectric ball. The surface of the ball polarizes too. Its contribution has to stay finite at the center, where the point dipole already supplies the singular part. Outside, both contributions are seen together.",
+    "worked": "Here's a cheap way to catch a bad coefficient. Give the sphere exactly the permittivity of vacuum. You can still draw its boundary in chalk, but no electrical experiment could locate it. A distant probe must read the original dipole moment, and the extra smooth field inside must disappear. Test your matching equations with that case before trusting the harder one."
+  },
+  "4.40": {
+    "steps": [
+      [
+        "How can a radial trial field satisfy the planar interface condition at the equator?",
+        "The radial field lies along the plane. The normal displacement is zero on each side."
+      ]
+    ],
+    "explain": "Take a point on the tabletop just outside the metal hemisphere. Draw a line from the center of the sphere to your point. It lies flat on the table. Now put the dielectric under the table. The proposed electric field sends nothing through that plane on either side. Which boundary condition have you just checked with a pencil?",
+    "foundation": "Sometimes it's cheaper to guess a voltage and test it than to solve for it from scratch. Here's the bargain. It must obey the field equation in each material, have the right value on the metal and at infinity, and join correctly across the interface. If it passes all those tests, uniqueness tells us there isn't a second answer hiding somewhere.",
+    "worked": "Suppose the material below the table has four times the permittivity of vacuum. At our test point the radial arrow has zero vertical component. Multiply that component by four and it's still zero. The horizontal displacement can change. The matching condition cares about the normal displacement. That distinction is what lets such a simple guess survive."
+  },
+  "4.42": {
+    "steps": [
+      [
+        "Combine the atomic polarizability with the local field. How does it determine the macroscopic permittivity?",
+        "Removing a uniformly polarized sphere adds a local field correction. Feed it back into the polarization law."
+      ]
+    ],
+    "explain": "Before you ask what field an atom feels, draw a small sphere around it. Pretend the matter in there was smoothly polarized. That little ball by itself made a field pointing back against its polarization. Take the ball away. You've subtracted a backward arrow. Which way is the field correction in the empty cavity?",
+    "foundation": "A voltmeter samples the field over a region containing many atoms. A single atom responds to the field from all the other charges at its own site. Those can be different fields. In a material that looks the same in every direction, a spherical cavity gives us a way to relate them. Think first about the contribution of the material that would fill the cavity.",
+    "worked": "Space the atoms very far apart. Each responds almost as if it were alone in the applied field. Double the number per unit volume while keeping it very dilute, and you nearly double the polarization. At higher density, the neighbors help determine the field at each atom. That's when you must put the polarization back into the local field equation."
+  },
+  "5.16": {
+    "steps": [
+      [
+        "Follow an upward crossing through two cyclotron arcs. Which way does the particle drift, and how fast on average?",
+        "The two semicircles advance four radii in one period. The mean drift is twice the speed divided by pi."
+      ]
+    ],
+    "explain": "Watch the particle at the end of its first half circle. It's coming back through the sheet with its velocity reversed. The field reverses too. Put those two new arrows into the magnetic force law. The particle bends toward the same end of the sheet again. Trace both arcs before you divide the distance advanced by the time on your watch.",
+    "foundation": "A magnetic force on a moving charge points sideways to its velocity. It can bend a track without changing the speed. When the field is uniform and perpendicular to the motion, the track is a circle. At a thin current sheet the magnetic field changes direction. Carry the velocity smoothly across the sheet, then work out which way the new arc curves.",
+    "worked": "Give each arc a radius of one meter and the particle a speed of pi meters per second. One semicircle is pi meters long, so it takes one second. Its endpoints on the sheet are two meters apart. Two such arcs advance four meters in two seconds. That's a drift of two meters per second, even though the particle moves faster along its curved track."
+  },
+  "5.41": {
+    "steps": [
+      [
+        "Outside a long current-carrying wire, which axial and angular quantities stay constant?",
+        "Angular momentum about the wire is conserved. The axial velocity acquires a logarithmic dependence on radius."
+      ]
+    ],
+    "explain": "Wrap a piece of thread once around the wire. The magnetic field follows the thread. A magnetic force must be perpendicular to that thread, so it can't twist the particle about the wire's axis. Let the particle move a little farther out. What has to happen to its angular speed if its angular momentum is to stay put?",
+    "foundation": "Near a straight wire the magnetic field goes around the wire and weakens as you move away. A particle can move along the wire, toward it, or around it. Draw those three velocity arrows separately. The magnetic force does no work, so speed stays fixed. The directions of the individual forces will give us more information than speed alone.",
+    "worked": "Suppose the particle gets twice as far from the wire. Its angular momentum about that wire is unchanged. Since the radius enters the angular momentum twice when you use angular speed, the angular speed drops to a quarter. The sideways speed drops only to half. Keeping those two speeds separate saves a surprising number of mistakes in cylindrical coordinates."
+  },
+  "5.50": {
+    "steps": [
+      [
+        "Which midpoint derivative vanishes by symmetry, and what coil spacing also cancels the curvature?",
+        "The odd derivatives vanish by symmetry. The second derivative vanishes when the coil spacing equals its radius."
+      ]
+    ],
+    "explain": "Imagine plotting the field as you walk between the coils. A friend walks the same distance from the middle in the other direction. Your readings agree. A horizontal tangent in the middle is guaranteed, even if there's a great hump there. What you can adjust with the spacing is how sharply the graph bends at that tangent.",
+    "foundation": "Suppose you want a compass to see nearly the same field wherever you put it near the middle of two coils. Equal fields at two chosen points wouldn't settle that. You want a flat stretch of the field graph. Start with the known field on the axis of one loop. Shift one copy to each coil center and add the two curves point by point.",
+    "worked": "Draw two curves, one plus the square of a small number and one plus its fourth power. At one tenth, the square gives a change of one hundredth. The fourth power gives only one ten-thousandth. Both graphs have a horizontal tangent in the middle. Canceling the quadratic term buys you a region where the field stays much more nearly uniform."
+  },
+  "shared": {
+    "retry": "Take another look at the marked part, and try again.",
+    "hint": "Use the cue on the board, then return to your setup.",
+    "help": "Follow the extra step on the board. Your place is saved.",
+    "review": "Try this changed case on your own. Use the new values in the question.",
+    "checked": "That works. Compare your calculation with the result on the board.",
+    "solution": "Here is the worked calculation. Follow it one step at a time.",
+    "incomplete": "Fill in each part, then check your answer.",
+    "volume": "Look only inside the dashed surface. How much of the uniform ball is actually in there?",
+    "radius": "Move the dashed surface to half the radius before comparing the two charges.",
+    "self": "Hide the upper sheet's own field. Which sheet supplies the field that pushes it?",
+    "band": "That is the whole sphere. For one latitude, multiply its circumference by its narrow width."
+  }
+}
