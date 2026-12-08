@@ -9,3 +9,68 @@ dialog{position:fixed;inset:0 0 0 auto;margin:0;padding:0;width:min(540px,100%);
 .lecture-working{white-space:pre-line;background:var(--soft);border-left:3px solid var(--green);padding:11px 14px;line-height:1.55;margin:0 0 18px}
 .feedback,.help-content{white-space:pre-line}
 @media(max-width:760px){.lecture-passage{font-size:18px}}
+.study-music summary span{font:italic 14px var(--serif);color:var(--muted);margin-left:.7em}
+.music-controls{display:grid;gap:12px;padding:12px 0 2px}
+.music-controls label{display:flex;align-items:center;gap:8px;font-size:13px}
+.music-controls select{max-width:100%;min-width:0;padding:5px 8px;border:1px solid var(--line);border-radius:5px;background:var(--card);font:inherit}
+.music-track select,.music-time input{flex:1;min-width:0}
+.music-transport,.music-time,.music-options{display:flex;align-items:center;gap:8px}
+.music-options{flex-wrap:wrap;justify-content:space-between}
+.music-transport button{padding:6px 14px}
+.music-time,.music-options output{font-variant-numeric:tabular-nums;font-size:12px}
+.music-controls input{accent-color:var(--green)}
+.music-options input{width:76px}
+.music-controls a{justify-self:start}
+.music-controls p{margin:0}
+
+.with-transport{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+.voice-transport{position:fixed;z-index:5;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 12px #19372612;padding:9px 0 calc(9px + env(safe-area-inset-bottom,0px))}
+.voice-transport[hidden]{display:none}
+.voice-transport-inner,.voice-readout,.voice-speed{display:flex;align-items:center;gap:12px}
+.voice-transport button{min-width:68px;padding:8px 14px}
+.voice-scrubber{flex:1;min-width:0}
+.voice-readout{justify-content:space-between;color:var(--ink);font-size:12px}
+#voicePart{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#voiceClock{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
+#voiceSeek{width:100%;display:block;margin:0;height:23px;accent-color:var(--green)}
+.voice-speed{gap:6px;font-size:12px}
+.voice-speed select{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:5px;color:var(--ink)}
+@media(max-width:560px){.voice-transport-inner,.voice-readout{gap:6px}.voice-speed{display:grid;gap:0}.voice-transport button{min-width:48px;padding:7px}.voice-readout{font-size:11px}}
+
+#discussion{margin:24px 0;padding:clamp(16px,3vw,32px);border:1px solid var(--line,#c9c8bb);background:#fbfaf5;border-radius:6px}
+#discussion h2,#discussion h3,.chat-settings h3{margin:0 0 .35em}
+.chat-head,.chat-actions{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.chat-actions{justify-content:flex-start;margin-top:.65rem}
+#chatContext,#chatStatus{font-size:.92rem;color:#454e48}
+#chatForm label,.chat-settings label{display:block;font-weight:600;margin:.6rem 0 .3rem}
+#chatQuestion,.chat-settings input[type=password]{width:100%;font:inherit;background:#fffefa;color:#202922;border:1px solid #929b90;padding:.65rem;border-radius:4px;box-sizing:border-box}
+#chatQuestion{resize:vertical}
+#chatStatus:empty{display:none}
+#chatReply{margin:1rem 0;padding:.75rem 0;border-block:1px solid #c9c8bb}
+#replyText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}
+#chatHistory{margin-top:1rem}#chatHistory summary{cursor:pointer}
+#chatHistoryList button{display:block;text-align:left;padding:.55rem;max-width:100%;overflow-wrap:anywhere}
+.chat-board{position:absolute;inset:4% 4% 5%;z-index:5;overflow:auto;border-radius:3px;background:#203932;color:#fff5df;padding:clamp(10px,2vw,24px);text-align:left}
+.chat-board[hidden],#chatReply[hidden],.chat-actions [hidden]{display:none}
+.chat-board button{float:right;position:relative;color:#fff6df;background:#304b40;border:1px solid #9ea99b;border-radius:3px;padding:.35rem .5rem;font:inherit;font-size:.76rem;cursor:pointer}
+#liveChalk{clear:both;padding-top:.6rem;line-height:1.4;overflow-wrap:anywhere}
+#liveChalk h3{font-size:clamp(1rem,2vw,1.4rem);margin:0 0 .5em;color:inherit}
+#liveChalk p{color:inherit;margin:.45em 0;white-space:pre-wrap}
+#liveChalk .chalk-equation{font-family:Georgia,serif;color:#ffdb93;font-size:1.12em}
+#liveChalk svg{display:block;max-height:165px;width:100%;margin:.35rem auto}
+.chat-settings{border-top:1px solid #c9c8bb;padding-top:1rem;margin-top:1rem}
+#replyText p,#replyText ul{margin:.5rem 0 .85rem}
+#replyText h4{margin:1.2rem 0 .35rem;font-size:1.05rem}
+.chalk-equation{overflow-x:auto;padding:.4em 0}
+.chalk-equation math{font-size:1.15em}
+#chatHistory{padding-top:1rem;border-top:1px solid #c9c8bb}
+#chatHistory h3{margin:0 0 .6rem}#historyCount{font-size:.85em;font-weight:400}
+#chatHistory label,#replyAudioInfo{font-size:.86rem;color:#4a554e}
+#bankSearch{display:block;max-width:100%;width:25rem;margin:.25rem 0 .6rem;padding:.5rem;font:inherit}
+#chatHistoryList{display:flex;flex-wrap:wrap;gap:.5rem}
+#chatHistoryList button{border:1px solid #b9c5b8;border-radius:4px;background:#f0f4ec;color:#254838;padding:.6rem .8rem}
+#chatHistoryList small{display:block;margin-top:.2rem;font-size:.76rem;color:#47574b}
+#chatRelated{padding:1rem;border-top:1px solid #c9c8bb}
+#chatRelated h3{font-size:1rem;margin:0 0 .45rem}
+#relatedTopics,#threadTurns{display:flex;gap:.65rem;flex-wrap:wrap}
+#chatCheck{margin-top:1rem}#chatCheck p{font-family:Georgia,serif;font-style:italic}

@@ -32,7 +32,22 @@ jobs:
           const vm = require('node:vm');
           const bank = vm.runInNewContext(fs.readFileSync('voice-bank.js', 'utf8') + '; recordedVoice');
           const lines = Object.entries(bank);
-          if (!lines.length) throw new Error('Empty voice bank');
+          const scripts = JSON.parse(fs.readFileSync('../tools/voice/lines.json', 'utf8'));
+          function verify(tree, key = '') {
+            if (typeof tree === 'string') {
+              const line = bank[key];
+              if (line?.text !== tree || !(line.duration > 0)) throw new Error('Invalid narration: ' + key);
+              return;
+            }
+            for (const [name, child] of Object.entries(tree)) verify(child, key ? key + '/' + name : name);
+          }
+          verify(scripts);
+          for (const format of ['ogg', 'mp3']) {
+            if (!fs.statSync('assets/chat-voice/satisfied.' + format).size) throw new Error('Missing spoken check-in');
+          }
+          for (const name of ['chamber-review1', 'chamber-review2', 'chamber-vector-potential']) {
+            if (!fs.statSync('assets/music/' + name + '.mp3').size) throw new Error('Empty study music');
+          }
           for (const [key, line] of lines) {
             for (const path of [line.file, line.fallback]) {
               if (!path || !fs.statSync(path).size) throw new Error('Missing recording for ' + key);

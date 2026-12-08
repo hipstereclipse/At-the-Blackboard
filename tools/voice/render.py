@@ -10,6 +10,8 @@ import sys
 import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from pacing import PAUSE_MS, render_paced
+
 ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "docs"
 LINES = Path(__file__).with_name("lines.json")
@@ -37,6 +39,8 @@ def package_tutor():
             for path in sorted(app.rglob("*")):
                 if path.is_file():
                     archive.write(path, path.relative_to(app))
+            for extra in [ROOT / "linux/install.py", ROOT / "linux/launch.py", ROOT / "tools/voice/render.py", ROOT / "tools/voice/pacing.py", ROOT / "README.md"]:
+                archive.write(extra, extra.relative_to(ROOT))
         with ZipFile(temporary) as archive:
             bad = archive.testzip()
             if bad:
@@ -57,17 +61,30 @@ def install(bank, lines, complete=True):
     previous = {}
     if packed.exists():
         previous = json.loads(packed.read_text().removeprefix(header).removesuffix(";\n"))
+    pauses = contents(LINES.with_name("sentence-pauses.json"))
     manifest = {}
     for key, text in lines.items():
         if text not in index:
             continue
         source = bank / index[text]
+        original = source.read_bytes()
+        digest = hashlib.sha256(original).hexdigest()
+        offsets = pauses.get(digest, [])
+        handoff = key.rsplit("/", 1)[-1] in {"orientation", "foundation", "explain", "symbols", "worked"}
         target = dest / source.name
-        changed = not target.exists() or source.read_bytes() != target.read_bytes()
-        if changed:
-            tmp = target.with_suffix(".part")
-            shutil.copyfile(source, tmp)
-            tmp.replace(target)
+        if offsets or handoff:
+            recipe = json.dumps([digest, PAUSE_MS, offsets, handoff]).encode()
+            version = hashlib.sha256(recipe).hexdigest()[:12]
+            target = dest / f"{source.stem}-{version}.ogg"
+            changed = not target.exists()
+            if changed:
+                render_paced(source, target, offsets, handoff)
+        else:
+            changed = not target.exists() or original != target.read_bytes()
+            if changed:
+                tmp = target.with_suffix(".part")
+                shutil.copyfile(source, tmp)
+                tmp.replace(target)
         fallback = target.with_suffix(".mp3")
         if changed or not fallback.exists():
             temporary = fallback.with_suffix(".mp3.part")
@@ -78,7 +95,9 @@ def install(bank, lines, complete=True):
                 temporary.replace(fallback)
             finally:
                 temporary.unlink(missing_ok=True)
-        manifest[key] = {"file": "assets/voice/" + target.name,
+        duration = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+                             "format=duration", "-of", "csv=p=0", str(target)], text=True))
+        manifest[key] = {"duration": round(duration, 3), "file": "assets/voice/" + target.name,
                          "fallback": "assets/voice/" + fallback.name, "text": text}
     temporary = packed.with_suffix(".tmp")
     temporary.write_text(header + json.dumps(manifest, ensure_ascii=False, indent=2) + ";\n")
@@ -93,25 +112,18 @@ def install(bank, lines, complete=True):
     print(f"Installed {len(manifest)} voice lines.", flush=True)
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ferox", required=True, type=Path)
-    parser.add_argument("--staging", required=True, type=Path)
-    args = parser.parse_args()
-    staging = args.staging.resolve()
+def generate_takes(ferox, staging, texts):
     staging.mkdir(parents=True, exist_ok=True)
-    ferox = args.ferox.resolve()
     production = ferox / "tmp/golden-flux-voice-production"
     script = ferox / "scripts/generate-golden-flux-voices.py"
     profile = contents(production / "voice-references-qwen.json")["feynman"]
     profile["audio"] = str((production / profile["audio"]).resolve())
     references = staging / "reference.json"
     references.write_text(json.dumps({"feynman": profile}))
-    lines = dict(flatten(contents(LINES)))
     catalogue = staging / "catalogue.json"
     utterances = [{"speaker": "feynman", "text": text,
                    "id": hashlib.sha256(("feynman\0" + text).encode()).hexdigest()[:24]}
-                  for text in dict.fromkeys(lines.values())]
+                  for text in dict.fromkeys(texts)]
     catalogue.write_text(json.dumps({"schemaVersion": 1, "lines": utterances}))
     qwen = production / "casting/local-qwen"
     bank = staging / "bank"
@@ -126,8 +138,32 @@ def main():
                     str(references), "--output", str(bank), "--qwen-batch", "2",
                     "--max-bytes", "400", "--format", "opus", "--opus-bitrate", "24"],
                    env=env, check=True)
-    install(bank, lines)
-    package_tutor()
+    return bank
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--ferox", required=True, type=Path)
+    parser.add_argument("--staging", required=True, type=Path)
+    parser.add_argument("--stage-only", action="store_true", help="Leave the original takes in staging for sentence alignment")
+    parser.add_argument("--check-in-only", action="store_true", help="Render the bundled spoken chat check-in")
+    args = parser.parse_args()
+    staging = args.staging.resolve()
+    if args.check_in_only:
+        text = "Are you satisfied?"
+        bank = generate_takes(args.ferox.resolve(), staging / "chat-check-in", [text])
+        original = bank / contents(bank / "feynman/index.json")["clips"]["feynman"][text]
+        dest = APP / "assets/chat-voice"
+        dest.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(original, dest / "satisfied.ogg")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(original), "-map_metadata",
+                        "-1", "-c:a", "libmp3lame", "-b:a", "64k", str(dest / "satisfied.mp3")], check=True)
+        return
+    lines = dict(flatten(contents(LINES)))
+    bank = generate_takes(args.ferox.resolve(), staging, lines.values())
+    if not args.stage_only:
+        install(bank, lines)
+        package_tutor()
 
 
 if __name__ == "__main__":
