@@ -72,16 +72,16 @@ const recordedVoice = {
     "text": "Use the measured exterior rise and the new dielectric constant to find the center potential."
   },
   "4.20/explain": {
-    "duration": 17.366,
-    "file": "assets/voice/e98cd28c0c39dd3da0fff832-0d77babe4e95.ogg",
-    "fallback": "assets/voice/e98cd28c0c39dd3da0fff832-0d77babe4e95.mp3",
-    "text": "Imagine painting the outer half of the ball red, all the way down to half the radius. Shrink your imaginary surface until the red is outside. Where did that charge go? It's still there. It simply stopped counting toward the flux through the little sphere. Now try that trick with all the charge on the bead."
+    "duration": 23.986,
+    "file": "assets/voice/74bc8a87699aaff713dbedad-e6f63d6f9aa4.ogg",
+    "fallback": "assets/voice/74bc8a87699aaff713dbedad-e6f63d6f9aa4.mp3",
+    "text": "Move the probe halfway from the center to the edge. Draw the dashed sphere through that point. It still surrounds the bead, so it encloses all the bead's charge. In the uniformly charged ball, the sphere has half the radius and one eighth the volume. It encloses one eighth of the charge. The measuring surface has the same area in both trials, so the probe feels eight times the push in the bead trial."
   },
   "4.20/foundation": {
-    "duration": 20.806,
-    "file": "assets/voice/c097c10c375c11ae9a340eec-105fa564c764.ogg",
-    "fallback": "assets/voice/c097c10c375c11ae9a340eec-105fa564c764.mp3",
-    "text": "Let's draw a boundary in chalk. It has no effect on the charges. It's a counting device. Gauss's law says the outward flux of electric displacement through that closed surface equals the free charge inside. On a sphere centered on a spherically symmetric source, every square inch gets the same share. So first count the charge, then divide by the area."
+    "duration": 23.686,
+    "file": "assets/voice/1581d74f2c86801ebb11a432-200c12618939.ogg",
+    "fallback": "assets/voice/1581d74f2c86801ebb11a432-200c12618939.mp3",
+    "text": "Draw a dashed circle through the probe. On this flat board it stands for a whole sphere around the center. Its radius tells us where we measure the field. Gauss's law says the total outward flux of D through that sphere equals the free charge inside. By symmetry, D points straight out and has the same strength everywhere on the sphere. So divide the enclosed charge by the sphere's area to get D."
   },
   "4.20/worked": {
     "duration": 21.607,
@@ -90,10 +90,10 @@ const recordedVoice = {
     "text": "Give the ball twenty-seven units of charge, spread evenly through its volume. Draw a sphere one third as big in each direction. Multiply those three fractions. The little sphere contains one unit of charge. Now suppose the central bead carries the entire charge. Leave your chalk line exactly where it was. How many units are inside this time? All twenty-seven."
   },
   "4.20/orientation": {
-    "duration": 18.887,
-    "file": "assets/voice/c9cae5dc7a2deda776534aa1-de9876fbf21d.ogg",
-    "fallback": "assets/voice/c9cae5dc7a2deda776534aa1-de9876fbf21d.mp3",
-    "text": "Imagine trying to learn where charge lives by measuring a field outside a ball. A bead and a charged ball can fool you out there. Bring the measurement inside and you can tell them apart. We're going to connect that count to the force on a test charge and then to voltage. Watch which radius changes when I move the dashed line."
+    "duration": 23.047,
+    "file": "assets/voice/0794342cc75a82a5781e9485-6cd856aff657.ogg",
+    "fallback": "assets/voice/0794342cc75a82a5781e9485-6cd856aff657.mp3",
+    "text": "Take two identical balls. Put a positive charge on a tiny bead at the center of one. Spread the same charge evenly through the other. Hold a test charge just outside each ball, at the same distance from the center. It feels the same push both times. Why? Each arrangement is spherically symmetric, and a sphere through the probe encloses the same total charge. Now move the probe inside."
   },
   "4.20/symbols": {
     "duration": 24.486,

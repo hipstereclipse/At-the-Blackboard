@@ -19,6 +19,9 @@ function sphereDrawing(kind,p,focus){
   if(kind==="sphere")for(let [x,y] of [[135,81],[157,64],[113,131],[125,165],[151,188],[189,170],[189,63],[100,108],[150,109],[187,138],[180,94]])s+=label(x,y,"+",gold,13);
   s+=`<g class="${focus?'volume-pulse':''}">`+circle(cx,cy,r,mint,"#82d4b52c",'stroke-width="2.3" stroke-dasharray="5 4"')+ellipse(cx,cy,r,r*.28,mint,"none",dash)+'</g>';
   s+=circle(cx,cy,3,chalk,chalk)+arrow(cx,cy,cx+r*.8,cy-r*.58,mint)+curve(`M${cx+r*.78} ${cy-r*.64} L245 61 L265 61`,mint)+label(267,65,"r",mint,20)+curve("M224 184 L246 196 L264 196",gold)+label(268,201,"R",gold,20);
+  if(p.showProbe){
+   s+=line(57,cy,cx-r,cy,chalk)+circle(cx-r,cy,3.5,chalk,chalk)+label(12,cy+4,"probe",chalk,14);
+  }
   if(kind==="pointSphere")s+=label(150,146,"q",chalk,17);
  }else{
   const a=p.theta*Math.PI/180, rx=Math.sin(a)*R, y=cy-Math.cos(a)*R;

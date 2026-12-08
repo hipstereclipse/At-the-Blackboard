@@ -2,9 +2,9 @@
 // Each board follows its recorded lecture passage.
 const lectureBoards = {
   "4.20": [
-    ["Which charge does your surface count?", "Watch the test radius r and the material radius R. Only one changes when you move the dashed boundary."],
+    ["Which charge does your surface count?", "Outside either ball, a sphere through the probe encloses Q. At the same distance r from the center, the probe measures the same outward electric field. Move it inside to find out where the charge is."],
     ["What crosses a closed surface?", "Enclosed free charge = ∮ D · d𝐚 = 4πr²Dᵣ for this concentric surface."],
-    ["Shrink the counting surface", "Trace the dashed line. At uniform density every little volume inside counts equally. A point source contributes its whole charge as soon as the surface surrounds it."],
+    ["Shrink the counting surface", "At r = R/2 the dashed sphere encloses all of Q on the bead. In the uniform ball it encloses Q × (1/2)³ = Q/8. Same area and same material at the probe: the electric field in the bead experiment is eight times as strong."],
     ["ρ, r, R, Dᵣ, Eᵣ, V", "ρ is free charge per volume. r locates the test sphere and R is the ball’s edge. Dᵣ counts free-charge flux per area. Eᵣ = Dᵣ/ε is force per unit charge. V adds that field along a path."],
     ["Try it at one third of the radius", "r = R/3: volume fraction = (1/3)³. Equal density makes this the charge fraction too.\n\nFor the full problem, draw a line from infinity to the center and mark R on it. Convert D to E using the permittivity on each stretch, then add both voltage rises."]
   ],

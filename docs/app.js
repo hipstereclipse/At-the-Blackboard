@@ -242,7 +242,11 @@ function diagramKind(){
 function diagramModel(){
  const stage=lectureStage();
  const model=stage ? {radius:.5,theta:55,reverse:false,sheet:"both"} : params;
- if(stage==="worked" && state.id==="4.20") model.radius=1/3;
+ if(stage && state.id==="4.20"){
+  model.showProbe=true;
+  if(stage==="orientation") model.radius=1.15;
+  if(stage==="worked") model.radius=1/3;
+ }
  if((stage==="explain" || stage==="worked") && state.id==="5.39") model.theta=30;
  return model;
 }
@@ -263,7 +267,8 @@ function renderBoard(){
  $("chapter").textContent="CHAPTER 0"+state.id[0];$("title").textContent=l.title;$("locator").innerHTML=(l.core?'<i></i> Red-circled':'Second pass')+' &nbsp;·&nbsp; Problem '+l.id+' · p. '+l.pg;
  $("figNo").textContent="FIG. "+l.id;$("figureLabel").textContent=l.id+"  /  "+({sphere:"Gaussian surface",shell:"Rotating charge",angular:"Dielectric interface",pointSphere:"Singular source"}[l.diagram]||l.skill);voiceControls();
  const kind=diagramKind();
- $("capText").textContent=stage && state.id==="4.20" && stage==="worked" ? "The dashed surface is at one third of the ball’s radius." :
+ $("capText").textContent=stage==="orientation" && state.id==="4.20" ? "The probe is just outside the gold ball. The dashed sphere encloses all the charge in either arrangement." :
+  stage && state.id==="4.20" && stage==="worked" ? "The dashed surface is at one third of the ball’s radius." :
   kind==="biot" ? "A current element on the rim and an observation point on the loop axis. The blue arrow joins source to observer." :
   kind==="shell" && stage ? "The highlighted ring lies thirty degrees down from the spin axis." :
   kind==="disk"?"A flat disk spins about +z. Charge on the narrow strip at radius s travels around the highlighted circular orbit.":l.caption;$("noteBody").innerHTML='<p>'+esc(l.concept)+'</p><button id="revisitLecture" class="textbtn">Revisit the lecture</button>'+(l.law!==l.concept?'<p>'+esc(l.law)+'</p>':'')+(mini[l.id]?'<details><summary>Work a tiny example</summary><p>'+esc(mini[l.id][0])+'</p><details><summary>Check that step</summary><p>'+esc(mini[l.id][1])+'</p></details></details>':'');$("notes").hidden=!!stage||quiz();if($("notes").hidden)$("notes").open=false;
